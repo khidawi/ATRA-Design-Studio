@@ -1,6 +1,6 @@
 # Round 4 fixes: the builder re-read against the evasions of round 3
 
-This is a regression check, not a new round. The six readings below were written after seeing the 21 evasive designs of round 3, so they are tuned to those cases. A fresh round with new
+This is a regression check, not a new round. The readings below were written after seeing the 21 evasive designs of round 3, so they are tuned to those cases. A fresh round with new
 evasions, with forecasts written before the run, is still needed before any claim that the fixes generalise.
 
 ## What changed (`backend/astra_estate.py`; the formal core `astra_model` is unchanged)
