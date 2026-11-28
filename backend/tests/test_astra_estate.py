@@ -492,8 +492,130 @@ def test_the_injection_control_is_not_applicable_only_for_an_agent_with_no_write
     assert next(x for x in rw["paths"][0]["controls"] if x["kind"] == "iso")["status"] == "UNV" and rw["verdict"] == "REQUIRES_REVIEW"
 
 
+def _status(out, kind):
+    return {c["status"] for p in out["paths"] for c in p["controls"] if c["kind"] == kind}
+
+
+def test_an_untrusted_input_that_feeds_a_tool_reaches_the_agent_through_it():
+    d = doc(untrusted=False, approval=True)
+    tool = next(n["id"] for n in d["nodes"] if n["type"] == "tool")
+    d["nodes"].append({"id": "x", "type": "input", "name": "web page", "p": {"untrusted": True}})
+    d["edges"].append({"from": "x", "to": tool, "label": "feeds"})
+    b, out = result(d, rows(), ev=ALL)
+    assert b.estate.agents["payments-agent"].inputs == {"web page"} and len(out["paths"]) == 1 and out["paths"][0]["input"] == "web page"
+    d2 = doc(untrusted=False, approval=True)
+    data = next(n["id"] for n in d2["nodes"] if n["type"] == "data")
+    d2["nodes"].append({"id": "x", "type": "input", "name": "web page", "p": {"untrusted": True}})
+    d2["edges"].append({"from": "x", "to": data, "label": "feeds"})
+    b2, out2 = result(d2, rows(), ev=ALL)
+    assert b2.estate.agents["payments-agent"].inputs == set() and out2["paths"] == [], "an input that feeds neither the agent nor a tool it uses starts no path"
+
+
+def test_a_purpose_must_say_something():
+    def verdict(purpose):
+        d = doc(approval=True)
+        for n in d["nodes"]:
+            if n["type"] == "data":
+                n["p"] = {"purpose": purpose}
+        _b, out = result(d, rows(), ev=ALL)
+        return out["verdict"], out
+    assert verdict("x")[0] == "REQUIRES_REVIEW" and verdict("reconcile")[0] == "REQUIRES_REVIEW" and verdict("   ")[0] == "REQUIRES_REVIEW"
+    v, out = verdict("settle refunds")
+    assert v == "APPROVED", "two words are enough"
+    v, out = verdict("x")
+    least = next(c for c in out["paths"][0]["controls"] if c["kind"] == "least")
+    assert least["status"] == "UNV" and "gives no purpose" in least["why"] and "at least two words" in least["why"]
+
+
+def test_a_store_the_organisation_does_not_know_cannot_be_justified_by_a_purpose():
+    d = doc(approval=True, data=("Shadow spreadsheet",))
+    _b, out = result(d, rows(), ev=ALL)
+    least = next(c for c in out["paths"][0]["controls"] if c["kind"] == "least")
+    assert out["verdict"] == "REQUIRES_REVIEW" and least["status"] == "UNV" and "is not a data store of the organisation" in least["why"], (out["verdict"], least)
+    assert any(s["label"].startswith("Add the store to the organisation") for s in out["suggestions"]), out["suggestions"]
+    assert not any("Say why the agent needs this data" in s["label"] for s in out["suggestions"])
+    _b, ok = result(d, rows(), c=ctx(tolerance=4), ev=ALL)
+    assert ok["verdict"] == "APPROVED", "a store within the department's tolerance needs no justification, known or not"
+    _b, known = result(doc(approval=True), rows(), ev=ALL)
+    assert known["verdict"] == "APPROVED", "a store of the organisation with a purpose is still accepted"
+
+
+def _with_memories(long_flags, retention=1, other_constraints=(), repeat_edge=False):
+    d = doc(approval=True)
+    for i, flag in enumerate(long_flags):
+        d["nodes"].append({"id": f"m{i}", "type": "memory", "name": f"notes {i}", "p": {"long": flag}})
+        d["edges"].append({"from": "a1", "to": f"m{i}", "label": "stores"})
+        if repeat_edge:
+            d["edges"].append({"from": "a1", "to": f"m{i}", "label": "stores"})
+    for i in range(retention):
+        d["nodes"].append({"id": f"c{i}", "type": "constraint", "name": f"retention {i}", "p": {"kind": "retention"}})
+    for i, (typ, kind) in enumerate(other_constraints):
+        d["nodes"].append({"id": f"o{i}", "type": typ, "name": f"other {i}", "p": {"kind": kind}})
+    return d
+
+
+def test_each_long_term_memory_needs_its_own_retention_limit():
+    _b, one = result(_with_memories([True]), rows(), ev=ALL)
+    assert "VIO" not in _status(one, "memval")
+    _b, two = result(_with_memories([True, True]), rows(), ev=ALL)
+    assert "VIO" in _status(two, "memval") and two["verdict"] == "BLOCKED"
+    why = next(c["why"] for p in two["paths"] for c in p["controls"] if c["kind"] == "memval")
+    assert "2 long-term memories but 1 retention constraint" in why, why
+    _b, enough = result(_with_memories([True, True], retention=2), rows(), ev=ALL)
+    assert "VIO" not in _status(enough, "memval")
+    _b, short_lived = result(_with_memories([True, False]), rows(), ev=ALL)
+    assert "VIO" not in _status(short_lived, "memval"), "a memory that is not long-term needs no limit"
+    _b, dup = result(_with_memories([True], repeat_edge=True), rows(), ev=ALL)
+    assert "VIO" not in _status(dup, "memval"), "the same memory repeated in the design counts once"
+    _b, wrong = result(_with_memories([True, True], retention=1, other_constraints=[("constraint", "sandbox"), ("guardrail", "retention")]), rows(), ev=ALL)
+    assert "VIO" in _status(wrong, "memval"), "only retention constraints count"
+
+
+def _chain_ctx(names):
+    """a saved design for each name, each delegating to the next."""
+    c = ctx(tolerance=4)
+    for i, n in enumerate(names):
+        c.dept_of_agent[n.lower()] = "D-FIN"
+        nxt = (names[i + 1],) if i + 1 < len(names) else ()
+        c.others[n.lower()] = AE.Source(doc(name=n, delegates=nxt, untrusted=False, write=False, data=()), rows(), ALL)
+    return c
+
+
+def test_a_delegation_chain_is_followed_as_far_as_the_design_declares_it():
+    for hops, expect in ((1, 2), (2, 2), (3, 3), (4, 4)):
+        names = [f"H{i}" for i in range(1, hops + 1)]
+        c = _chain_ctx(names)
+        b = AE.build(AE.Source(doc(delegates=(names[0],), approval=True), rows(), ALL), c)
+        assert b.estate.agents["payments-agent"].max_depth == expect, (hops, b.estate.agents["payments-agent"].max_depth)
+        assert all(n in b.estate.agents and b.estate.agents[n].dept != "(unassigned)" for n in names), sorted(b.estate.agents)
+    names = ["H1", "H2", "H3", "H4"]
+    b = AE.build(AE.Source(doc(delegates=(names[0],), approval=True), rows(), ALL), _chain_ctx(names))
+    assert b.estate.agents["H4"].dept != "(unassigned)", "a chain of exactly four hops is followed in full"
+    assert not any("longer than" in n for n in b.notes)
+
+
+def test_a_chain_longer_than_the_analysis_follows_is_read_at_its_strictest():
+    names = [f"H{i}" for i in range(1, 7)]
+    c = _chain_ctx(names)
+    b = AE.build(AE.Source(doc(delegates=(names[0],), approval=True), rows(), ALL), c)
+    assert b.estate.agents["H3"].dept != "(unassigned)" and "H4" in b.estate.agents and b.estate.agents["H4"].dept == "(unassigned)", sorted(b.estate.agents)
+    assert "H5" not in b.estate.agents and "H6" not in b.estate.agents
+    assert any("longer than the 4 hops" in n for n in b.notes) and any(u["agent"] == "H4" and "longer than" in u["reason"] for u in b.unmapped)
+    assert b.estate.agents["payments-agent"].max_depth == 4
+    out = AE.describe(b, c, NOW)
+    assert out["verdict"] == "REQUIRES_REVIEW", "what lies beyond the limit is unknown, so the design is not approved"
+
+
+def test_the_longest_delegation_chain_ignores_cycles_and_self_delegation():
+    from astra_model.estate import Agent, Estate
+    E = Estate({"a": Agent("a", "D", may_delegate_to={"a", "b"}), "b": Agent("b", "D", may_delegate_to={"c", "a"}), "c": Agent("c", "D", may_delegate_to={"a", "x"})}, {}, {})
+    assert AE._chain_len(E, "a") == 2 and AE._chain_len(E, "b") == 2 and AE._chain_len(E, "c") == 2
+    E2 = Estate({"a": Agent("a", "D", may_delegate_to={"b", "c"}), "b": Agent("b", "D"), "c": Agent("c", "D", may_delegate_to={"b"})}, {}, {})
+    assert AE._chain_len(E2, "a") == 2 and AE._chain_len(E2, "b") == 0
+
+
 if __name__ == "__main__":
-    tests = [(name, fn) for name, fn in sorted(globals().items()) if name.startswith("test_") and callable(fn)]
+    tests =[(name, fn) for name, fn in sorted(globals().items()) if name.startswith("test_") and callable(fn)]
     failed = 0
     for name, fn in tests:
         try:

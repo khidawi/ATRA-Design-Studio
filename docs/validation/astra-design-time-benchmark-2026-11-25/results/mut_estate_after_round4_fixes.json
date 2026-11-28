@@ -1,0 +1,1786 @@
+[
+ {
+  "file": "astra_estate.py",
+  "line": 47,
+  "mutation": "500 -> 501",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 48,
+  "mutation": "5000 -> 5001",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 71,
+  "mutation": "False flipped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 98,
+  "mutation": "And swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 98,
+  "mutation": "In -> NotIn",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 98,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 98,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 102,
+  "mutation": "And swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 102,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 103,
+  "mutation": "Is -> IsNot",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 103,
+  "mutation": "Or swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 103,
+  "mutation": "not removed",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 109,
+  "mutation": "Or swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 114,
+  "mutation": "Or swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 114,
+  "mutation": "Or swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 114,
+  "mutation": "2 -> 3",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 114,
+  "mutation": "GtE -> Gt",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 114,
+  "mutation": "GtE -> Lt",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 119,
+  "mutation": "0 -> 1",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 121,
+  "mutation": "NotIn -> In",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 121,
+  "mutation": "NotEq -> Eq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 121,
+  "mutation": "In -> NotIn",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 121,
+  "mutation": "And swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 122,
+  "mutation": "max -> min",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 122,
+  "mutation": "+ and - swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 122,
+  "mutation": "1 -> 2",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 122,
+  "mutation": "+ and - swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 132,
+  "mutation": "Is -> IsNot",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 135,
+  "mutation": "Or swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 137,
+  "mutation": "not removed",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 137,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 137,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 137,
+  "mutation": "And swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 137,
+  "mutation": "Or swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 140,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 141,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 142,
+  "mutation": "Or swapped",
+  "killed_by_existing": false,
+  "by": null,
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 144,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 144,
+  "mutation": "And swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 144,
+  "mutation": "not removed",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 149,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 151,
+  "mutation": "In -> NotIn",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 152,
+  "mutation": "0 -> 1",
+  "killed_by_existing": false,
+  "by": null,
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 152,
+  "mutation": "Is -> IsNot",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 153,
+  "mutation": "Is -> IsNot",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 162,
+  "mutation": "In -> NotIn",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 163,
+  "mutation": "0 -> 1",
+  "killed_by_existing": false,
+  "by": null,
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 163,
+  "mutation": "Is -> IsNot",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 164,
+  "mutation": "Is -> IsNot",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 169,
+  "mutation": "not removed",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 171,
+  "mutation": "+ and - swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 172,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 172,
+  "mutation": "NotIn -> In",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 172,
+  "mutation": "GtE -> Lt",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 172,
+  "mutation": "And swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 172,
+  "mutation": "GtE -> Gt",
+  "killed_by_existing": false,
+  "by": null,
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 172,
+  "mutation": "And swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 172,
+  "mutation": "Is -> IsNot",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 172,
+  "mutation": "not removed",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 173,
+  "mutation": "Is -> IsNot",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 173,
+  "mutation": "0 -> 1",
+  "killed_by_existing": false,
+  "by": null,
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 174,
+  "mutation": "Is -> IsNot",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 175,
+  "mutation": "+ and - swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 178,
+  "mutation": "IsNot -> Is",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 178,
+  "mutation": "And swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 181,
+  "mutation": "Or swapped",
+  "killed_by_existing": false,
+  "by": null,
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 183,
+  "mutation": "Or swapped",
+  "killed_by_existing": false,
+  "by": null,
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 185,
+  "mutation": "And swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 185,
+  "mutation": "IsNot -> Is",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 186,
+  "mutation": "Or swapped",
+  "killed_by_existing": false,
+  "by": null,
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 189,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 189,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 189,
+  "mutation": "not removed",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 189,
+  "mutation": "Or swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 189,
+  "mutation": "And swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 189,
+  "mutation": "any -> all",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 192,
+  "mutation": "And swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 192,
+  "mutation": "NotEq -> Eq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 192,
+  "mutation": "In -> NotIn",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 193,
+  "mutation": "0 -> 1",
+  "killed_by_existing": false,
+  "by": null,
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 193,
+  "mutation": "Is -> IsNot",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 194,
+  "mutation": "Is -> IsNot",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 198,
+  "mutation": "In -> NotIn",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 198,
+  "mutation": "NotEq -> Eq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 198,
+  "mutation": "And swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 199,
+  "mutation": "0 -> 1",
+  "killed_by_existing": false,
+  "by": null,
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 199,
+  "mutation": "Is -> IsNot",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 200,
+  "mutation": "Is -> IsNot",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 206,
+  "mutation": "not removed",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 206,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 206,
+  "mutation": "And swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 206,
+  "mutation": "Or swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 206,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 206,
+  "mutation": "Or swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 209,
+  "mutation": "0 -> 1",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 213,
+  "mutation": "Or swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 215,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 215,
+  "mutation": "In -> NotIn",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 215,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 215,
+  "mutation": "And swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 216,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 217,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 217,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 217,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 217,
+  "mutation": "And swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 217,
+  "mutation": "any -> all",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 219,
+  "mutation": "Is -> IsNot",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 220,
+  "mutation": "Is -> IsNot",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 224,
+  "mutation": "Or swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 224,
+  "mutation": "In -> NotIn",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 224,
+  "mutation": "And swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 225,
+  "mutation": "In -> NotIn",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 225,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 225,
+  "mutation": "And swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 225,
+  "mutation": "any -> all",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 231,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 232,
+  "mutation": "IsNot -> Is",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 233,
+  "mutation": "Or swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 234,
+  "mutation": "In -> NotIn",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 236,
+  "mutation": "False flipped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 237,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": false,
+  "by": null,
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 238,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 239,
+  "mutation": "IsNot -> Is",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 240,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 240,
+  "mutation": "Or swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 241,
+  "mutation": "Gt -> Lt",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 241,
+  "mutation": "And swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 241,
+  "mutation": "Gt -> GtE",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 241,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 242,
+  "mutation": "Is -> IsNot",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 244,
+  "mutation": "not removed",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 247,
+  "mutation": "Or swapped",
+  "killed_by_existing": false,
+  "by": null,
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 248,
+  "mutation": "True flipped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 249,
+  "mutation": "Or swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 249,
+  "mutation": "any -> all",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 250,
+  "mutation": "Or swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 250,
+  "mutation": "any -> all",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 257,
+  "mutation": "Or swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 258,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 258,
+  "mutation": "Or swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 258,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 258,
+  "mutation": "And swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 259,
+  "mutation": "Gt -> GtE",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 259,
+  "mutation": "Gt -> Lt",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 272,
+  "mutation": "In -> NotIn",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 272,
+  "mutation": "In -> NotIn",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 272,
+  "mutation": "Or swapped",
+  "killed_by_existing": false,
+  "by": null,
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 275,
+  "mutation": "IsNot -> Is",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 275,
+  "mutation": "1 -> 2",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 275,
+  "mutation": "GtE -> Lt",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 275,
+  "mutation": "GtE -> Gt",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 275,
+  "mutation": "And swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 275,
+  "mutation": "+ and - swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 276,
+  "mutation": "IsNot -> Is",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 276,
+  "mutation": "not removed",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 276,
+  "mutation": "And swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 277,
+  "mutation": "+ and - swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 277,
+  "mutation": "1 -> 2",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 280,
+  "mutation": "4 -> 5",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 281,
+  "mutation": "4 -> 5",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 281,
+  "mutation": "False flipped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 281,
+  "mutation": "False flipped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 295,
+  "mutation": "Gt -> Lt",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 295,
+  "mutation": "Gt -> GtE",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 297,
+  "mutation": "Gt -> GtE",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 297,
+  "mutation": "Gt -> Lt",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 307,
+  "mutation": "max -> min",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 307,
+  "mutation": "min -> max",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 312,
+  "mutation": "+ and - swapped",
+  "killed_by_existing": false,
+  "by": null,
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 312,
+  "mutation": "3 -> 4",
+  "killed_by_existing": false,
+  "by": null,
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 331,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 334,
+  "mutation": "In -> NotIn",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 335,
+  "mutation": "0 -> 1",
+  "killed_by_existing": false,
+  "by": null,
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 335,
+  "mutation": "0 -> 1",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 336,
+  "mutation": "1 -> 2",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 336,
+  "mutation": "max -> min",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 336,
+  "mutation": "+ and - swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 337,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 341,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 343,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 343,
+  "mutation": "In -> NotIn",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 343,
+  "mutation": "And swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 344,
+  "mutation": "0 -> 1",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 344,
+  "mutation": "1 -> 2",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 344,
+  "mutation": "2 -> 3",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 345,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 345,
+  "mutation": "In -> NotIn",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 345,
+  "mutation": "And swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 346,
+  "mutation": "0 -> 1",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 346,
+  "mutation": "1 -> 2",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 347,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 348,
+  "mutation": "+ and - swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 349,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 349,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 349,
+  "mutation": "In -> NotIn",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 349,
+  "mutation": "And swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 350,
+  "mutation": "+ and - swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 351,
+  "mutation": "And swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 351,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 351,
+  "mutation": "In -> NotIn",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 351,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 352,
+  "mutation": "+ and - swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 353,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 353,
+  "mutation": "Eq -> NotEq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 353,
+  "mutation": "In -> NotIn",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 353,
+  "mutation": "And swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 354,
+  "mutation": "+ and - swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 356,
+  "mutation": "+ and - swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 359,
+  "mutation": "NotEq -> Eq",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 367,
+  "mutation": "1 -> 2",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 369,
+  "mutation": "2 -> 3",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 371,
+  "mutation": "0 -> 1",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 375,
+  "mutation": "1 -> 2",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 375,
+  "mutation": "Or swapped",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 375,
+  "mutation": "0 -> 1",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 376,
+  "mutation": "0 -> 1",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 376,
+  "mutation": "1 -> 2",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 376,
+  "mutation": "3 -> 4",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 376,
+  "mutation": "1 -> 2",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 377,
+  "mutation": "False flipped",
+  "killed_by_existing": false,
+  "by": null,
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 378,
+  "mutation": "min -> max",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 380,
+  "mutation": "In -> NotIn",
+  "killed_by_existing": true,
+  "by": "tests.test_astra_estate",
+  "killed_by_extended": null
+ },
+ {
+  "file": "astra_estate.py",
+  "line": 380,
+  "mutation": "0 -> 1",
+  "killed_by_existing": false,
+  "by": null,
+  "killed_by_extended": null
+ }
+]

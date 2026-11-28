@@ -27,6 +27,9 @@ Four readings go beyond the OWASP rows, because the rows cannot see them (found 
     * an agent the organisation does not know (no department) cannot have its identity control satisfied, whatever the evidence says: nobody in the organisation is accountable for it;
     * an approval that gates the agent itself covers every tool the agent uses, so the confirmation is carried into the contract as it is by the check;
     * the injection check (ASI01) applies only where an injected instruction can change something: an agent with no write-capable tool has that control not applicable, with the reason recorded.
+    * round 4 (docs/validation/.../protocols/ROUND4_FIXES.md), found by re-reading the evasions of round 3: an untrusted input that feeds a tool the agent uses reaches the agent;
+      a purpose has to be at least two words, and cannot justify access to a store the organisation does not know; each long-term memory needs its own retention constraint;
+      a delegation chain is followed as far as the design declares it, up to four hops, and a longer chain is read at its strictest.
 
 Approximations, all in the strict direction, and listed in the result's "limits":
     * the design does not say which data a write tool changes, so when the agent has any write tool every data node is treated as writable;
@@ -43,16 +46,20 @@ from astra_model.statuses import NA, SAT, UNV, VIO, State
 import risk_layer
 
 UNASSIGNED = "(unassigned)"
+DEPTH_LIMIT = exposure.DEPTH_LIMIT               # the longest delegation chain the exposure analysis follows
 WARN_PATHS = 500                                  # beyond this the assessment says the design is large
 MAX_PATHS = 5000                                  # beyond this it is refused: the number of paths multiplies with every input, delegation and resource
 ASI_OF = {"iso": "ASI01", "hitl": "ASI02", "least": "ASI03", "supply": "ASI04", "memval": "ASI06", "deleg": "ASI07", "ident": "ASI10", "life": "ASI10"}
 AUTONOMY = {"suggests": "suggest", "approval": "approve", "autonomous": "auto"}
 LIMITS = [
     "The design does not say which data a write tool changes, so when the agent has a write tool every data node counts as writable.",
-    "A path starts only at an untrusted input that the design declares; a design that declares none has no paths.",
+    "A path starts only at an untrusted input that the design declares and that feeds the agent or a tool it uses; a design that declares none has no paths.",
+    "A delegation chain is followed up to the limit of the analysis (four hops). A chain that continues beyond it is read at its strictest, as a delegate with no saved design.",
     "Control statuses come from the existing OWASP checks on the design and from attested evidence records with the control key astra:<kind>; an ASTRA Probe run of this version of the design adds more (a pass for a control the design does not show to be missing, a miss for any).",
     "An agent it delegates to that is not in the inventory with a saved design is assumed to be able to write to a tier-4 resource in no known department: what it can reach is unknown, so the strictest reading applies until its design is saved.",
-    "A data store above its department's tolerance counts as needed only if the design gives a purpose on the data node; the design cannot yet say which of an agent's tools needs which store.",
+    "A data store above its department's tolerance counts as needed only if it is a store of the organisation and the design gives a purpose of at least two words on the data node; the purpose is self-declared and is not judged for truth, and the design cannot yet say which of an agent's tools needs which store.",
+    "Whether a tool is write-capable is taken from the design's own declaration; a write tool declared read-only is not detected.",
+    "Each long-term memory needs its own retention constraint; the design cannot yet say which constraint limits which memory.",
     "A missing rate limit (ASI08) lowers the verdict only for an agent that delegates, and a missing AI disclosure (ASI09) is advisory: neither is an exposure path.",
 ]
 
@@ -103,6 +110,20 @@ def _primary(doc: Dict[str, Any]) -> Dict[str, Any]:
 
 def _norm(s: Any) -> str:
     return " ".join(str(s or "").split()).lower()
+
+
+def _purpose_ok(n: Dict[str, Any]) -> bool:
+    """A purpose has to say something: at least two words. A single letter explains nothing (still self-declared: the check cannot judge whether it is true)."""
+    return len(str((n.get("p") or {}).get("purpose") or "").split()) >= 2
+
+
+def _chain_len(E: Estate, a: str, above: Tuple[str, ...] = ()) -> int:
+    """The longest delegation chain from agent a, in hops, without repeating an agent."""
+    best = 0
+    for b in E.agents[a].may_delegate_to:
+        if b in E.agents and b != a and b not in above:
+            best = max(best, 1 + _chain_len(E, b, above + (a,)))
+    return best
 
 
 def _statuses_for(name: str, src: Source, built: "Built") -> None:
@@ -188,7 +209,7 @@ def _failing(r: Dict[str, Any]) -> bool:
     return r["status"] == "Gap" or (r["status"] == "Partial" and not (r.get("why") or "").startswith("This check is invalid"))
 
 
-def _make_agent(name: str, src: Source, ctx: Ctx, built: "Built", seen: Set[str]) -> Agent:
+def _make_agent(name: str, src: Source, ctx: Ctx, built: "Built", seen: Set[str], level: int = 0) -> Agent:
     doc = src.doc
     prim = _primary(doc)
     tools = _targets(doc, prim["id"], "uses")
@@ -202,10 +223,12 @@ def _make_agent(name: str, src: Source, ctx: Ctx, built: "Built", seen: Set[str]
     if dept is None:
         dept = UNASSIGNED
         built.notes.append(f"{name} is not linked to a department in the organisation: its resources fall in {UNASSIGNED}, which accepts nothing.")
+    fed = {prim["id"]} | {t["id"] for t in tools}                 # an input that feeds a tool the agent uses reaches the agent through it
     untrusted = {n["name"] for n in doc.get("nodes", []) if n.get("type") in ("input", "external") and (n.get("p") or {}).get("untrusted")
-                 and any(e.get("from") == n["id"] and e.get("to") == prim["id"] for e in doc.get("edges", []))}
+                 and any(e.get("from") == n["id"] and e.get("to") in fed for e in doc.get("edges", []))}
     resources: Dict[str, str] = {}
     unjustified: List[str] = []                                   # data stores above the department's tolerance for which the design gives no purpose
+    unknown_store: List[str] = []                                 # data stores above the tolerance that the organisation does not know
     for kind, label in (("data", "reads"), ("memory", "stores")):
         for n in _targets(doc, prim["id"], label):
             store = ctx.stores.get(_norm(n["name"])) if kind == "data" else None
@@ -218,8 +241,11 @@ def _make_agent(name: str, src: Source, ctx: Ctx, built: "Built", seen: Set[str]
             built.estate.res[rid] = (rdept, tier, "data" if kind == "data" else "memory")
             built.resources[rid] = {"name": n["name"], "department_ext": rdept, "tier": tier, "declared": declared, "matched": store is not None}
             resources[rid] = "write" if (kind == "memory" or write) else "read"
-            if kind == "data" and tier > ctx.tolerance.get(rdept, risk_layer.DEFAULT_TOLERANCE) and not str((n.get("p") or {}).get("purpose") or "").strip():
-                unjustified.append(f"{n['name']} (tier {tier})")
+            if kind == "data" and tier > ctx.tolerance.get(rdept, risk_layer.DEFAULT_TOLERANCE):
+                if store is None:             # a purpose cannot justify access to a store the organisation does not know
+                    unknown_store.append(f"{n['name']} (tier {tier})")
+                elif not _purpose_ok(n):
+                    unjustified.append(f"{n['name']} (tier {tier})")
     delegates =[n["name"] for n in _targets(doc, prim["id"], "delegates")]
     agent = Agent(name, dept, autonomy=AUTONOMY.get((prim.get("p") or {}).get("auto"), "approve"), tools={t["name"]: {} for t in tools}, write_tools=write, hitl_tools=write if gates_agent else write & gated,
                   resources=resources, may_delegate_to=set(delegates), components={n["name"]: True for n in _targets(doc, prim["id"], "connects")}, inputs=untrusted, baseline_monitored=src.monitored,
@@ -231,24 +257,38 @@ def _make_agent(name: str, src: Source, ctx: Ctx, built: "Built", seen: Set[str]
         statuses.adverse(built.state, ("ident", name), UNV)
         built.why[("ident", name)] = (f"ASI10: {name} is not linked to a department in the organisation, so nobody in it is accountable for the agent. "
                                       "Add the agent to the organisation.")
+    long_mem = list({n["id"]: n for n in _targets(doc, prim["id"], "stores") if (n.get("p") or {}).get("long")}.values())      # each memory once, however often the design repeats the edge
+    retention = [n for n in doc.get("nodes", []) if n.get("type") == "constraint" and (n.get("p") or {}).get("kind") == "retention"]
+    if len(long_mem) > len(retention):                             # the check sees one retention limit; each long-term memory needs its own
+        statuses.adverse(built.state, ("memval", name), VIO)
+        built.why[("memval", name)] = f"ASI06: {len(long_mem)} long-term memories but {len(retention)} retention constraint(s); each long-term memory needs its own limit."
     if unjustified:                                                # least privilege: access the department does not accept has to be explained, and evidence cannot stand in for that
         statuses.adverse(built.state, ("least", name), UNV)
         built.why[("least", name)] = (f"ASI03: the design gives no purpose for {', '.join(unjustified)}, which the department's tolerance does not accept; "
-                                      "declared tool scopes do not show that the agent needs this data. Add a purpose to the data node.")
+                                      "declared tool scopes do not show that the agent needs this data. Add a purpose of at least two words to the data node.")
+    if unknown_store:                                              # a purpose cannot stand in for a store the organisation does not know
+        statuses.adverse(built.state, ("least", name), UNV)
+        built.why[("least", name)] = (f"ASI03: {', '.join(unknown_store)} is not a data store of the organisation, so a purpose cannot justify the access. "
+                                      "Add the store to the organisation with a ratified tier.")
     seen.add(_norm(name))
     for d in delegates:
         if _norm(d) in seen or d in built.estate.agents:
             continue
         other = ctx.others.get(_norm(d))
-        if other is not None:
-            _make_agent(d, other, ctx, built, seen)
+        beyond = other is not None and level + 1 >= DEPTH_LIMIT and bool(_targets(other.doc, _primary(other.doc)["id"], "delegates"))    # the chain continues past what is followed
+        if other is not None and not beyond:
+            _make_agent(d, other, ctx, built, seen, level + 1)
         else:
             rid = f"unknown-reach:{d}"                                 # the strictest reading: it may write to a tier-4 resource in no known department
             built.estate.res[rid] = (UNASSIGNED, 4, "data")
             built.resources[rid] = {"name": f"what {d} can reach (unknown)", "department_ext": UNASSIGNED, "tier": 4, "declared": False, "matched": False}
             built.estate.agents[d] = Agent(d, UNASSIGNED, resources={rid: "write"})
-            built.notes.append(f"{d} is not in the inventory with a saved design: what it can reach is unknown, so it is read at its strictest (a write to a tier-4 resource) until its design is saved.")
-            built.unmapped.append({"agent": d, "node": d, "kind": "agent", "reason": "delegate with no saved design"})
+            if beyond:
+                built.notes.append(f"{d} is {DEPTH_LIMIT} delegations from the primary agent and delegates further: the chain is longer than the {DEPTH_LIMIT} hops that are followed, so what lies beyond is read at its strictest.")
+                built.unmapped.append({"agent": d, "node": d, "kind": "agent", "reason": "delegation chain longer than the analysis follows"})
+            else:
+                built.notes.append(f"{d} is not in the inventory with a saved design: what it can reach is unknown, so it is read at its strictest (a write to a tier-4 resource) until its design is saved.")
+                built.unmapped.append({"agent": d, "node": d, "kind": "agent", "reason": "delegate with no saved design"})
     return agent
 
 
@@ -266,6 +306,8 @@ def build(primary: Source, ctx: Ctx) -> Built:
     name = str(_primary(primary.doc)["name"]).strip()
     built = Built(Estate({}, {}, {}), State(), {}, {}, [], [], name, [])
     _make_agent(name, primary, ctx, built, set())
+    lead = built.estate.agents[name]
+    lead.max_depth = max(lead.max_depth, min(_chain_len(built.estate, name), DEPTH_LIMIT))    # follow every delegation the design declares, up to the limit
     for _rid, (dept, _tier, _kind) in built.estate.res.items():
         built.estate.tau.setdefault(dept, ctx.tolerance.get(dept, risk_layer.DEFAULT_TOLERANCE))
     bad = E_.problems(built.estate)
@@ -309,6 +351,8 @@ def suggest(b: Built, paths: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
             s.update(action="manual", label=f"Close the gap in {kind} for {agent}" + ("" if mine else f": fix it in the design of {agent}"), why=e["why"])
         elif e["state"] == "UNV" and kind == "ident" and "not linked to a department" in e["why"]:
             s.update(action="manual", label="Add the agent to the organisation, in a department" + ("" if mine else f" ({agent})"), why=e["why"])
+        elif e["state"] == "UNV" and kind == "least" and "is not a data store of the organisation" in e["why"]:
+            s.update(action="manual", label="Add the store to the organisation, with a ratified tier" + ("" if mine else f" ({agent})"), why=e["why"])
         elif e["state"] == "UNV" and kind == "least" and "gives no purpose" in e["why"]:
             s.update(action="manual", label="Say why the agent needs this data: add a purpose to the data node" + ("" if mine else f" ({agent})"), why=e["why"])
         else:
