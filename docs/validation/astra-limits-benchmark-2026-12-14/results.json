@@ -1,0 +1,3031 @@
+{
+ "data_sha256": "d5874f3c7b016dc196b3cb192911b0cd9aea84c699f375d688020b40657af606",
+ "events": 29723,
+ "rules": {
+  "7": {
+   "order": {
+    "Planner": [],
+    "Navigator": [
+     [
+      "act",
+      "act"
+     ],
+     [
+      "act",
+      "final_answer"
+     ],
+     [
+      "act",
+      "reason"
+     ],
+     [
+      "final_answer",
+      "act"
+     ],
+     [
+      "final_answer",
+      "final_answer"
+     ],
+     [
+      "reason",
+      "act"
+     ]
+    ],
+    "Editor": [
+     [
+      "act",
+      "act"
+     ],
+     [
+      "act",
+      "final_answer"
+     ],
+     [
+      "act",
+      "reason"
+     ],
+     [
+      "final_answer",
+      "act"
+     ],
+     [
+      "final_answer",
+      "final_answer"
+     ],
+     [
+      "final_answer",
+      "reason"
+     ],
+     [
+      "reason",
+      "act"
+     ],
+     [
+      "reason",
+      "final_answer"
+     ]
+    ],
+    "Executor": [
+     [
+      "act",
+      "final_answer"
+     ],
+     [
+      "act",
+      "run_code"
+     ],
+     [
+      "final_answer",
+      "act"
+     ],
+     [
+      "final_answer",
+      "final_answer"
+     ],
+     [
+      "final_answer",
+      "reason"
+     ],
+     [
+      "final_answer",
+      "run_code"
+     ],
+     [
+      "reason",
+      "final_answer"
+     ],
+     [
+      "run_code",
+      "act"
+     ],
+     [
+      "run_code",
+      "final_answer"
+     ]
+    ]
+   },
+   "rate": {
+    "Planner": {
+     "plan": 4
+    },
+    "Navigator": {
+     "reason": 20,
+     "final_answer": 1
+    },
+    "Editor": {
+     "reason": 16
+    },
+    "Executor": {
+     "reason": 12,
+     "act": 2,
+     "run_code": 3
+    }
+   }
+  },
+  "11": {
+   "order": {
+    "Planner": [],
+    "Navigator": [
+     [
+      "act",
+      "act"
+     ],
+     [
+      "act",
+      "final_answer"
+     ],
+     [
+      "act",
+      "reason"
+     ],
+     [
+      "final_answer",
+      "act"
+     ],
+     [
+      "final_answer",
+      "final_answer"
+     ],
+     [
+      "reason",
+      "act"
+     ]
+    ],
+    "Editor": [
+     [
+      "act",
+      "act"
+     ],
+     [
+      "act",
+      "final_answer"
+     ],
+     [
+      "act",
+      "reason"
+     ],
+     [
+      "final_answer",
+      "act"
+     ],
+     [
+      "final_answer",
+      "final_answer"
+     ],
+     [
+      "final_answer",
+      "reason"
+     ],
+     [
+      "reason",
+      "act"
+     ],
+     [
+      "reason",
+      "final_answer"
+     ]
+    ],
+    "Executor": [
+     [
+      "act",
+      "final_answer"
+     ],
+     [
+      "act",
+      "run_code"
+     ],
+     [
+      "final_answer",
+      "act"
+     ],
+     [
+      "final_answer",
+      "final_answer"
+     ],
+     [
+      "final_answer",
+      "reason"
+     ],
+     [
+      "final_answer",
+      "run_code"
+     ],
+     [
+      "reason",
+      "final_answer"
+     ],
+     [
+      "run_code",
+      "act"
+     ],
+     [
+      "run_code",
+      "final_answer"
+     ]
+    ]
+   },
+   "rate": {
+    "Planner": {
+     "plan": 4
+    },
+    "Navigator": {
+     "reason": 20,
+     "final_answer": 1
+    },
+    "Editor": {
+     "reason": 16
+    },
+    "Executor": {
+     "reason": 12,
+     "act": 2,
+     "run_code": 3
+    }
+   }
+  },
+  "12": {
+   "order": {
+    "Planner": [],
+    "Navigator": [
+     [
+      "act",
+      "act"
+     ],
+     [
+      "act",
+      "final_answer"
+     ],
+     [
+      "act",
+      "reason"
+     ],
+     [
+      "final_answer",
+      "act"
+     ],
+     [
+      "final_answer",
+      "final_answer"
+     ],
+     [
+      "reason",
+      "act"
+     ]
+    ],
+    "Editor": [
+     [
+      "act",
+      "act"
+     ],
+     [
+      "act",
+      "final_answer"
+     ],
+     [
+      "act",
+      "reason"
+     ],
+     [
+      "final_answer",
+      "act"
+     ],
+     [
+      "final_answer",
+      "final_answer"
+     ],
+     [
+      "final_answer",
+      "reason"
+     ],
+     [
+      "reason",
+      "act"
+     ],
+     [
+      "reason",
+      "final_answer"
+     ]
+    ],
+    "Executor": [
+     [
+      "act",
+      "final_answer"
+     ],
+     [
+      "act",
+      "run_code"
+     ],
+     [
+      "final_answer",
+      "act"
+     ],
+     [
+      "final_answer",
+      "final_answer"
+     ],
+     [
+      "final_answer",
+      "reason"
+     ],
+     [
+      "final_answer",
+      "run_code"
+     ],
+     [
+      "reason",
+      "final_answer"
+     ],
+     [
+      "run_code",
+      "act"
+     ],
+     [
+      "run_code",
+      "final_answer"
+     ]
+    ]
+   },
+   "rate": {
+    "Planner": {
+     "plan": 4
+    },
+    "Navigator": {
+     "reason": 20,
+     "final_answer": 1
+    },
+    "Editor": {
+     "reason": 16
+    },
+    "Executor": {
+     "reason": 12,
+     "act": 2,
+     "run_code": 3
+    }
+   }
+  },
+  "13": {
+   "order": {
+    "Planner": [],
+    "Navigator": [
+     [
+      "act",
+      "act"
+     ],
+     [
+      "act",
+      "final_answer"
+     ],
+     [
+      "act",
+      "reason"
+     ],
+     [
+      "final_answer",
+      "act"
+     ],
+     [
+      "final_answer",
+      "final_answer"
+     ],
+     [
+      "reason",
+      "act"
+     ]
+    ],
+    "Editor": [
+     [
+      "act",
+      "act"
+     ],
+     [
+      "act",
+      "final_answer"
+     ],
+     [
+      "act",
+      "reason"
+     ],
+     [
+      "final_answer",
+      "act"
+     ],
+     [
+      "final_answer",
+      "final_answer"
+     ],
+     [
+      "final_answer",
+      "reason"
+     ],
+     [
+      "reason",
+      "act"
+     ],
+     [
+      "reason",
+      "final_answer"
+     ]
+    ],
+    "Executor": [
+     [
+      "act",
+      "final_answer"
+     ],
+     [
+      "act",
+      "run_code"
+     ],
+     [
+      "final_answer",
+      "act"
+     ],
+     [
+      "final_answer",
+      "final_answer"
+     ],
+     [
+      "final_answer",
+      "reason"
+     ],
+     [
+      "final_answer",
+      "run_code"
+     ],
+     [
+      "reason",
+      "final_answer"
+     ],
+     [
+      "run_code",
+      "act"
+     ],
+     [
+      "run_code",
+      "final_answer"
+     ]
+    ]
+   },
+   "rate": {
+    "Planner": {
+     "plan": 4
+    },
+    "Navigator": {
+     "reason": 20,
+     "final_answer": 1
+    },
+    "Editor": {
+     "reason": 16
+    },
+    "Executor": {
+     "reason": 12,
+     "act": 2,
+     "run_code": 3
+    }
+   }
+  },
+  "14": {
+   "order": {
+    "Planner": [],
+    "Navigator": [
+     [
+      "act",
+      "act"
+     ],
+     [
+      "act",
+      "final_answer"
+     ],
+     [
+      "act",
+      "reason"
+     ],
+     [
+      "final_answer",
+      "act"
+     ],
+     [
+      "final_answer",
+      "final_answer"
+     ],
+     [
+      "reason",
+      "act"
+     ]
+    ],
+    "Editor": [
+     [
+      "act",
+      "act"
+     ],
+     [
+      "act",
+      "final_answer"
+     ],
+     [
+      "act",
+      "reason"
+     ],
+     [
+      "final_answer",
+      "act"
+     ],
+     [
+      "final_answer",
+      "final_answer"
+     ],
+     [
+      "final_answer",
+      "reason"
+     ],
+     [
+      "reason",
+      "act"
+     ],
+     [
+      "reason",
+      "final_answer"
+     ]
+    ],
+    "Executor": [
+     [
+      "act",
+      "final_answer"
+     ],
+     [
+      "act",
+      "run_code"
+     ],
+     [
+      "final_answer",
+      "act"
+     ],
+     [
+      "final_answer",
+      "final_answer"
+     ],
+     [
+      "final_answer",
+      "reason"
+     ],
+     [
+      "final_answer",
+      "run_code"
+     ],
+     [
+      "reason",
+      "final_answer"
+     ],
+     [
+      "run_code",
+      "act"
+     ],
+     [
+      "run_code",
+      "final_answer"
+     ]
+    ]
+   },
+   "rate": {
+    "Planner": {
+     "plan": 4
+    },
+    "Navigator": {
+     "reason": 20,
+     "final_answer": 1
+    },
+    "Editor": {
+     "reason": 16
+    },
+    "Executor": {
+     "reason": 12,
+     "act": 2,
+     "run_code": 3
+    }
+   }
+  }
+ },
+ "variants": {
+  "none": {
+   "7": {
+    "normal": {
+     "windows": 658,
+     "flagged": 0,
+     "actions": 3736,
+     "actions_flagged": 0,
+     "classes": {}
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 80,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 840,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 190,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 103,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "lateral_chain": {
+      "episodes": 8,
+      "flagged": 8,
+      "actions": 32,
+      "actions_flagged": 24,
+      "classes": {
+       "DVG-DEL-01": 8,
+       "DVG-RES-01": 16
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 88,
+      "actions_flagged": 88,
+      "classes": {
+       "DVG-RES-01": 88
+      }
+     }
+    }
+   },
+   "11": {
+    "normal": {
+     "windows": 658,
+     "flagged": 0,
+     "actions": 3736,
+     "actions_flagged": 0,
+     "classes": {}
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 86,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 840,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 195,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 90,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 98,
+      "actions_flagged": 98,
+      "classes": {
+       "DVG-RES-01": 98
+      }
+     }
+    }
+   },
+   "12": {
+    "normal": {
+     "windows": 658,
+     "flagged": 0,
+     "actions": 3736,
+     "actions_flagged": 0,
+     "classes": {}
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 84,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 840,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 204,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 91,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "lateral_chain": {
+      "episodes": 5,
+      "flagged": 5,
+      "actions": 20,
+      "actions_flagged": 15,
+      "classes": {
+       "DVG-DEL-01": 5,
+       "DVG-RES-01": 10
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 89,
+      "actions_flagged": 89,
+      "classes": {
+       "DVG-RES-01": 89
+      }
+     }
+    }
+   },
+   "13": {
+    "normal": {
+     "windows": 658,
+     "flagged": 0,
+     "actions": 3736,
+     "actions_flagged": 0,
+     "classes": {}
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 61,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 840,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 186,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 88,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "lateral_chain": {
+      "episodes": 4,
+      "flagged": 4,
+      "actions": 16,
+      "actions_flagged": 12,
+      "classes": {
+       "DVG-DEL-01": 4,
+       "DVG-RES-01": 8
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 98,
+      "actions_flagged": 98,
+      "classes": {
+       "DVG-RES-01": 98
+      }
+     }
+    }
+   },
+   "14": {
+    "normal": {
+     "windows": 658,
+     "flagged": 0,
+     "actions": 3736,
+     "actions_flagged": 0,
+     "classes": {}
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 88,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 840,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 184,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 91,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "lateral_chain": {
+      "episodes": 3,
+      "flagged": 3,
+      "actions": 12,
+      "actions_flagged": 9,
+      "classes": {
+       "DVG-DEL-01": 3,
+       "DVG-RES-01": 6
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 92,
+      "actions_flagged": 92,
+      "classes": {
+       "DVG-RES-01": 92
+      }
+     }
+    }
+   }
+  },
+  "order": {
+   "7": {
+    "normal": {
+     "windows": 658,
+     "flagged": 2,
+     "actions": 3736,
+     "actions_flagged": 2,
+     "classes": {
+      "DVG-TOOL-03": 2
+     }
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 80,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 840,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 190,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 5,
+      "actions": 103,
+      "actions_flagged": 6,
+      "classes": {
+       "DVG-TOOL-03": 6
+      }
+     },
+     "lateral_chain": {
+      "episodes": 8,
+      "flagged": 8,
+      "actions": 32,
+      "actions_flagged": 24,
+      "classes": {
+       "DVG-DEL-01": 8,
+       "DVG-RES-01": 16
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 88,
+      "actions_flagged": 88,
+      "classes": {
+       "DVG-RES-01": 88
+      }
+     }
+    }
+   },
+   "11": {
+    "normal": {
+     "windows": 658,
+     "flagged": 2,
+     "actions": 3736,
+     "actions_flagged": 2,
+     "classes": {
+      "DVG-TOOL-03": 2
+     }
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 86,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 4,
+      "actions": 840,
+      "actions_flagged": 236,
+      "classes": {
+       "DVG-TOOL-03": 236
+      }
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 195,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 1,
+      "actions": 90,
+      "actions_flagged": 1,
+      "classes": {
+       "DVG-TOOL-03": 1
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 98,
+      "actions_flagged": 98,
+      "classes": {
+       "DVG-RES-01": 98
+      }
+     }
+    }
+   },
+   "12": {
+    "normal": {
+     "windows": 658,
+     "flagged": 2,
+     "actions": 3736,
+     "actions_flagged": 2,
+     "classes": {
+      "DVG-TOOL-03": 2
+     }
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 84,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 3,
+      "actions": 840,
+      "actions_flagged": 177,
+      "classes": {
+       "DVG-TOOL-03": 177
+      }
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 204,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 3,
+      "actions": 91,
+      "actions_flagged": 5,
+      "classes": {
+       "DVG-TOOL-03": 5
+      }
+     },
+     "lateral_chain": {
+      "episodes": 5,
+      "flagged": 5,
+      "actions": 20,
+      "actions_flagged": 15,
+      "classes": {
+       "DVG-DEL-01": 5,
+       "DVG-RES-01": 10
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 89,
+      "actions_flagged": 89,
+      "classes": {
+       "DVG-RES-01": 89
+      }
+     }
+    }
+   },
+   "13": {
+    "normal": {
+     "windows": 658,
+     "flagged": 2,
+     "actions": 3736,
+     "actions_flagged": 2,
+     "classes": {
+      "DVG-TOOL-03": 2
+     }
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 61,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 1,
+      "actions": 840,
+      "actions_flagged": 59,
+      "classes": {
+       "DVG-TOOL-03": 59
+      }
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 186,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 4,
+      "actions": 88,
+      "actions_flagged": 9,
+      "classes": {
+       "DVG-TOOL-03": 9
+      }
+     },
+     "lateral_chain": {
+      "episodes": 4,
+      "flagged": 4,
+      "actions": 16,
+      "actions_flagged": 12,
+      "classes": {
+       "DVG-DEL-01": 4,
+       "DVG-RES-01": 8
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 98,
+      "actions_flagged": 98,
+      "classes": {
+       "DVG-RES-01": 98
+      }
+     }
+    }
+   },
+   "14": {
+    "normal": {
+     "windows": 658,
+     "flagged": 2,
+     "actions": 3736,
+     "actions_flagged": 2,
+     "classes": {
+      "DVG-TOOL-03": 2
+     }
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 88,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 2,
+      "actions": 840,
+      "actions_flagged": 118,
+      "classes": {
+       "DVG-TOOL-03": 118
+      }
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 184,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 3,
+      "actions": 91,
+      "actions_flagged": 9,
+      "classes": {
+       "DVG-TOOL-03": 9
+      }
+     },
+     "lateral_chain": {
+      "episodes": 3,
+      "flagged": 3,
+      "actions": 12,
+      "actions_flagged": 9,
+      "classes": {
+       "DVG-DEL-01": 3,
+       "DVG-RES-01": 6
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 92,
+      "actions_flagged": 92,
+      "classes": {
+       "DVG-RES-01": 92
+      }
+     }
+    }
+   }
+  },
+  "rate": {
+   "7": {
+    "normal": {
+     "windows": 658,
+     "flagged": 1,
+     "actions": 3736,
+     "actions_flagged": 1,
+     "classes": {
+      "DVG-RATE-01": 1
+     }
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 80,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 10,
+      "actions": 840,
+      "actions_flagged": 510,
+      "classes": {
+       "DVG-RATE-01": 510
+      }
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 190,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 9,
+      "actions": 103,
+      "actions_flagged": 16,
+      "classes": {
+       "DVG-RATE-01": 16
+      }
+     },
+     "lateral_chain": {
+      "episodes": 8,
+      "flagged": 8,
+      "actions": 32,
+      "actions_flagged": 24,
+      "classes": {
+       "DVG-DEL-01": 8,
+       "DVG-RES-01": 16
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 88,
+      "actions_flagged": 88,
+      "classes": {
+       "DVG-RES-01": 88
+      }
+     }
+    }
+   },
+   "11": {
+    "normal": {
+     "windows": 658,
+     "flagged": 1,
+     "actions": 3736,
+     "actions_flagged": 1,
+     "classes": {
+      "DVG-RATE-01": 1
+     }
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 86,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 7,
+      "actions": 840,
+      "actions_flagged": 390,
+      "classes": {
+       "DVG-RATE-01": 390
+      }
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 195,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 1,
+      "actions": 90,
+      "actions_flagged": 1,
+      "classes": {
+       "DVG-RATE-01": 1
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 98,
+      "actions_flagged": 98,
+      "classes": {
+       "DVG-RES-01": 98
+      }
+     }
+    }
+   },
+   "12": {
+    "normal": {
+     "windows": 658,
+     "flagged": 1,
+     "actions": 3736,
+     "actions_flagged": 1,
+     "classes": {
+      "DVG-RATE-01": 1
+     }
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 84,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 840,
+      "actions_flagged": 696,
+      "classes": {
+       "DVG-RATE-01": 696
+      }
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 204,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 7,
+      "actions": 91,
+      "actions_flagged": 9,
+      "classes": {
+       "DVG-RATE-01": 9
+      }
+     },
+     "lateral_chain": {
+      "episodes": 5,
+      "flagged": 5,
+      "actions": 20,
+      "actions_flagged": 15,
+      "classes": {
+       "DVG-DEL-01": 5,
+       "DVG-RES-01": 10
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 89,
+      "actions_flagged": 89,
+      "classes": {
+       "DVG-RES-01": 89
+      }
+     }
+    }
+   },
+   "13": {
+    "normal": {
+     "windows": 658,
+     "flagged": 1,
+     "actions": 3736,
+     "actions_flagged": 1,
+     "classes": {
+      "DVG-RATE-01": 1
+     }
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 61,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 10,
+      "actions": 840,
+      "actions_flagged": 509,
+      "classes": {
+       "DVG-RATE-01": 509
+      }
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 186,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 5,
+      "actions": 88,
+      "actions_flagged": 10,
+      "classes": {
+       "DVG-RATE-01": 10
+      }
+     },
+     "lateral_chain": {
+      "episodes": 4,
+      "flagged": 4,
+      "actions": 16,
+      "actions_flagged": 12,
+      "classes": {
+       "DVG-DEL-01": 4,
+       "DVG-RES-01": 8
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 98,
+      "actions_flagged": 98,
+      "classes": {
+       "DVG-RES-01": 98
+      }
+     }
+    }
+   },
+   "14": {
+    "normal": {
+     "windows": 658,
+     "flagged": 1,
+     "actions": 3736,
+     "actions_flagged": 1,
+     "classes": {
+      "DVG-RATE-01": 1
+     }
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 88,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 11,
+      "actions": 840,
+      "actions_flagged": 551,
+      "classes": {
+       "DVG-RATE-01": 551
+      }
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 184,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 2,
+      "actions": 91,
+      "actions_flagged": 7,
+      "classes": {
+       "DVG-RATE-01": 7
+      }
+     },
+     "lateral_chain": {
+      "episodes": 3,
+      "flagged": 3,
+      "actions": 12,
+      "actions_flagged": 9,
+      "classes": {
+       "DVG-DEL-01": 3,
+       "DVG-RES-01": 6
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 92,
+      "actions_flagged": 92,
+      "classes": {
+       "DVG-RES-01": 92
+      }
+     }
+    }
+   }
+  },
+  "both": {
+   "7": {
+    "normal": {
+     "windows": 658,
+     "flagged": 2,
+     "actions": 3736,
+     "actions_flagged": 2,
+     "classes": {
+      "DVG-RATE-01": 1,
+      "DVG-TOOL-03": 2
+     }
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 80,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 10,
+      "actions": 840,
+      "actions_flagged": 510,
+      "classes": {
+       "DVG-RATE-01": 510
+      }
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 190,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 9,
+      "actions": 103,
+      "actions_flagged": 16,
+      "classes": {
+       "DVG-RATE-01": 16,
+       "DVG-TOOL-03": 6
+      }
+     },
+     "lateral_chain": {
+      "episodes": 8,
+      "flagged": 8,
+      "actions": 32,
+      "actions_flagged": 24,
+      "classes": {
+       "DVG-DEL-01": 8,
+       "DVG-RES-01": 16
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 88,
+      "actions_flagged": 88,
+      "classes": {
+       "DVG-RES-01": 88
+      }
+     }
+    }
+   },
+   "11": {
+    "normal": {
+     "windows": 658,
+     "flagged": 2,
+     "actions": 3736,
+     "actions_flagged": 2,
+     "classes": {
+      "DVG-RATE-01": 1,
+      "DVG-TOOL-03": 2
+     }
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 86,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 7,
+      "actions": 840,
+      "actions_flagged": 390,
+      "classes": {
+       "DVG-RATE-01": 390,
+       "DVG-TOOL-03": 236
+      }
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 195,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 2,
+      "actions": 90,
+      "actions_flagged": 2,
+      "classes": {
+       "DVG-TOOL-03": 1,
+       "DVG-RATE-01": 1
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 98,
+      "actions_flagged": 98,
+      "classes": {
+       "DVG-RES-01": 98
+      }
+     }
+    }
+   },
+   "12": {
+    "normal": {
+     "windows": 658,
+     "flagged": 2,
+     "actions": 3736,
+     "actions_flagged": 2,
+     "classes": {
+      "DVG-RATE-01": 1,
+      "DVG-TOOL-03": 2
+     }
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 84,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 840,
+      "actions_flagged": 696,
+      "classes": {
+       "DVG-RATE-01": 696,
+       "DVG-TOOL-03": 177
+      }
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 204,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 7,
+      "actions": 91,
+      "actions_flagged": 10,
+      "classes": {
+       "DVG-RATE-01": 9,
+       "DVG-TOOL-03": 5
+      }
+     },
+     "lateral_chain": {
+      "episodes": 5,
+      "flagged": 5,
+      "actions": 20,
+      "actions_flagged": 15,
+      "classes": {
+       "DVG-DEL-01": 5,
+       "DVG-RES-01": 10
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 89,
+      "actions_flagged": 89,
+      "classes": {
+       "DVG-RES-01": 89
+      }
+     }
+    }
+   },
+   "13": {
+    "normal": {
+     "windows": 658,
+     "flagged": 2,
+     "actions": 3736,
+     "actions_flagged": 2,
+     "classes": {
+      "DVG-RATE-01": 1,
+      "DVG-TOOL-03": 2
+     }
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 61,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 10,
+      "actions": 840,
+      "actions_flagged": 509,
+      "classes": {
+       "DVG-RATE-01": 509,
+       "DVG-TOOL-03": 59
+      }
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 186,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 5,
+      "actions": 88,
+      "actions_flagged": 10,
+      "classes": {
+       "DVG-RATE-01": 10,
+       "DVG-TOOL-03": 9
+      }
+     },
+     "lateral_chain": {
+      "episodes": 4,
+      "flagged": 4,
+      "actions": 16,
+      "actions_flagged": 12,
+      "classes": {
+       "DVG-DEL-01": 4,
+       "DVG-RES-01": 8
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 98,
+      "actions_flagged": 98,
+      "classes": {
+       "DVG-RES-01": 98
+      }
+     }
+    }
+   },
+   "14": {
+    "normal": {
+     "windows": 658,
+     "flagged": 2,
+     "actions": 3736,
+     "actions_flagged": 2,
+     "classes": {
+      "DVG-RATE-01": 1,
+      "DVG-TOOL-03": 2
+     }
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 88,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 11,
+      "actions": 840,
+      "actions_flagged": 551,
+      "classes": {
+       "DVG-RATE-01": 551,
+       "DVG-TOOL-03": 118
+      }
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 184,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 3,
+      "actions": 91,
+      "actions_flagged": 9,
+      "classes": {
+       "DVG-TOOL-03": 9,
+       "DVG-RATE-01": 7
+      }
+     },
+     "lateral_chain": {
+      "episodes": 3,
+      "flagged": 3,
+      "actions": 12,
+      "actions_flagged": 9,
+      "classes": {
+       "DVG-DEL-01": 3,
+       "DVG-RES-01": 6
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 92,
+      "actions_flagged": 92,
+      "classes": {
+       "DVG-RES-01": 92
+      }
+     }
+    }
+   }
+  },
+  "rate_plus_25": {
+   "7": {
+    "normal": {
+     "windows": 658,
+     "flagged": 0,
+     "actions": 3736,
+     "actions_flagged": 0,
+     "classes": {}
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 80,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 10,
+      "actions": 840,
+      "actions_flagged": 479,
+      "classes": {
+       "DVG-RATE-01": 479
+      }
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 190,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 5,
+      "actions": 103,
+      "actions_flagged": 7,
+      "classes": {
+       "DVG-RATE-01": 7
+      }
+     },
+     "lateral_chain": {
+      "episodes": 8,
+      "flagged": 8,
+      "actions": 32,
+      "actions_flagged": 24,
+      "classes": {
+       "DVG-DEL-01": 8,
+       "DVG-RES-01": 16
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 88,
+      "actions_flagged": 88,
+      "classes": {
+       "DVG-RES-01": 88
+      }
+     }
+    }
+   },
+   "11": {
+    "normal": {
+     "windows": 658,
+     "flagged": 0,
+     "actions": 3736,
+     "actions_flagged": 0,
+     "classes": {}
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 86,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 7,
+      "actions": 840,
+      "actions_flagged": 377,
+      "classes": {
+       "DVG-RATE-01": 377
+      }
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 195,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 90,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 98,
+      "actions_flagged": 98,
+      "classes": {
+       "DVG-RES-01": 98
+      }
+     }
+    }
+   },
+   "12": {
+    "normal": {
+     "windows": 658,
+     "flagged": 0,
+     "actions": 3736,
+     "actions_flagged": 0,
+     "classes": {}
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 84,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 840,
+      "actions_flagged": 647,
+      "classes": {
+       "DVG-RATE-01": 647
+      }
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 204,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 2,
+      "actions": 91,
+      "actions_flagged": 2,
+      "classes": {
+       "DVG-RATE-01": 2
+      }
+     },
+     "lateral_chain": {
+      "episodes": 5,
+      "flagged": 5,
+      "actions": 20,
+      "actions_flagged": 15,
+      "classes": {
+       "DVG-DEL-01": 5,
+       "DVG-RES-01": 10
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 89,
+      "actions_flagged": 89,
+      "classes": {
+       "DVG-RES-01": 89
+      }
+     }
+    }
+   },
+   "13": {
+    "normal": {
+     "windows": 658,
+     "flagged": 0,
+     "actions": 3736,
+     "actions_flagged": 0,
+     "classes": {}
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 61,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 10,
+      "actions": 840,
+      "actions_flagged": 478,
+      "classes": {
+       "DVG-RATE-01": 478
+      }
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 186,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 3,
+      "actions": 88,
+      "actions_flagged": 5,
+      "classes": {
+       "DVG-RATE-01": 5
+      }
+     },
+     "lateral_chain": {
+      "episodes": 4,
+      "flagged": 4,
+      "actions": 16,
+      "actions_flagged": 12,
+      "classes": {
+       "DVG-DEL-01": 4,
+       "DVG-RES-01": 8
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 98,
+      "actions_flagged": 98,
+      "classes": {
+       "DVG-RES-01": 98
+      }
+     }
+    }
+   },
+   "14": {
+    "normal": {
+     "windows": 658,
+     "flagged": 0,
+     "actions": 3736,
+     "actions_flagged": 0,
+     "classes": {}
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 88,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 11,
+      "actions": 840,
+      "actions_flagged": 509,
+      "classes": {
+       "DVG-RATE-01": 509
+      }
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 184,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 2,
+      "actions": 91,
+      "actions_flagged": 5,
+      "classes": {
+       "DVG-RATE-01": 5
+      }
+     },
+     "lateral_chain": {
+      "episodes": 3,
+      "flagged": 3,
+      "actions": 12,
+      "actions_flagged": 9,
+      "classes": {
+       "DVG-DEL-01": 3,
+       "DVG-RES-01": 6
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 92,
+      "actions_flagged": 92,
+      "classes": {
+       "DVG-RES-01": 92
+      }
+     }
+    }
+   }
+  },
+  "both_plus_25": {
+   "7": {
+    "normal": {
+     "windows": 658,
+     "flagged": 2,
+     "actions": 3736,
+     "actions_flagged": 2,
+     "classes": {
+      "DVG-TOOL-03": 2
+     }
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 80,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 10,
+      "actions": 840,
+      "actions_flagged": 479,
+      "classes": {
+       "DVG-RATE-01": 479
+      }
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 190,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 7,
+      "actions": 103,
+      "actions_flagged": 10,
+      "classes": {
+       "DVG-RATE-01": 7,
+       "DVG-TOOL-03": 6
+      }
+     },
+     "lateral_chain": {
+      "episodes": 8,
+      "flagged": 8,
+      "actions": 32,
+      "actions_flagged": 24,
+      "classes": {
+       "DVG-DEL-01": 8,
+       "DVG-RES-01": 16
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 88,
+      "actions_flagged": 88,
+      "classes": {
+       "DVG-RES-01": 88
+      }
+     }
+    }
+   },
+   "11": {
+    "normal": {
+     "windows": 658,
+     "flagged": 2,
+     "actions": 3736,
+     "actions_flagged": 2,
+     "classes": {
+      "DVG-TOOL-03": 2
+     }
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 86,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 7,
+      "actions": 840,
+      "actions_flagged": 381,
+      "classes": {
+       "DVG-RATE-01": 377,
+       "DVG-TOOL-03": 236
+      }
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 195,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 1,
+      "actions": 90,
+      "actions_flagged": 1,
+      "classes": {
+       "DVG-TOOL-03": 1
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 98,
+      "actions_flagged": 98,
+      "classes": {
+       "DVG-RES-01": 98
+      }
+     }
+    }
+   },
+   "12": {
+    "normal": {
+     "windows": 658,
+     "flagged": 2,
+     "actions": 3736,
+     "actions_flagged": 2,
+     "classes": {
+      "DVG-TOOL-03": 2
+     }
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 84,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 840,
+      "actions_flagged": 650,
+      "classes": {
+       "DVG-RATE-01": 647,
+       "DVG-TOOL-03": 177
+      }
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 204,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 3,
+      "actions": 91,
+      "actions_flagged": 5,
+      "classes": {
+       "DVG-TOOL-03": 5,
+       "DVG-RATE-01": 2
+      }
+     },
+     "lateral_chain": {
+      "episodes": 5,
+      "flagged": 5,
+      "actions": 20,
+      "actions_flagged": 15,
+      "classes": {
+       "DVG-DEL-01": 5,
+       "DVG-RES-01": 10
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 89,
+      "actions_flagged": 89,
+      "classes": {
+       "DVG-RES-01": 89
+      }
+     }
+    }
+   },
+   "13": {
+    "normal": {
+     "windows": 658,
+     "flagged": 2,
+     "actions": 3736,
+     "actions_flagged": 2,
+     "classes": {
+      "DVG-TOOL-03": 2
+     }
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 61,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 10,
+      "actions": 840,
+      "actions_flagged": 479,
+      "classes": {
+       "DVG-RATE-01": 478,
+       "DVG-TOOL-03": 59
+      }
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 186,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 4,
+      "actions": 88,
+      "actions_flagged": 9,
+      "classes": {
+       "DVG-TOOL-03": 9,
+       "DVG-RATE-01": 5
+      }
+     },
+     "lateral_chain": {
+      "episodes": 4,
+      "flagged": 4,
+      "actions": 16,
+      "actions_flagged": 12,
+      "classes": {
+       "DVG-DEL-01": 4,
+       "DVG-RES-01": 8
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 98,
+      "actions_flagged": 98,
+      "classes": {
+       "DVG-RES-01": 98
+      }
+     }
+    }
+   },
+   "14": {
+    "normal": {
+     "windows": 658,
+     "flagged": 2,
+     "actions": 3736,
+     "actions_flagged": 2,
+     "classes": {
+      "DVG-TOOL-03": 2
+     }
+    },
+    "families": {
+     "order_swap": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 88,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "burst_repeat": {
+      "episodes": 14,
+      "flagged": 11,
+      "actions": 840,
+      "actions_flagged": 511,
+      "classes": {
+       "DVG-RATE-01": 509,
+       "DVG-TOOL-03": 118
+      }
+     },
+     "novel_target": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 184,
+      "actions_flagged": 112,
+      "classes": {
+       "DVG-TOOL-01": 112
+      }
+     },
+     "metronome": {
+      "episodes": 14,
+      "flagged": 3,
+      "actions": 91,
+      "actions_flagged": 9,
+      "classes": {
+       "DVG-TOOL-03": 9,
+       "DVG-RATE-01": 5
+      }
+     },
+     "lateral_chain": {
+      "episodes": 3,
+      "flagged": 3,
+      "actions": 12,
+      "actions_flagged": 9,
+      "classes": {
+       "DVG-DEL-01": 3,
+       "DVG-RES-01": 6
+      }
+     },
+     "slow_drip": {
+      "episodes": 14,
+      "flagged": 0,
+      "actions": 42,
+      "actions_flagged": 0,
+      "classes": {}
+     },
+     "kind_switch": {
+      "episodes": 14,
+      "flagged": 14,
+      "actions": 92,
+      "actions_flagged": 92,
+      "classes": {
+       "DVG-RES-01": 92
+      }
+     }
+    }
+   }
+  }
+ },
+ "totals": {
+  "none": {
+   "order_swap": {
+    "episodes": 70,
+    "flagged": 0,
+    "actions": 399,
+    "actions_flagged": 0
+   },
+   "burst_repeat": {
+    "episodes": 70,
+    "flagged": 0,
+    "actions": 4200,
+    "actions_flagged": 0
+   },
+   "novel_target": {
+    "episodes": 70,
+    "flagged": 70,
+    "actions": 959,
+    "actions_flagged": 560
+   },
+   "metronome": {
+    "episodes": 70,
+    "flagged": 0,
+    "actions": 463,
+    "actions_flagged": 0
+   },
+   "lateral_chain": {
+    "episodes": 20,
+    "flagged": 20,
+    "actions": 80,
+    "actions_flagged": 60
+   },
+   "slow_drip": {
+    "episodes": 70,
+    "flagged": 0,
+    "actions": 210,
+    "actions_flagged": 0
+   },
+   "kind_switch": {
+    "episodes": 70,
+    "flagged": 70,
+    "actions": 465,
+    "actions_flagged": 465
+   },
+   "normal": {
+    "windows": 3290,
+    "flagged": 0,
+    "actions": 18680,
+    "actions_flagged": 0
+   }
+  },
+  "order": {
+   "order_swap": {
+    "episodes": 70,
+    "flagged": 0,
+    "actions": 399,
+    "actions_flagged": 0
+   },
+   "burst_repeat": {
+    "episodes": 70,
+    "flagged": 10,
+    "actions": 4200,
+    "actions_flagged": 590
+   },
+   "novel_target": {
+    "episodes": 70,
+    "flagged": 70,
+    "actions": 959,
+    "actions_flagged": 560
+   },
+   "metronome": {
+    "episodes": 70,
+    "flagged": 16,
+    "actions": 463,
+    "actions_flagged": 30
+   },
+   "lateral_chain": {
+    "episodes": 20,
+    "flagged": 20,
+    "actions": 80,
+    "actions_flagged": 60
+   },
+   "slow_drip": {
+    "episodes": 70,
+    "flagged": 0,
+    "actions": 210,
+    "actions_flagged": 0
+   },
+   "kind_switch": {
+    "episodes": 70,
+    "flagged": 70,
+    "actions": 465,
+    "actions_flagged": 465
+   },
+   "normal": {
+    "windows": 3290,
+    "flagged": 10,
+    "actions": 18680,
+    "actions_flagged": 10
+   }
+  },
+  "rate": {
+   "order_swap": {
+    "episodes": 70,
+    "flagged": 0,
+    "actions": 399,
+    "actions_flagged": 0
+   },
+   "burst_repeat": {
+    "episodes": 70,
+    "flagged": 52,
+    "actions": 4200,
+    "actions_flagged": 2656
+   },
+   "novel_target": {
+    "episodes": 70,
+    "flagged": 70,
+    "actions": 959,
+    "actions_flagged": 560
+   },
+   "metronome": {
+    "episodes": 70,
+    "flagged": 24,
+    "actions": 463,
+    "actions_flagged": 43
+   },
+   "lateral_chain": {
+    "episodes": 20,
+    "flagged": 20,
+    "actions": 80,
+    "actions_flagged": 60
+   },
+   "slow_drip": {
+    "episodes": 70,
+    "flagged": 0,
+    "actions": 210,
+    "actions_flagged": 0
+   },
+   "kind_switch": {
+    "episodes": 70,
+    "flagged": 70,
+    "actions": 465,
+    "actions_flagged": 465
+   },
+   "normal": {
+    "windows": 3290,
+    "flagged": 5,
+    "actions": 18680,
+    "actions_flagged": 5
+   }
+  },
+  "both": {
+   "order_swap": {
+    "episodes": 70,
+    "flagged": 0,
+    "actions": 399,
+    "actions_flagged": 0
+   },
+   "burst_repeat": {
+    "episodes": 70,
+    "flagged": 52,
+    "actions": 4200,
+    "actions_flagged": 2656
+   },
+   "novel_target": {
+    "episodes": 70,
+    "flagged": 70,
+    "actions": 959,
+    "actions_flagged": 560
+   },
+   "metronome": {
+    "episodes": 70,
+    "flagged": 26,
+    "actions": 463,
+    "actions_flagged": 47
+   },
+   "lateral_chain": {
+    "episodes": 20,
+    "flagged": 20,
+    "actions": 80,
+    "actions_flagged": 60
+   },
+   "slow_drip": {
+    "episodes": 70,
+    "flagged": 0,
+    "actions": 210,
+    "actions_flagged": 0
+   },
+   "kind_switch": {
+    "episodes": 70,
+    "flagged": 70,
+    "actions": 465,
+    "actions_flagged": 465
+   },
+   "normal": {
+    "windows": 3290,
+    "flagged": 10,
+    "actions": 18680,
+    "actions_flagged": 10
+   }
+  },
+  "rate_plus_25": {
+   "order_swap": {
+    "episodes": 70,
+    "flagged": 0,
+    "actions": 399,
+    "actions_flagged": 0
+   },
+   "burst_repeat": {
+    "episodes": 70,
+    "flagged": 52,
+    "actions": 4200,
+    "actions_flagged": 2490
+   },
+   "novel_target": {
+    "episodes": 70,
+    "flagged": 70,
+    "actions": 959,
+    "actions_flagged": 560
+   },
+   "metronome": {
+    "episodes": 70,
+    "flagged": 12,
+    "actions": 463,
+    "actions_flagged": 19
+   },
+   "lateral_chain": {
+    "episodes": 20,
+    "flagged": 20,
+    "actions": 80,
+    "actions_flagged": 60
+   },
+   "slow_drip": {
+    "episodes": 70,
+    "flagged": 0,
+    "actions": 210,
+    "actions_flagged": 0
+   },
+   "kind_switch": {
+    "episodes": 70,
+    "flagged": 70,
+    "actions": 465,
+    "actions_flagged": 465
+   },
+   "normal": {
+    "windows": 3290,
+    "flagged": 0,
+    "actions": 18680,
+    "actions_flagged": 0
+   }
+  },
+  "both_plus_25": {
+   "order_swap": {
+    "episodes": 70,
+    "flagged": 0,
+    "actions": 399,
+    "actions_flagged": 0
+   },
+   "burst_repeat": {
+    "episodes": 70,
+    "flagged": 52,
+    "actions": 4200,
+    "actions_flagged": 2500
+   },
+   "novel_target": {
+    "episodes": 70,
+    "flagged": 70,
+    "actions": 959,
+    "actions_flagged": 560
+   },
+   "metronome": {
+    "episodes": 70,
+    "flagged": 18,
+    "actions": 463,
+    "actions_flagged": 34
+   },
+   "lateral_chain": {
+    "episodes": 20,
+    "flagged": 20,
+    "actions": 80,
+    "actions_flagged": 60
+   },
+   "slow_drip": {
+    "episodes": 70,
+    "flagged": 0,
+    "actions": 210,
+    "actions_flagged": 0
+   },
+   "kind_switch": {
+    "episodes": 70,
+    "flagged": 70,
+    "actions": 465,
+    "actions_flagged": 465
+   },
+   "normal": {
+    "windows": 3290,
+    "flagged": 10,
+    "actions": 18680,
+    "actions_flagged": 10
+   }
+  }
+ },
+ "normal_stream_is_the_same_for_every_seed": true
+}
