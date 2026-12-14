@@ -5,9 +5,11 @@ What the document says is only what the design and its assessment say:
     permitted goals         the goals the design pursues (the design needs at least one)
     permitted tasks         the tools the agent uses, each with whether it reads or writes (the design needs at least one)
     autonomy                tools that can run without a person (every tool without an approval on its route) and the tools that need a forced confirmation
-    resource scopes         the data it reads (read-write when the agent has a write tool: the design does not say which data a write tool changes) and its memory
+    resource scopes         the data it reads or writes, and its memory. A store the design draws as written is read-write; a store only read is read-write too when the agent
+                            has a write tool (the design does not say which data a write tool changes)
     delegation              the agents it may delegate to, in execution mode
-    constraints             the controls the design declares and the assessment did not find violated, as OWASP agentic constraints
+    constraints             the controls the design declares and the assessment did not find violated, as OWASP agentic constraints. A control whose check could not see a
+                            write (the design draws one and declares no write tool) is left out
     regulatory mappings     the article-level anchors of the specification for those constraints (indicative: clause-level mapping is still open)
 The agent's owner has to be an email address, as the schema requires; where it comes from is decided by the caller.
 """
@@ -62,18 +64,26 @@ def build_document(doc: Dict[str, Any], assessment: Dict[str, Any], *, owner_ema
     write = {t["name"] for t in tools if (t.get("p") or {}).get("write")}
     ids = {t["name"]: f"T{i}" for i, t in enumerate(tools, 1)}
     memory = AE._targets(doc, prim["id"], "stores")
-    data = AE._targets(doc, prim["id"], "reads")
+    written = [n for n in AE._targets(doc, prim["id"], "writes") if n.get("type") == "data"]
+    data: Dict[str, str] = {}                                          # store name -> access; a store both read and written is listed once, as read-write
+    for n in AE._targets(doc, prim["id"], "reads"):
+        data[n["name"]] = "read-write" if write else "read"
+    for n in written:
+        data[n["name"]] = "read-write"
     delegates = [contract_agent_id(n["name"]) for n in AE._targets(doc, prim["id"], "delegates")]
 
     seen: Dict[str, set] = {}
+    unseen = set()                                                     # kinds whose check could not see a write the design draws: not claimed as constraints
     for p in assessment.get("paths", []):
         for c in p["controls"]:
             if c["agent"] == prim["name"]:
                 seen.setdefault(c["kind"], set()).add(c["status"])
+                if AE.NO_WRITE_TOOL in str(c.get("why") or ""):
+                    unseen.add(c["kind"])
     constraints, mappings, listed = [], [], set()
     for kind, (asi, control) in CONSTRAINT_OF.items():
         st = seen.get(kind)
-        if not st or "VIO" in st or st <= {"NA"} or control in listed:
+        if not st or "VIO" in st or st <= {"NA"} or kind in unseen or control in listed:
             continue
         listed.add(control)
         constraints.append({"asi": asi, "control": control})
@@ -85,7 +95,7 @@ def build_document(doc: Dict[str, Any], assessment: Dict[str, Any], *, owner_ema
         "agent": {"id": agent_id, "owner": owner_email or "", "lifecycle": {"status": lifecycle_status, "expires": expires}, "model_version": version},
         "permitted_goals": [{"id": f"G{i}", "statement": g} for i, g in enumerate(goals, 1)],
         "permitted_tasks": [{"id": ids[t["name"]], "tool": t["name"], "scope": {"access": "write" if t["name"] in write else "read"}} for t in tools],
-        "resource_scopes": {"data": [{"resource": n["name"], "access": "read-write" if write else "read"} for n in data]},
+        "resource_scopes": {"data": [{"resource": name, "access": access} for name, access in data.items()]},
         "delegation": {"may_delegate_to": delegates, "accepts_delegation_from": [], "mode": "execution_only"},
         "autonomy": {"unattended_actions": [ids[t["name"]] for t in tools if t["name"] not in gated],
                      "human_in_the_loop": [{"action": f"{t['name']} (write)", "require": "forced_confirmation"} for t in tools if t["name"] in gated and t["name"] in write]},

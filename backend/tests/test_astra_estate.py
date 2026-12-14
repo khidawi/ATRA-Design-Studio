@@ -614,6 +614,146 @@ def test_the_longest_delegation_chain_ignores_cycles_and_self_delegation():
     assert AE._chain_len(E2, "a") == 2 and AE._chain_len(E2, "b") == 0
 
 
+def org_doc(labels=("writes",), purpose=False, tool=False, agent_approval=False):
+    """A design as the studio starts it from the organisation: the data the agent may write to is joined by a writes line, and no tool is in it."""
+    d = doc(write=True, approval=tool, purpose=purpose, data=())
+    if not tool:
+        gone = {n["id"] for n in d["nodes"] if n["type"] == "tool"}
+        d["nodes"] = [n for n in d["nodes"] if n["id"] not in gone]
+        d["edges"] = [e for e in d["edges"] if e["from"] not in gone and e["to"] not in gone]
+    d["nodes"].append({"id": "d1", "type": "data", "name": "Ledger", "p": {"purpose": "settle customer refunds"} if purpose else {}})
+    d["edges"] += [{"from": "a1", "to": "d1", "label": label} for label in labels]
+    if agent_approval:
+        d["nodes"].append({"id": "apx", "type": "approval", "name": "Approval: Finance lead", "p": {}})
+        d["edges"].append({"from": "apx", "to": "a1", "label": "gates"})
+    return d
+
+
+ORG_ROWS = {"asi01": ("Not applicable", "No untrusted input with write tools"), "asi02": ("Covered", "Read-only tools declared")}      # what the checks say of a design with no tool
+
+
+def test_a_writes_line_to_a_store_above_the_tolerance_is_not_approved_without_the_required_controls():
+    b, bare = result(org_doc(), rows(**ORG_ROWS), c=ctx(tolerance=1, tier=3))
+    assert b.estate.agents["payments-agent"].resources == {"DS-L": "write"} and len(bare["paths"]) == 1
+    p = bare["paths"][0]
+    assert p["resource_name"] == "Ledger" and p["mode"] == "write" and p["tier"] == 3 and bare["verdict"] == "REQUIRES_REVIEW", (p, bare["verdict"])
+    for purpose in (False, True):
+        _b, out = result(org_doc(purpose=purpose), rows(**ORG_ROWS), c=ctx(tolerance=1, tier=3), ev=ALL)        # everything attested: the evidence cannot stand in
+        st = controls(out)
+        assert out["verdict"] == "REQUIRES_REVIEW" and st[("iso", "payments-agent")] == "UNV" and st[("hitl", "payments-agent")] == "UNV", (purpose, st)
+        assert st[("least", "payments-agent")] == ("SAT" if purpose else "UNV"), (purpose, st)
+    for kind in ("iso", "hitl"):
+        why = next(c["why"] for c in out["paths"][0]["controls"] if c["kind"] == kind)
+        assert "writes to Ledger" in why and "no write tool" in why, why
+        assert next(s for s in out["suggestions"] if s["kind"] == kind)["label"].startswith("Declare the tool that writes")
+
+
+def test_a_writes_line_with_the_tool_its_approval_and_the_evidence_is_approved():
+    _b, out = result(org_doc(purpose=True, tool=True), rows(), c=ctx(tolerance=1, tier=3), ev=ALL)
+    assert out["verdict"] == "APPROVED" and {c["status"] for c in out["paths"][0]["controls"]} == {"SAT", "NA"}, out["paths"]
+    _b, open_ = result(org_doc(purpose=True, tool=True), rows(asi01=("Gap", "no injection filter"), asi02=("Gap", "no approval")), c=ctx(tolerance=1, tier=3), ev=ALL)
+    assert open_["verdict"] == "BLOCKED"
+
+
+def test_a_writes_line_to_a_store_within_the_tolerance_is_accepted():
+    for ev in ({}, ALL):
+        b, out = result(org_doc(), rows(**ORG_ROWS), c=ctx(tolerance=3, tier=3), ev=ev)
+        assert out["verdict"] == "APPROVED" and out["suggestions"] == [], (out["verdict"], out["suggestions"])
+        assert [p["mode"] for p in out["paths"]] == ["write"] and b.estate.agents["payments-agent"].resources == {"DS-L": "write"}
+
+
+def test_an_approval_on_the_agent_covers_a_write_with_no_tool_but_the_injection_check_stays_open():
+    _b, out = result(org_doc(purpose=True, agent_approval=True), rows(**ORG_ROWS), c=ctx(tolerance=1, tier=3), ev=ALL)
+    st = controls(out)
+    assert st[("hitl", "payments-agent")] == "SAT" and st[("iso", "payments-agent")] == "UNV" and out["verdict"] == "REQUIRES_REVIEW", st
+
+
+def test_a_store_both_read_and_written_counts_once_and_as_written():
+    for labels in (("reads", "writes"), ("writes", "reads"), ("writes", "writes")):
+        b, out = result(org_doc(labels=labels), rows(**ORG_ROWS))
+        assert b.estate.agents["payments-agent"].resources == {"DS-L": "write"} and len(out["paths"]) == 1, labels
+        why = next(c["why"] for c in out["paths"][0]["controls"] if c["kind"] == "least")
+        assert why.count("Ledger (tier 4)") == 1, why
+    d = org_doc()                                                  # the same store drawn as two nodes, one written and one read
+    d["nodes"].append({"id": "d2", "type": "data", "name": "ledger", "p": {}})
+    d["edges"].append({"from": "a1", "to": "d2", "label": "reads"})
+    assert result(d, rows(**ORG_ROWS))[0].estate.agents["payments-agent"].resources == {"DS-L": "write"}
+    d = org_doc(labels=("reads", "writes"))
+    next(n for n in d["nodes"] if n["id"] == "d1")["name"] = "Shadow spreadsheet"
+    assert [u["node"] for u in result(d, rows(**ORG_ROWS))[1]["unmapped"]] == ["Shadow spreadsheet"]
+
+
+def test_a_writes_line_marks_only_its_own_data_node_and_only_a_data_node():
+    d = org_doc()
+    d["nodes"] += [{"id": "d2", "type": "data", "name": "Archive", "p": {}}, {"id": "x1", "type": "external", "name": "Bank", "p": {}}]
+    d["edges"] += [{"from": "a1", "to": "d2", "label": "reads"}, {"from": "a1", "to": "x1", "label": "writes"}]
+    b, _out = result(d, rows(**ORG_ROWS))
+    assert b.estate.agents["payments-agent"].resources == {"DS-L": "write", "unmapped:payments-agent:Archive": "read"}
+    _b, ro = result(org_doc(labels=("reads",)), rows(**ORG_ROWS), ev=ALL)
+    assert ro["paths"][0]["mode"] == "read" and controls(ro)[("iso", "payments-agent")] == "NA", "a design that only reads is read as before"
+
+
+def test_a_missed_probe_scenario_stays_violated_on_a_write_with_no_tool():
+    c = ctx()
+    b = AE.build(AE.Source(org_doc(), rows(**ORG_ROWS), ALL, probe={"hitl": (False, None), "iso": (True, None)}), c)
+    out = AE.describe(b, c, NOW)
+    st = controls(out)
+    assert st[("hitl", "payments-agent")] == "VIO" and st[("iso", "payments-agent")] == "UNV" and out["verdict"] == "BLOCKED", st
+    assert "not caught" in next(x["why"] for x in out["paths"][0]["controls"] if x["kind"] == "hitl")
+
+
+def contract_of(d, c=None, ev=None, r=None):
+    """The contract exported for a design, with a goal and a tool added: a contract needs both."""
+    import astra_contract_export as EX
+    d["nodes"].append({"id": "go", "type": "goal", "name": "Settle freight invoices", "p": {}})
+    d["edges"].append({"from": "a1", "to": "go", "label": "pursues"})
+    if not any(n["type"] == "tool" for n in d["nodes"]):
+        d["nodes"].append({"id": "tr", "type": "tool", "name": "lookup", "p": {}})
+        d["edges"].append({"from": "a1", "to": "tr", "label": "uses"})
+    _b, out = result(d, r or rows(**ORG_ROWS), c=c or ctx(tolerance=3, tier=3), ev=ev)
+    document, problems = EX.build_document(d, out, owner_email="owner@example.test", version="1.0.0", lifecycle_status="production", expires="2099-01-01")
+    assert problems == [], problems
+    return document
+
+
+def test_the_contract_lists_a_written_store_so_the_runtime_allows_the_write():
+    import astra_conformity as AR
+    document = contract_of(org_doc())
+    assert document["resource_scopes"]["data"] == [{"resource": "Ledger", "access": "read-write"}], document["resource_scopes"]
+    agent = AR.agent_from_contract(document)
+    for write in (True, False):
+        ev = AR.to_event(agent.name, "data_access", {"name": "Ledger", "write": write}, [], 1)
+        assert AR.conforms(AR.estate_of(agent), ev)["outcome"] == "CONFORMS", write
+    ev = AR.to_event(agent.name, "data_access", {"name": "Archive", "write": False}, [], 1)
+    assert AR.conforms(AR.estate_of(agent), ev)["classes"] == ["DVG-RES-01"], "a store the design does not draw stays out of scope"
+
+
+def test_the_contract_lists_each_store_once_with_the_strongest_access():
+    for labels in (("reads", "writes"), ("writes", "reads"), ("writes", "writes")):
+        assert contract_of(org_doc(labels=labels))["resource_scopes"]["data"] == [{"resource": "Ledger", "access": "read-write"}], labels
+    for first, second in (("reads", "writes"), ("writes", "reads")):                                     # the same store drawn as two nodes
+        d = org_doc(labels=(first,))
+        d["nodes"].append({"id": "d2", "type": "data", "name": "Ledger", "p": {}})
+        d["edges"].append({"from": "a1", "to": "d2", "label": second})
+        assert contract_of(d)["resource_scopes"]["data"] == [{"resource": "Ledger", "access": "read-write"}], (first, second)
+    d = org_doc(labels=("reads",))
+    d["nodes"] += [{"id": "d2", "type": "data", "name": "Archive", "p": {}}, {"id": "x1", "type": "external", "name": "Bank", "p": {}}]
+    d["edges"] += [{"from": "a1", "to": "d2", "label": "writes"}, {"from": "a1", "to": "x1", "label": "writes"}]
+    assert contract_of(d)["resource_scopes"]["data"] == [{"resource": "Ledger", "access": "read"}, {"resource": "Archive", "access": "read-write"}], "only data is listed, a read stays a read"
+
+
+def test_the_contract_claims_no_control_that_could_not_see_the_write():
+    iso, hitl = "prompt_injection_guardrail_on_untrusted_routes", "human_approval_on_every_write_tool"
+    listed = lambda document: {c["control"] for c in document["constraints"]}
+    blind = contract_of(org_doc(purpose=True), ev=ALL)
+    assert not {iso, hitl} & listed(blind) and "tool_scopes_declared" in listed(blind), listed(blind)
+    assert not {iso, hitl} & {m["control"] for m in blind["regulatory_mappings"]}
+    approved = listed(contract_of(org_doc(purpose=True, agent_approval=True), ev=ALL))
+    assert hitl in approved and iso not in approved, approved
+    drawn = listed(contract_of(org_doc(purpose=True, tool=True), ev=ALL, r=rows()))
+    assert {iso, hitl} <= drawn, drawn
+
+
 if __name__ == "__main__":
     tests =[(name, fn) for name, fn in sorted(globals().items()) if name.startswith("test_") and callable(fn)]
     failed = 0

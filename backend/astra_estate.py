@@ -4,7 +4,7 @@ attack paths and a risk vector. Pure functions over plain data; astra_assessment
 
 What the design says becomes the estate:
     uses -> tools (write-capable when the tool says so), gated by an approval -> the tools that need human confirmation
-    reads / stores -> resources (data, memory); feeds (untrusted input) -> the inputs a path starts from
+    reads / writes / stores -> resources (data, memory; a data node the agent writes to is a write, whatever its tools say); feeds (untrusted input) -> the inputs a path starts from
     connects -> MCP servers (components whose signature is required); delegates -> other agents
 Where the organisation graph knows the agent, its department is the agent's. A data node that matches a data store of the organisation by name takes that store's department
 and its ratified impact tier. Everything that does not match is kept, and reported, with the strictest reading: tier 4 in the agent's department.
@@ -29,7 +29,9 @@ Four readings go beyond the OWASP rows, because the rows cannot see them (found 
     * the injection check (ASI01) applies only where an injected instruction can change something: an agent with no write-capable tool has that control not applicable, with the reason recorded.
     * round 4 (docs/validation/.../protocols/ROUND4_FIXES.md), found by re-reading the evasions of round 3: an untrusted input that feeds a tool the agent uses reaches the agent;
       a purpose has to be at least two words, and cannot justify access to a store the organisation does not know; each long-term memory needs its own retention constraint;
-      a delegation chain is followed as far as the design declares it, up to four hops, and a longer chain is read at its strictest.
+      a delegation chain is followed as far as the design declares it, up to four hops, and a longer chain is read at its strictest;
+    * a writes line to a data node, which is how a design started from the organisation records write access, with no write tool in the design: the rows look for write tools, so
+      they pass this write unseen. The injection control (ASI01) then applies and stays unverified, and so does the human confirmation (ASI02) unless an approval gates the agent.
 
 Approximations, all in the strict direction, and listed in the result's "limits":
     * the design does not say which data a write tool changes, so when the agent has any write tool every data node is treated as writable;
@@ -46,6 +48,7 @@ from astra_model.statuses import NA, SAT, UNV, VIO, State
 import risk_layer
 
 UNASSIGNED = "(unassigned)"
+NO_WRITE_TOOL = "declares no write tool"         # in the reason of a control the rows cannot assess; suggest() reads it
 DEPTH_LIMIT = exposure.DEPTH_LIMIT               # the longest delegation chain the exposure analysis follows
 WARN_PATHS = 500                                  # beyond this the assessment says the design is large
 MAX_PATHS = 5000                                  # beyond this it is refused: the number of paths multiplies with every input, delegation and resource
@@ -229,23 +232,26 @@ def _make_agent(name: str, src: Source, ctx: Ctx, built: "Built", seen: Set[str]
     resources: Dict[str, str] = {}
     unjustified: List[str] = []                                   # data stores above the department's tolerance for which the design gives no purpose
     unknown_store: List[str] = []                                 # data stores above the tolerance that the organisation does not know
-    for kind, label in (("data", "reads"), ("memory", "stores")):
-        for n in _targets(doc, prim["id"], label):
-            store = ctx.stores.get(_norm(n["name"])) if kind == "data" else None
-            if store is not None:
-                rid, rdept, tier = store["ext"], store.get("department") or dept, ctx.tiers.get(store["ext"], risk_layer.DEFAULT_TIER)
-                declared = store["ext"] in ctx.tiers
-            else:
-                rid, rdept, tier, declared = f"unmapped:{name}:{n['name']}", dept, risk_layer.DEFAULT_TIER, False
-                built.unmapped.append({"agent": name, "node": n["name"], "kind": kind, "reason": "not a data store of the organisation" if kind == "data" else "agent memory has no organisation record"})
-            built.estate.res[rid] = (rdept, tier, "data" if kind == "data" else "memory")
-            built.resources[rid] = {"name": n["name"], "department_ext": rdept, "tier": tier, "declared": declared, "matched": store is not None}
-            resources[rid] = "write" if (kind == "memory" or write) else "read"
-            if kind == "data" and tier > ctx.tolerance.get(rdept, risk_layer.DEFAULT_TOLERANCE):
-                if store is None:             # a purpose cannot justify access to a store the organisation does not know
-                    unknown_store.append(f"{n['name']} (tier {tier})")
-                elif not _purpose_ok(n):
-                    unjustified.append(f"{n['name']} (tier {tier})")
+    written = {n["id"]: n for n in _targets(doc, prim["id"], "writes") if n.get("type") == "data"}      # how a design started from the organisation records write access
+    accessed = ([("data", n) for n in _targets(doc, prim["id"], "reads") if n["id"] not in written]      # a node both read and written counts once, as written
+                + [("data", n) for n in written.values()]                                                # after the reads: a store drawn twice keeps the write
+                + [("memory", n) for n in _targets(doc, prim["id"], "stores")])
+    for kind, n in accessed:
+        store = ctx.stores.get(_norm(n["name"])) if kind == "data" else None
+        if store is not None:
+            rid, rdept, tier = store["ext"], store.get("department") or dept, ctx.tiers.get(store["ext"], risk_layer.DEFAULT_TIER)
+            declared = store["ext"] in ctx.tiers
+        else:
+            rid, rdept, tier, declared = f"unmapped:{name}:{n['name']}", dept, risk_layer.DEFAULT_TIER, False
+            built.unmapped.append({"agent": name, "node": n["name"], "kind": kind, "reason": "not a data store of the organisation" if kind == "data" else "agent memory has no organisation record"})
+        built.estate.res[rid] = (rdept, tier, "data" if kind == "data" else "memory")
+        built.resources[rid] = {"name": n["name"], "department_ext": rdept, "tier": tier, "declared": declared, "matched": store is not None}
+        resources[rid] = "write" if (kind == "memory" or write or n["id"] in written) else "read"
+        if kind == "data" and tier > ctx.tolerance.get(rdept, risk_layer.DEFAULT_TOLERANCE):
+            if store is None:             # a purpose cannot justify access to a store the organisation does not know
+                unknown_store.append(f"{n['name']} (tier {tier})")
+            elif not _purpose_ok(n):
+                unjustified.append(f"{n['name']} (tier {tier})")
     delegates =[n["name"] for n in _targets(doc, prim["id"], "delegates")]
     agent = Agent(name, dept, autonomy=AUTONOMY.get((prim.get("p") or {}).get("auto"), "approve"), tools={t["name"]: {} for t in tools}, write_tools=write, hitl_tools=write if gates_agent else write & gated,
                   resources=resources, may_delegate_to=set(delegates), components={n["name"]: True for n in _targets(doc, prim["id"], "connects")}, inputs=untrusted, baseline_monitored=src.monitored,
@@ -262,6 +268,13 @@ def _make_agent(name: str, src: Source, ctx: Ctx, built: "Built", seen: Set[str]
     if len(long_mem) > len(retention):                             # the check sees one retention limit; each long-term memory needs its own
         statuses.adverse(built.state, ("memval", name), VIO)
         built.why[("memval", name)] = f"ASI06: {len(long_mem)} long-term memories but {len(retention)} retention constraint(s); each long-term memory needs its own limit."
+    if written and not write:                                      # the rows look for write tools, so they pass this write unseen; evidence cannot stand in for the missing tool
+        stores = ", ".join(sorted({n["name"] for n in written.values()}))
+        for kind, code in (("iso", "ASI01"),) + (() if gates_agent else (("hitl", "ASI02"),)):
+            if built.state.st.get((kind, name)) != VIO:            # a missed Probe scenario keeps its own reason
+                statuses.adverse(built.state, (kind, name), UNV)
+                built.why[(kind, name)] = (f"{code}: the design writes to {stores} but {NO_WRITE_TOOL}, so the check does not see this write. "
+                                           "Add the tool that writes (tick write), with an approval and an injection filter on its route.")
     if unjustified:                                                # least privilege: access the department does not accept has to be explained, and evidence cannot stand in for that
         statuses.adverse(built.state, ("least", name), UNV)
         built.why[("least", name)] = (f"ASI03: the design gives no purpose for {', '.join(unjustified)}, which the department's tolerance does not accept; "
@@ -349,6 +362,8 @@ def suggest(b: Built, paths: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
             s.update(action="manual", label=OWNER[0], why=OWNER[1])
         elif e["state"] == "VIO":
             s.update(action="manual", label=f"Close the gap in {kind} for {agent}" + ("" if mine else f": fix it in the design of {agent}"), why=e["why"])
+        elif e["state"] == "UNV" and kind in ("iso", "hitl") and NO_WRITE_TOOL in e["why"]:
+            s.update(action="manual", label="Declare the tool that writes to this data (tick write)" + ("" if mine else f" ({agent})"), why=e["why"])
         elif e["state"] == "UNV" and kind == "ident" and "not linked to a department" in e["why"]:
             s.update(action="manual", label="Add the agent to the organisation, in a department" + ("" if mine else f" ({agent})"), why=e["why"])
         elif e["state"] == "UNV" and kind == "least" and "is not a data store of the organisation" in e["why"]:
