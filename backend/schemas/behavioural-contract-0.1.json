@@ -108,6 +108,22 @@
           "scope": {
             "type": "object"
           },
+          "rate_limit": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "calls",
+              "seconds"
+            ],
+            "properties": {
+              "calls": {
+                "type": "integer"
+              },
+              "seconds": {
+                "type": "integer"
+              }
+            }
+          },
           "prohibited_chains": {
             "type": "array",
             "items": {

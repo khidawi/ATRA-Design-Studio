@@ -21,6 +21,7 @@ class Agent:
     hitl_tools: Set[str] = field(default_factory=set)                            # tools that need human confirmation
     suggest_only_tools: Set[str] = field(default_factory=set)                    # write tools the contract allows neither unattended nor with a confirmation
     prohibited_chains: Set[Tuple[str, str]] = field(default_factory=set)
+    rate_limits: Dict[str, Tuple[int, int]] = field(default_factory=dict)        # tool -> (calls allowed, in any window of this many seconds)
     resources: Dict[str, str] = field(default_factory=dict)                      # resource -> read | write
     validated_memory: bool = True
     provenance_required: bool = True

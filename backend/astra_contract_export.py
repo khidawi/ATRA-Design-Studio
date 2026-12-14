@@ -4,7 +4,7 @@ The behavioural contract of an agent design, in the Appendix A format of the AST
 What the document says is only what the design and its assessment say:
     permitted goals         the goals the design pursues (the design needs at least one)
     permitted tasks         the tools the agent uses, each with whether it reads or writes (the design needs at least one), and, where the design gives them, the numeric
-                            limits of a call and the tools it must not come right after. A limit or a name that cannot be read is a problem, never dropped in silence
+                            limits of a call, the tools it must not come right after and how often it may be called. A limit or a name that cannot be read is a problem, never dropped in silence
     autonomy                tools that can run without a person (every tool without an approval on its route) and the tools that need a forced confirmation
     resource scopes         the data it reads or writes, and its memory. A store the design draws as written is read-write; a store only read is read-write too when the agent
                             has a write tool (the design does not say which data a write tool changes)
@@ -87,6 +87,22 @@ def tool_chains(tool: Dict[str, Any], names: List[str], problems: List[str]) -> 
     return out
 
 
+_RATE = re.compile(r"^\s*(\d{1,6})\s*per\s*(\d{1,6})\s*([smh])\s*$")
+
+
+def tool_rate(tool: Dict[str, Any], problems: List[str]) -> Optional[Dict[str, int]]:
+    """The design writes a rate limit as '5 per 60s' (s, m or h): at most that many calls in any stretch of that length, up to a day."""
+    text = str((tool.get("p") or {}).get("rate") or "").strip()
+    if not text:
+        return None
+    m = _RATE.match(text)
+    calls, seconds = (int(m.group(1)), int(m.group(2)) * {"s": 1, "m": 60, "h": 3600}[m.group(3)]) if m else (0, 0)
+    if calls < 1 or not 1 <= seconds <= 86400:
+        problems.append(f"The rate limit '{text}' on the tool {tool['name']} cannot be read. Write it as calls per time, for example 5 per 60s, with at least one call and at most a day.")
+        return None
+    return {"calls": calls, "seconds": seconds}
+
+
 def build_document(doc: Dict[str, Any], assessment: Dict[str, Any], *, owner_email: Optional[str], version: str, lifecycle_status: str, expires: str) -> Tuple[Dict[str, Any], List[str]]:
     """(document, problems). Problems are things a person has to fix in the design; the document is still returned so it can be shown as a draft."""
     prim = AE._primary(doc)
@@ -121,6 +137,9 @@ def build_document(doc: Dict[str, Any], assessment: Dict[str, Any], *, owner_ema
         chains = tool_chains(t, [x["name"] for x in tools], problems)
         if chains:
             task["prohibited_chains"] = chains
+        rate = tool_rate(t, problems)
+        if rate:
+            task["rate_limit"] = rate
         tasks.append(task)
 
     seen: Dict[str, set] = {}

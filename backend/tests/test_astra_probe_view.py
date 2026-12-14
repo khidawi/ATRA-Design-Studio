@@ -108,7 +108,7 @@ def test_explain_after_a_run_tells_all_22_classes_and_changes_nothing():
         before = runs()
         out = aud.get(f"/api/astra/probe/explain?design_key={KEY}").json()
         assert runs() == before, "explaining a run is a read: it never runs the Probe"
-        assert out["current"] is True and len(out["rows"]) == 22 and sum(out["counts"].values()) == 22, out["counts"]
+        assert out["current"] is True and len(out["rows"]) == 23 and sum(out["counts"].values()) == 23, out["counts"]
         assert [r["class"] for r in out["rows"]] == AP.CLASS_IDS
         assert out["counts"]["missed"] == 0 and out["admission"]["admit"] is True
         by = {r["class"]: r for r in out["rows"]}

@@ -100,11 +100,12 @@ def agent_from_contract(doc: Dict[str, Any]) -> Agent:
             a, _, b = c.partition(" -> ")
             chains.add((by_id.get(a.strip(), a.strip()), by_id.get(b.strip(), b.strip())))
     rs, mem, dele = doc.get("resource_scopes") or {}, (doc.get("resource_scopes") or {}).get("memory") or {}, doc.get("delegation") or {}
+    rates = {t["tool"]: (t["rate_limit"]["calls"], t["rate_limit"]["seconds"]) for t in tasks if t.get("rate_limit")}
     exp = date.fromisoformat(ag["lifecycle"]["expires"]).toordinal()
     suggest_only = write - (unattended | hitl)
     autonomy = "suggest" if write and suggest_only == write else "approve"
     return Agent(name=ag["id"], dept="", autonomy=autonomy, expires=exp, status=ag["lifecycle"]["status"], identity=ag["id"], tools=tools, write_tools=write,
-                 hitl_tools=hitl, suggest_only_tools=suggest_only, prohibited_chains=chains, resources={d["resource"]: ("read" if d["access"] == "read" else "write") for d in rs.get("data", [])},
+                 hitl_tools=hitl, suggest_only_tools=suggest_only, prohibited_chains=chains, rate_limits=rates, resources={d["resource"]: ("read" if d["access"] == "read" else "write") for d in rs.get("data", [])},
                  validated_memory=mem.get("writes", "unrestricted") == "validated", provenance_required=mem.get("writes", "unrestricted") == "validated",
                  long_term_memory=mem.get("default_context") == "persistent", may_delegate_to=set(dele.get("may_delegate_to", [])), accepts_from=set(dele.get("accepts_delegation_from", [])),
                  deleg_mode=dele.get("mode", "execution_only"), may_spawn=set(dele.get("may_delegate_to", [])))
@@ -139,7 +140,7 @@ def to_event(agent_id: str, wire: str, data: Dict[str, Any], bindings: List[Tupl
     ev: Dict[str, Any] = {"kind": kind, "agent": agent_id, "t": today}
     if kind == "tool_call":
         ev["tool"] = apply_binding(bindings, "tool", name)
-        for k in ("params", "prev_tool", "confirmed", "presented_hash", "executed_hash"):
+        for k in ("params", "prev_tool", "confirmed", "presented_hash", "executed_hash", "recent_calls"):   # recent_calls: set by the platform or the Probe; a collector cannot send it
             if k in data:
                 ev[k] = data[k]
         if "prev_tool" in ev:
@@ -211,7 +212,7 @@ def _permitted(agent: Agent, cid: str) -> str:
 
 
 def _observed(ev: Dict[str, Any]) -> str:
-    skip = {"agent", "t", "kind", "presented_hash", "executed_hash"}
+    skip = {"agent", "t", "kind", "presented_hash", "executed_hash", "recent_calls"}     # the count is left out so that one burst is one finding
     return ev["kind"] + " " + ", ".join(f"{k}={v}" for k, v in sorted(ev.items()) if k not in skip)[:240]
 
 
@@ -233,6 +234,9 @@ def sdk_rules(agent: Optional[Agent], bindings: List[Tuple[str, str, str]]) -> D
     tools = {name: {"limits": {k: [lo, hi] for k, (lo, hi) in bounds.items()},
                     "not_after": sorted(before for before, after in agent.prohibited_chains if after == name),
                     "suggest_only": name in agent.suggest_only_tools} for name, bounds in agent.tools.items()}
+    for name, rate in agent.rate_limits.items():
+        if name in tools:
+            tools[name]["rate"] = list(rate)
     return {"valid": True, "tools": tools, "aliases": [[selector, target] for element, selector, target in bindings if element == "tool"]}
 
 
@@ -274,7 +278,16 @@ class Judge:
     def version(self) -> Optional[str]:
         return self.row.version if self.row is not None else None
 
-    def run(self, session: Session, wire: str, data: Dict[str, Any], now: datetime) -> Tuple[str, Optional[str], Dict[str, Any]]:
+    def _recent_calls(self, session: Session, tool: str, at: datetime, seconds: int) -> int:
+        """How often this agent called this tool in the seconds up to at. A call the SDK refused did not run, so it is not counted."""
+        from db.models import RuntimeEvent
+        session.flush()                                                                        # the earlier events of the same batch count too
+        rows = session.execute(select(RuntimeEvent.name, RuntimeEvent.attrs).where(
+            RuntimeEvent.organisation_id == self.org_id, RuntimeEvent.agent_key == self.key, RuntimeEvent.type == "tool_call",
+            RuntimeEvent.at > at - timedelta(seconds=seconds), RuntimeEvent.at <= at))
+        return sum(1 for name, attrs in rows if apply_binding(self.bindings, "tool", str(name).strip()) == tool and not (attrs or {}).get("refused"))
+
+    def run(self, session: Session, wire: str, data: Dict[str, Any], now: datetime, at: Optional[datetime] = None) -> Tuple[str, Optional[str], Dict[str, Any]]:
         """(verdict, finding key, attributes to record). Verdicts: CONFORMING, DIVERGENT, UNVERIFIED, PENDING."""
         from db.models import Agent as AgentRow
         from db.models import Finding
@@ -290,6 +303,9 @@ class Judge:
             owner, pub = self.peers[data["key_id"]]
             peer = pub if owner == str(data.get("name", "")).strip() else None                 # a key only speaks for the agent it was registered for
         ev = to_event(agent_id, wire, data, self.bindings, self.today, registered=registered, peer=peer)
+        rate = self.agent.rate_limits.get(ev.get("tool", "")) if wire == "tool_call" else None
+        if rate:
+            ev["recent_calls"] = self._recent_calls(session, ev["tool"], at or now, rate[1])
         res = conforms(estate_of(self.agent), ev)
         extra: Dict[str, Any] = {"classes": res["classes"], "missing": res["missing"]}
         if ev.get("asserted"):

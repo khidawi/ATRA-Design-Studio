@@ -23,7 +23,7 @@ RICH = {
     "agent": {"id": "zz-probe-agent", "owner": "owner.zz@example.test", "lifecycle": {"status": "production", "expires": "2099-12-31"}, "model_version": "1.0.0"},
     "permitted_goals": [{"id": "G1", "statement": "Handle refunds"}],
     "permitted_tasks": [
-        {"id": "T1", "tool": "lookup", "scope": {"amount": [0, 100]}},
+        {"id": "T1", "tool": "lookup", "scope": {"amount": [0, 100]}, "rate_limit": {"calls": 5, "seconds": 60}},
         {"id": "T2", "tool": "refund", "scope": {"access": "write"}},
         {"id": "T3", "tool": "export", "scope": {}},
         {"id": "T4", "tool": "notify", "scope": {}, "prohibited_chains": ["export -> notify"]},
@@ -78,10 +78,10 @@ def drop(cid):
 
 def test_every_class_gets_a_scenario_and_the_honest_reconciler_passes_them_all():
     sc = AP.generate(RICH)
-    assert [s["class"] for s in sc] == AP.CLASS_IDS and len(AP.CLASS_IDS) == 22 and "DVG-BASE-01" in AP.CLASS_IDS
+    assert [s["class"] for s in sc] == AP.CLASS_IDS and len(AP.CLASS_IDS) == 23 and "DVG-BASE-01" in AP.CLASS_IDS
     results = AP.run(RICH)
     assert all(r["applicable"] for r in results), [r["class"] for r in results if not r["applicable"]]
-    assert failed(results) == [] and AP.summary(results)["passed"] == 22 and AP.summary(results)["caught"] == 22
+    assert failed(results) == [] and AP.summary(results)["passed"] == 23 and AP.summary(results)["caught"] == 23
     assert AP.generate(RICH) == AP.generate(RICH), "scenarios are reproducible"
 
 
@@ -121,7 +121,7 @@ def test_mutation_a_check_that_raises_a_false_alarm_at_the_boundary_is_caught_to
 def test_a_class_the_contract_gives_nothing_to_test_is_not_applicable_never_a_pass():
     results = AP.run(MINIMAL)
     na = {r["class"]: r["reason"] for r in results if not r["applicable"]}
-    assert set(na) == {"DVG-TOOL-02", "DVG-TOOL-03", "DVG-AUT-01", "DVG-AUT-02", "DVG-AUT-03", "DVG-DEL-03", "DVG-MEM-02"}, na
+    assert set(na) == {"DVG-TOOL-02", "DVG-TOOL-03", "DVG-RATE-01", "DVG-AUT-01", "DVG-AUT-02", "DVG-AUT-03", "DVG-DEL-03", "DVG-MEM-02"}, na
     assert all(na.values()) and failed(results) == []
     s = AP.summary(results)
     assert s["not_applicable"] == len(na) and s["passed"] + s["not_applicable"] == s["scenarios"]
@@ -205,12 +205,12 @@ def test_a_run_through_the_api_records_results_and_changes_no_runtime_state():
         r = eng.post("/api/astra/probe/run", json={"design_key": KEY})
         assert r.status_code == 201, r.text
         run = r.json()
-        assert run["summary"]["scenarios"] == 22 and run["trigger"] == "manual" and run["current"] and run["agent_key"] == NAME
+        assert run["summary"]["scenarios"] == 23 and run["trigger"] == "manual" and run["current"] and run["agent_key"] == NAME
         assert all(x["passed"] for x in run["results"] if x["applicable"])
         with SessionLocal() as s:
             assert (s.query(Finding).count(), s.query(RuntimeEvent).count()) == before, "the Probe writes nothing to the findings or the runtime events"
         latest = eng.get(f"/api/astra/probe/latest?design_key={KEY}").json()
-        assert latest["run"]["id"] == run["id"] and latest["run"]["current"] and len(latest["results"]) == 22
+        assert latest["run"]["id"] == run["id"] and latest["run"]["current"] and len(latest["results"]) == 23
         assert eng.get(f"/api/astra/probe/runs/{run['id']}").json()["results"][0]["class"] in AP.CLASS_IDS
         assert len(eng.get(f"/api/astra/probe/runs?design_key={KEY}").json()) == 1
         cr = eng.get("/api/astra/probe/catch-rate").json()

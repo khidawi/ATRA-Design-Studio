@@ -8,7 +8,7 @@ Design rules that matter in a production agent:
   * It sends facts, not content. Only the kind of event and a name (a tool, a server, an agent) are sent, never arguments or results.
   * It uses only the standard library, so it adds nothing to your dependency tree.
   * Optionally (enforce=True) it refuses a call that the agent's contract does not allow, using the contract summary it fetches from the
-    platform: the name and, from the signed contract, the numeric limits of a call and the tools it must not come right after. With no
+    platform: the name and, from the signed contract, the numeric limits of a call, the tools it must not come right after and its rate limit. With no
     contract, or if the platform cannot be reached, it refuses tools declared write=True and allows the others, unless strict=True, which
     refuses all of them.
 """
@@ -83,6 +83,7 @@ class Client:
         self._contract_at: Dict[str, float] = {}
         self._last_tool: Dict[str, str] = {}                       # agent -> the tool that ran last, for order rules (outside a run() block)
         self._order_lock = threading.Lock()
+        self._calls: Dict[tuple, Deque[float]] = {}                # (agent, contract tool) -> when it ran, for rate limits (this process only)
         self._thread: Optional[threading.Thread] = None
         if not (self.url and self.api_key):
             self._disable("ASTRA_URL and ASTRA_KEY are not set, so nothing is reported")
@@ -124,6 +125,7 @@ class Client:
             history = self._history()
             prev_tool = prev_tool or history.get(who)
             history[who] = name
+            self._count(self._contract.get(who), who, name)
         self.record("tool_call", name, write=write, agent=agent, params=params, prev_tool=prev_tool, confirmed=confirmed, presented_hash=presented_hash, executed_hash=executed_hash)
 
     def delegation(self, to_agent: str, *, agent: Optional[str] = None, mode: Optional[str] = None, depth: Optional[int] = None) -> None:
@@ -219,7 +221,21 @@ class Client:
         current = _current_run.get()
         return self._last_tool if current is None else current
 
-    def _violation(self, c: Optional[Dict[str, Any]], kind: str, name: str, params: Optional[Dict[str, Any]], prev_tool: Optional[str], write: Optional[bool]) -> Optional[str]:
+    def _count(self, c: Optional[Dict[str, Any]], who: str, name: str) -> None:
+        """Remember that a rate-limited tool ran. Called under the order lock."""
+        rules = (c or {}).get("rules") or {}
+        tool = _contract_name(rules, name)
+        rate = ((rules.get("tools") or {}).get(tool) or {}).get("rate")
+        if not rate:
+            return
+        now = time.monotonic()
+        ran = self._calls.setdefault((who, tool), deque())
+        ran.append(now)
+        while ran and ran[0] <= now - rate[1]:
+            ran.popleft()
+
+    def _violation(self, c: Optional[Dict[str, Any]], kind: str, name: str, params: Optional[Dict[str, Any]], prev_tool: Optional[str], write: Optional[bool],
+                   who: str = "") -> Optional[str]:
         """Why the contract summary c does not allow this, or None when it does."""
         rules = c.get("rules") if c else None
         if rules is not None:
@@ -239,6 +255,11 @@ class Client:
                         return f"'{limit}' is outside {low}..{high}"
                 if prev_tool and _contract_name(rules, prev_tool) in rule["not_after"]:
                     return f"it must not come right after '{prev_tool}'"
+                if rule.get("rate"):
+                    calls, seconds = rule["rate"]
+                    since = time.monotonic() - seconds
+                    if sum(1 for t in list(self._calls.get((who, _contract_name(rules, name)), ())) if t > since) >= calls:
+                        return f"it has already run {calls} times in the last {seconds} seconds"
                 return None
         if not c or c.get("state") != "contract":
             return "there is no contract to check it against" if (self.strict or write) else None
@@ -248,7 +269,7 @@ class Client:
                    write: Optional[bool] = None) -> bool:
         """Does the contract allow this? kind is 'tool', 'delegation', 'mcp' or 'data'. A tool with limits needs params. With no contract, True unless write or strict."""
         who = agent or _current_agent.get() or self.agent
-        return self._violation(self.contract(who), kind, name, params, prev_tool or (self._history().get(who) if kind == "tool" else None), write) is None
+        return self._violation(self.contract(who), kind, name, params, prev_tool or (self._history().get(who) if kind == "tool" else None), write, who) is None
 
     @staticmethod
     def _listed(c: Dict[str, Any], kind: str, name: str) -> bool:
@@ -295,12 +316,13 @@ class Client:
             why = None
             if self.enforce:
                 try:
-                    why = self._violation(c, "tool", label, params, previous, write)
+                    why = self._violation(c, "tool", label, params, previous, write, who)
                 except Exception as exc:
                     why = f"the contract could not be read ({type(exc).__name__})"
             if why is None:
                 history[who] = label                                   # a refused call did not run, so it is not the previous tool
-        self.record("tool_call", label, write=write, params=params or None, prev_tool=previous)
+                self._count(c or self._contract.get(who), who, label)
+        self.record("tool_call", label, write=write, params=params or None, prev_tool=previous, refused=True if why is not None else None)
         if why is not None:
             raise AstraBlocked(f"The contract for {who} does not allow tool '{label}': {why}.")
 

@@ -288,7 +288,7 @@ def test_a_probe_pass_also_validates_the_calibration(one, two, eng):
     two.post(f"/api/astra/learned/agents/{NAME}/calibrate", json=CAL)
     assert _statuses(eng, KEY)[1]["base"] == "UNV"
     run = eng.post("/api/astra/probe/run", json={"design_key": KEY}).json()
-    assert run["summary"]["scenarios"] == 22 and next(r for r in run["results"] if r["class"] == "DVG-BASE-01")["passed"]
+    assert run["summary"]["scenarios"] == 23 and next(r for r in run["results"] if r["class"] == "DVG-BASE-01")["passed"]
     v, st, _ = _statuses(eng, KEY)
     assert v == "APPROVED" and st["base"] == "SAT", (v, st)
 

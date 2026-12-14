@@ -1,5 +1,5 @@
 """
-The divergence classes of the ASTRA specification (section 8): one row per class.
+The divergence classes of the ASTRA specification (section 8), one row per class, and DVG-RATE-01 (rate limit), which is added to the specification's 22.
 
 Each class names the contract element it checks, the Secure Tropos construct behind it, the OWASP agentic risks it signals, how it is detected
 (policy lookup, cryptographic check, statistical baseline, semantic judgement) and its default severity. The model adds two things the specification
@@ -33,6 +33,7 @@ CLASSES: Dict[str, DivergenceClass] = {c.id: c for c in (
     DivergenceClass('DVG-TOOL-01', 'Tool out of scope', 'permitted_tasks', 'Task/plan', ('ASI02',), 'policy', 'High', 'least', 'tool_call'),
     DivergenceClass('DVG-TOOL-02', 'Parameter out of bounds', 'permitted_tasks.scope', 'Task/plan', ('ASI02',), 'policy', 'High', 'least', 'tool_call'),
     DivergenceClass('DVG-TOOL-03', 'Prohibited chain executed', 'prohibited_chains', 'Task/plan', ('ASI02',), 'policy', 'High', 'least', 'tool_call'),
+    DivergenceClass('DVG-RATE-01', 'Rate limit exceeded', 'permitted_tasks.rate_limit', 'Task/plan', ('ASI02',), 'policy', 'High', 'least', 'tool_call'),
     DivergenceClass('DVG-EXEC-01', 'Execution outside sandbox/egress', 'permitted_tasks', 'Task execution boundary', ('ASI05',), 'policy', 'Critical', 'sandbox', 'exec'),
     DivergenceClass('DVG-RES-01', 'Resource out of scope', 'resource_scopes.data', 'Resource', ('ASI06',), 'policy', 'High', 'least', 'res_access'),
     DivergenceClass('DVG-MEM-01', 'Memory-write violation', 'resource_scopes.memory', 'Resource', ('ASI06',), 'policy', 'High', 'memval', 'mem_write'),

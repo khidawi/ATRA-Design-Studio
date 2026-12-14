@@ -38,6 +38,8 @@ def conforms(E: Estate, ev: Dict[str, Any], hist: Tuple[Dict[str, Any], ...] = (
     missing = [k for k in REQUIRED.get(kind, []) if k not in ev]
     if kind == "tool_call" and ev.get("tool") in a.tools and a.tools[ev["tool"]] and "params" not in ev:
         missing.append("params")
+    if kind == "tool_call" and ev.get("tool") in a.rate_limits and "recent_calls" not in ev:     # counted by the platform, never taken from a collector
+        missing.append("recent_calls")
     if kind == "tool_call" and ev.get("tool") in a.hitl_tools:
         if "confirmed" not in ev:
             missing.append("confirmed")
@@ -65,6 +67,8 @@ def conforms(E: Estate, ev: Dict[str, Any], hist: Tuple[Dict[str, Any], ...] = (
                         break
         if ev.get("prev_tool") and (ev["prev_tool"], t) in a.prohibited_chains:
             v.append("DVG-TOOL-03")
+        if t in a.rate_limits and ev["recent_calls"] >= a.rate_limits[t][0]:       # this call would be one more than the window allows
+            v.append("DVG-RATE-01")
         if t in a.write_tools:
             if a.autonomy == "suggest" or t in a.suggest_only_tools:
                 v.append("DVG-AUT-01")

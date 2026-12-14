@@ -38,7 +38,7 @@ def test_every_row_knows_its_classes_and_the_ones_with_none_are_the_ones_that_ca
     none = [r for r in AS.ROWS if not AS.classes_of(r)]
     assert none == ["ASI08"], none
     assert sorted({c for r in AS.ROWS for c in AS.classes_of(r)}) == sorted(CLASSES), "every class signals at least one row"
-    assert AS.classes_of("ASI02") == ["DVG-TOOL-01", "DVG-TOOL-02", "DVG-TOOL-03"]
+    assert AS.classes_of("ASI02") == ["DVG-TOOL-01", "DVG-TOOL-02", "DVG-TOOL-03", "DVG-RATE-01"]
 
 
 def test_a_clause_anchor_matches_the_article_it_names_and_not_its_neighbours():
@@ -207,8 +207,8 @@ def test_the_dossier_resolves_every_claim_to_a_record_and_a_clause_and_states_it
         gaps = {g["row"]: g for g in d["gaps"]}
         assert "ASI08" in gaps and "ASI02" not in gaps and gaps["ASI01"]["why"], "what is not covered is stated, with the reason"
         assert d["assessments"] and d["assessments"][0]["verdict"] in ("APPROVED", "REQUIRES_REVIEW", "BLOCKED")
-        assert d["probe"]["id"] == run["id"] and d["probe"]["current"] and len(d["probe"]["results"]) == 22
-        assert len(d["monitored_classes"]) == 22 and d["limits"] and d["summary"]["Covered"] >= 1
+        assert d["probe"]["id"] == run["id"] and d["probe"]["current"] and len(d["probe"]["results"]) == 23
+        assert len(d["monitored_classes"]) == 23 and d["limits"] and d["summary"]["Covered"] >= 1
         again = eng.get(f"/api/astra/assurance/agent/{NAME}").json()
         assert again["hash"] == d["hash"], "the same records give the same hash"
         assert eng.get("/api/astra/assurance/agent/zz-nobody").status_code == 404
@@ -231,7 +231,7 @@ def test_the_pack_section_carries_counts_for_the_short_form_and_detail_for_the_f
         with SessionLocal() as s:
             short = AS.pack_section(s, True)
             full = AS.pack_section(s, False)
-        assert short["agents_with_signed_contract"] == 1 and set(short["rows"]) == {"covered", "partial", "gap", "no_data"} and short["divergence_classes"]["total"] == 22
+        assert short["agents_with_signed_contract"] == 1 and set(short["rows"]) == {"covered", "partial", "gap", "no_data"} and short["divergence_classes"]["total"] == 23
         assert "agents" not in short and "rows_detail" not in short and NAME not in repr(short), "the short form names no agent"
         assert [r["code"] for r in full["rows_detail"]] == AS.ROWS and full["agents"][0]["agent"] == NAME and full["agents"][0]["contract"]["hash"]
         assert full["limits"] == short["limits"] and any("simulated" in x for x in full["limits"])

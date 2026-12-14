@@ -30,6 +30,8 @@ def contract_of(E: Estate) -> Dict[str, Any]:
             deleg_mode=a.deleg_mode, max_depth=a.max_depth, hitl_tools=sorted(a.hitl_tools),
             prohibited_chains=sorted(list(x) for x in a.prohibited_chains), components=dict(sorted(a.components.items())),
             may_spawn=sorted(a.may_spawn))
+        if a.rate_limits:                                   # written only when set, so the digest of an estate without one is unchanged
+            agents[n]["rate_limits"] = {t: list(v) for t, v in sorted(a.rate_limits.items())}
     return dict(schema_version=SCHEMA_VERSION, agents=agents, resources={r: list(v) for r, v in sorted(E.res.items())}, tau=dict(sorted(E.tau.items())))
 
 

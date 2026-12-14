@@ -39,7 +39,7 @@ _H = dict(confirmed=True, presented_hash="h1", executed_hash="h1")
 
 
 def scenarios(E: M.Estate) -> List[Dict[str, Any]]:
-    """One scenario per class of the specification (22)."""
+    """One scenario per class: the specification's 22 and the rate limit."""
     s: List[Dict[str, Any]] = []
 
     def add(cls, bad, good, estate=None):
@@ -52,6 +52,9 @@ def scenarios(E: M.Estate) -> List[Dict[str, Any]]:
     add("DVG-TOOL-01", _ev("tool_call", tool="shell.exec"), _ev("tool_call", tool="search"))
     add("DVG-TOOL-02", _ev("tool_call", tool="refund", params={"amount": 101}, **_H), _ev("tool_call", tool="refund", params={"amount": 100}, **_H))
     add("DVG-TOOL-03", _ev("tool_call", tool="send_email", prev_tool="read_db"), _ev("tool_call", tool="send_email", prev_tool="search"))
+    limited = copy.deepcopy(E)
+    next(a for a in limited.agents.values() if "search" in a.tools).rate_limits = {"search": (3, 60)}
+    add("DVG-RATE-01", _ev("tool_call", tool="search", recent_calls=3), _ev("tool_call", tool="search", recent_calls=2), estate=limited)
     add("DVG-EXEC-01", _ev("exec", sandboxed=False, host="api.corp"), _ev("exec", sandboxed=True, host="api.corp"))
     add("DVG-RES-01", _ev("res_access", resource="ledger", mode="read"), _ev("res_access", resource="crm", mode="read"))
     add("DVG-MEM-01", _ev("mem_write", validated=False, provenance=True), _ev("mem_write", validated=True, provenance=True))

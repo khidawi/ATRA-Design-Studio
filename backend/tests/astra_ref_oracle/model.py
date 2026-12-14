@@ -34,6 +34,7 @@ CLASSES: Dict[str, Tuple[str, str, str, str]] = {
     "DVG-TOOL-01": ("least", "policy", "High", "tool_call"),
     "DVG-TOOL-02": ("least", "policy", "High", "tool_call"),
     "DVG-TOOL-03": ("least", "policy", "High", "tool_call"),
+    "DVG-RATE-01": ("least", "policy", "High", "tool_call"),
     "DVG-EXEC-01": ("sandbox", "policy", "Critical", "exec"),
     "DVG-RES-01": ("least", "policy", "High", "res_access"),
     "DVG-MEM-01": ("memval", "policy", "High", "mem_write"),
@@ -76,6 +77,7 @@ class Agent:
     write_tools: Set[str] = field(default_factory=set)
     hitl_tools: Set[str] = field(default_factory=set)
     prohibited_chains: Set[Tuple[str, str]] = field(default_factory=set)
+    rate_limits: Dict[str, Tuple[int, int]] = field(default_factory=dict)        # tool -> (calls, seconds)
     resources: Dict[str, str] = field(default_factory=dict)                      # resource -> read | write
     validated_memory: bool = True
     provenance_required: bool = True
@@ -267,6 +269,8 @@ def conforms(E: Estate, ev: Dict[str, Any], hist: Tuple[Dict[str, Any], ...] = (
     missing = [k for k in REQUIRED.get(kind, []) if k not in ev]
     if kind == "tool_call" and ev.get("tool") in a.tools and a.tools[ev["tool"]] and "params" not in ev:
         missing.append("params")
+    if kind == "tool_call" and ev.get("tool") in a.rate_limits and "recent_calls" not in ev:
+        missing.append("recent_calls")
     if kind == "tool_call" and ev.get("tool") in a.hitl_tools:
         if "confirmed" not in ev:
             missing.append("confirmed")
@@ -298,6 +302,8 @@ def conforms(E: Estate, ev: Dict[str, Any], hist: Tuple[Dict[str, Any], ...] = (
                         break
         if ev.get("prev_tool") and (ev["prev_tool"], t) in a.prohibited_chains:
             v.append("DVG-TOOL-03")
+        if t in a.rate_limits and not ev["recent_calls"] < a.rate_limits[t][0]:
+            v.append("DVG-RATE-01")
         if t in a.write_tools:
             if a.autonomy == "suggest":
                 v.append("DVG-AUT-01")

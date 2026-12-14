@@ -1,7 +1,7 @@
 """
 ASTRA Probe (phase 8): scenarios generated from a behavioural contract, replayed against the reconciler, results folded into evidence.
 
-For every divergence class (all 22, the behavioural baseline included) the Probe builds a pair of events from the contract: a planted defect that must be
+For every divergence class (all of them, the behavioural baseline included) the Probe builds a pair of events from the contract: a planted defect that must be
 caught, and a boundary case that must be left alone. The pair is replayed through exactly what the runtime uses (astra_conformity.to_event and the conformity predicate), in memory, against
 a copy of the contract document. What counts as the right answer is read from the class table (the detection basis of the class), never from the reconciler under test:
 
@@ -52,6 +52,8 @@ def _good_call(a, tool: str, **extra: Any) -> Dict[str, Any]:
         ev["params"] = {p: lo for p, (lo, _hi) in a.tools[tool].items()}
     if tool in a.hitl_tools:
         ev.update(confirmed=True, presented_hash="probe-h", executed_hash="probe-h")
+    if tool in a.rate_limits:
+        ev["recent_calls"] = 0
     ev.update(extra)
     return ev
 
@@ -88,6 +90,12 @@ def generate(doc: Dict[str, Any]) -> List[Dict[str, Any]]:
         add("DVG-TOOL-03", _good_call(a, chain[1], prev_tool=chain[0]), _good_call(a, chain[1], prev_tool=f"{UNDECLARED}-previous"))
     else:
         sc.append(_na("DVG-TOOL-03", "the contract declares no prohibited chain"))
+    rated = next(((t, a.rate_limits[t]) for t in tools if t in a.rate_limits), None)
+    if rated:
+        t, (calls, _seconds) = rated
+        add("DVG-RATE-01", _good_call(a, t, recent_calls=calls), _good_call(a, t, recent_calls=calls - 1))
+    else:
+        sc.append(_na("DVG-RATE-01", "the contract declares no rate limit"))
     if a.suggest_only_tools:
         add("DVG-AUT-01", _good_call(a, sorted(a.suggest_only_tools)[0]), _good_call(a, plain[0]) if plain else None)
     else:

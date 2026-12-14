@@ -807,6 +807,29 @@ def test_a_limit_or_order_rule_that_cannot_be_read_is_a_problem_never_dropped():
         assert any(expected in p for p in problems), (limits, not_after, problems)
 
 
+def test_a_rate_limit_reaches_the_contract_and_the_probe_and_is_left_out_when_not_set():
+    import astra_conformity as AR
+    import astra_probe
+    d, name = limited_doc()
+    next(n for n in d["nodes"] if n["type"] == "tool" and n["name"] == name)["p"]["rate"] = "5 per 2m"
+    document = contract_of(d, r=rows())
+    task = next(t for t in document["permitted_tasks"] if t["tool"] == name)
+    assert task["rate_limit"] == {"calls": 5, "seconds": 120}, task
+    assert AR.agent_from_contract(document).rate_limits == {name: (5, 120)}
+    got = {s["class"]: s for s in astra_probe.generate(document)}
+    assert got["DVG-RATE-01"]["na"] is None and got["DVG-RATE-01"]["bad"]["recent_calls"] == 5, got["DVG-RATE-01"]
+    plain, _n = limited_doc()
+    assert all("rate_limit" not in t for t in contract_of(plain, r=rows())["permitted_tasks"])
+
+
+def test_a_rate_limit_that_cannot_be_read_is_a_problem():
+    import astra_contract_export as EX
+    for text in ("5", "0 per 60s", "5 per 2d", "5 per 25h", "-1 per 60s", "five per minute"):
+        problems = []
+        assert EX.tool_rate({"name": "pay", "p": {"rate": text}}, problems) is None and problems, text
+    assert EX.tool_rate({"name": "pay", "p": {}}, []) is None and EX.tool_rate({"name": "pay", "p": {"rate": " 3 per 1h "}}, []) == {"calls": 3, "seconds": 3600}
+
+
 if __name__ == "__main__":
     tests =[(name, fn) for name, fn in sorted(globals().items()) if name.startswith("test_") and callable(fn)]
     failed = 0

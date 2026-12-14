@@ -141,6 +141,27 @@ def test_the_sdk_is_told_the_rules_of_the_signed_contract_and_that_a_revoked_one
 
 
 @with_world
+def test_the_platform_counts_calls_against_the_rate_limit_and_not_the_refused_ones(one, two, eng):
+    doc = copy.deepcopy(DOC)
+    doc["permitted_tasks"][0]["rate_limit"] = {"calls": 3, "seconds": 60}
+    sign_row(doc=doc)
+    assert eng.get(f"/api/runtime/contract/{NAME}").json()["rules"]["tools"]["lookup"]["rate"] == [3, 60]
+    now = datetime.now(timezone.utc)
+    at = lambda seconds_ago: (now - timedelta(seconds=seconds_ago)).isoformat()
+    old = [send(eng, "tool_call", name="lookup", at=at(600)) for _ in range(3)]
+    assert [r["verdict"] for r in old] == ["CONFORMING"] * 3, old
+    r = eng.post("/api/runtime/events", json={"agent": NAME, "events": [{"type": "tool_call", "name": "lookup", "at": at(5)} for _ in range(2)]
+                                                                      + [{"type": "tool_call", "name": "lookup", "at": at(4), "refused": True}]
+                                                                      + [{"type": "tool_call", "name": "lookup", "at": at(3), "recent_calls": 0} for _ in range(3)]})
+    got = [x["verdict"] for x in r.json()["results"]]
+    # two ran, one was refused (not counted), then the third runs and the fourth and fifth are over the limit; a collector's own count is ignored
+    assert got[:2] == ["CONFORMING"] * 2 and got[3:] == ["CONFORMING", "DIVERGENT", "DIVERGENT"], got
+    with SessionLocal() as s:
+        found = list(s.scalars(select(Finding).where(Finding.agent_key == NAME, Finding.class_code == "DVG-RATE-01")))
+    assert len(found) == 1, "one burst is one finding"
+
+
+@with_world
 def test_a_live_agent_with_no_divergence_has_the_design_verdict(one, two, eng):
     v = verdict(eng)
     assert v["verdict"] == "APPROVED" and v["runtime_name"] == "CONFORMING" and v["design_verdict"] == "APPROVED" and v["controls_moved"] == [], v

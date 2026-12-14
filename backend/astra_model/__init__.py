@@ -5,7 +5,7 @@ The ASTRA formal model for AI agents, as pure functions (no database, no network
     exposure    attack paths and the controls each needs
     statuses    control statuses, evidence, expiry
     gate        the verdict and the department risk vector
-    classes     the 22 divergence classes of the specification (data)
+    classes     the divergence classes: the specification's 22 and the rate limit (data)
     events      the conformity predicate for runtime events
     contract    canonical form, hash, Ed25519 signature, validity
 

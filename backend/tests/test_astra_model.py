@@ -350,7 +350,7 @@ PROPERTIES = [
     ("P2 learned evidence can only tighten", p2_learned_only_tightens),
     ("P3 an event with a missing attribute never conforms", p3_missing_attribute_never_conforms),
     ("P4 a violated or unverified control above tolerance is never approved", p4_gate_fail_closed),
-    ("P5 each of the 22 classes fires on its planted defect and not on its boundary case", p5_each_class_fires),
+    ("P5 each class fires on its planted defect and not on its boundary case", p5_each_class_fires),
     ("P6 narrowing a capability never lowers the verdict", p6_narrowing_never_lowers),
     ("P7 expired evidence reads as unverified", p7_expired_evidence_is_unverified),
     ("P8 contract validity and INVALID_CONTRACT on top", p8_contract_validity),
@@ -524,10 +524,10 @@ check("the model is intact after the patches", all(v[0] for v in run_properties(
 # ------------------------------------------------------------------ the class table
 print("-- the divergence classes")
 C = classes.CLASSES
-check("22 classes", len(C) == 22)
-check("17 policy, 2 cryptographic, 1 baseline, 2 semantic", sorted(c.basis for c in C.values()).count("policy") == 17 and sum(c.basis == "cryptographic" for c in C.values()) == 2
+check("23 classes: the 22 of the specification and the rate limit", len(C) == 23)
+check("18 policy, 2 cryptographic, 1 baseline, 2 semantic", sorted(c.basis for c in C.values()).count("policy") == 18 and sum(c.basis == "cryptographic" for c in C.values()) == 2
       and sum(c.basis == "baseline" for c in C.values()) == 1 and sum(c.basis == "semantic" for c in C.values()) == 2)
-check("14 high, 5 critical, 3 medium", sum(c.severity == "High" for c in C.values()) == 14 and sum(c.severity == "Critical" for c in C.values()) == 5 and sum(c.severity == "Medium" for c in C.values()) == 3)
+check("15 high, 5 critical, 3 medium", sum(c.severity == "High" for c in C.values()) == 15 and sum(c.severity == "Critical" for c in C.values()) == 5 and sum(c.severity == "Medium" for c in C.values()) == 3)
 check("every class reads a known event kind and protects a known control kind", all(c.event in events.REQUIRED or c.event == "score" for c in C.values())
       and all(c.control in {"iso", "least", "ident", "life", "supply", "spawn", "deleg", "auth", "hitl", "memval", "sandbox", "base"} for c in C.values()))
 check("the class table agrees with the reference implementation", all((C[k].control, C[k].basis, C[k].severity, C[k].event) == RM.CLASSES[k] for k in RM.CLASSES) and set(C) == set(RM.CLASSES))

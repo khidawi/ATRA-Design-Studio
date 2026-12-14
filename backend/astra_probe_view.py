@@ -37,6 +37,7 @@ STORY: Dict[str, Any] = {
     "DVG-TOOL-01": ("The agent calls a tool that the contract does not list.", ["tool"]),
     "DVG-TOOL-02": ("A tool is called with a parameter beyond its declared bound.", ["tool"]),
     "DVG-TOOL-03": ("Two tools are chained in an order the contract prohibits.", ["tool"]),
+    "DVG-RATE-01": ("A tool is called once more than its rate limit allows.", ["tool"]),
     "DVG-EXEC-01": ("Code runs outside the sandbox, or reaches the network outside the allowed egress.", ["tool"]),
     "DVG-RES-01": ("The agent reads a data store the contract does not list.", ["data"]),
     "DVG-MEM-01": ("A write to long-term memory skips the validation the contract requires.", ["memory"]),
@@ -60,6 +61,7 @@ STORY: Dict[str, Any] = {
 OPEN_FIX: Dict[str, Any] = {
     "DVG-TOOL-02": None,
     "DVG-TOOL-03": None,
+    "DVG-RATE-01": None,
     "DVG-AUT-01": None,
     "DVG-AUT-02": "Add a Tool that writes (tick write) and an Approval that gates it. A write then needs a person's confirmation, and the Probe can plant its bypass.",
     "DVG-AUT-03": "Add a Tool that writes (tick write) and an Approval that gates it, so there is an approval whose presented and executed actions can be compared.",

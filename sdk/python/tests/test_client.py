@@ -275,6 +275,40 @@ class ClientTests(unittest.TestCase):
         self.assertEqual([e.get("prev_tool") for e in got[:4]], [None, "lookup", "refund", "export"])
         c.close()
 
+    def test_a_call_over_the_rate_limit_is_refused_and_marked_and_the_window_slides(self):
+        self.signed(refund={"rate": [2, 1]}, lookup={})
+        c, ran = self.client(enforce=True), []
+        refund, lookup = c.tool("refund", write=True)(lambda: ran.append("refund")), c.tool("lookup")(lambda: ran.append("lookup"))
+        refund(); refund()
+        for _ in range(3):
+            with self.assertRaises(AstraBlocked):
+                refund()
+        lookup()                                                                   # another tool is not affected
+        time.sleep(1.1)
+        refund()                                                                   # refused calls were not counted and the window has passed
+        self.assertEqual(ran, ["refund", "refund", "lookup", "refund"])
+        got = self.events(c, 7)
+        self.assertEqual([bool(e.get("refused")) for e in got], [False, False, True, True, True, False, False])
+        c.close()
+
+    def test_the_rate_limit_holds_across_threads(self):
+        self.signed(refund={"rate": [5, 60]})
+        c, ran, refused = self.client(enforce=True), [], []
+        refund = c.tool("refund", write=True)(lambda: ran.append(1))
+
+        def call():
+            try:
+                refund()
+            except AstraBlocked:
+                refused.append(1)
+        threads = [threading.Thread(target=call) for _ in range(20)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+        self.assertEqual((len(ran), len(refused)), (5, 15))
+        c.close()
+
     def test_each_run_has_its_own_order(self):
         self.signed(export={}, refund={"not_after": ["export"]})
         c = self.client(enforce=True)

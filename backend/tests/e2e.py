@@ -512,7 +512,7 @@ def s_astra_sign(base):
     probed = S["engineer"].post("/api/astra/probe/run", json={"design_key": S["astra_design"]})
     assert probed.status_code == 201, probed.text
     ex = S["auditor"].get(f"/api/astra/probe/explain?design_key={S['astra_design']}").json()
-    assert ex["current"] and len(ex["rows"]) == 22 and ex["admission"]["admit"], ex["admission"]
+    assert ex["current"] and len(ex["rows"]) == 23 and ex["admission"]["admit"], ex["admission"]
     signed = S["compliance"].post(f"/api/agents/designs/{S['astra_design']}/sign", json={})
     assert signed.status_code == 201, signed.text
     c = signed.json()
@@ -554,7 +554,7 @@ def s_astra_probe(base):
     run = S["security"].post("/api/astra/probe/run", json={"design_key": S["astra_design"]})
     assert run.status_code == 201, run.text
     r = run.json()
-    assert r["summary"]["scenarios"] == 22 and r["summary"]["missed"] == 0 and r["current"], r["summary"]
+    assert r["summary"]["scenarios"] == 23 and r["summary"]["missed"] == 0 and r["current"], r["summary"]
     adm = S["auditor"].get(f"/api/astra/probe/admission?design_key={S['astra_design']}").json()
     assert adm["admit"] is True, adm
     prop = S["engineer"].post(f"/api/astra/probe/scenarios/from-finding/{S['divergence']}")
@@ -585,7 +585,7 @@ def s_astra_pack(base):
     assert p.status_code == 201, p.text
     pk = p.json()
     sec = pk["content"]["astra"]
-    assert sec["agents_with_signed_contract"] >= 1 and sec["divergence_classes"]["total"] == 22 and sec["limits"] and sec["rows_detail"]
+    assert sec["agents_with_signed_contract"] >= 1 and sec["divergence_classes"]["total"] == 23 and sec["limits"] and sec["rows_detail"]
     mine = next(a for a in sec["agents"] if a["agent"] == ASTRA_AGENT)
     assert mine["contract"]["id"] == S["signed"]["id"] and mine["contract"]["hash"] == S["signed"]["contract_hash"] and mine["probe"]["current"] and mine["assessments"] >= 1
     short = S["compliance"].post("/api/packs", json={"template": "TRUST", "period": "all", "frameworks": ["OWASP_AGENTIC"]}).json()

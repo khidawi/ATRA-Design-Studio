@@ -83,6 +83,7 @@ class EventIn(BaseModel):
     confirmed: Optional[bool] = None
     presented_hash: Optional[str] = Field(None, max_length=128)
     executed_hash: Optional[str] = Field(None, max_length=128)
+    refused: Optional[bool] = None                                        # the SDK stopped the call before it ran, so it does not count towards a rate limit
     mode: Optional[str] = Field(None, max_length=32)
     depth: Optional[int] = Field(None, ge=0, le=100)
     validated: Optional[bool] = None
@@ -179,7 +180,7 @@ def _active(session: Session, key: str) -> Optional[Contract]:
     return session.scalar(select(Contract).where(Contract.object_type == "AGENT", Contract.deployment_id == key, Contract.status == "ACTIVE").order_by(Contract.issued_at.desc()))
 
 
-ATTR_KEYS = ("write", "signed", "scope", "trace_id", "error", "duration_ms", "model", "tokens_in", "tokens_out", "calls", "via", "params", "prev_tool", "confirmed", "presented_hash", "executed_hash",
+ATTR_KEYS = ("refused", "write", "signed", "scope", "trace_id", "error", "duration_ms", "model", "tokens_in", "tokens_out", "calls", "via", "params", "prev_tool", "confirmed", "presented_hash", "executed_hash",
              "mode", "depth", "validated", "provenance", "sandboxed", "host", "source", "semantic", "verified", "key_id", "in_aibom")
 
 
@@ -225,7 +226,7 @@ def ingest_batch(session: Session, actor: str, body: BatchIn) -> BatchOut:
         verdict, finding_key, extra = "CONFORMING", None, {}
         if ev.type != "heartbeat":
             if judge is not None:
-                verdict, finding_key, extra = judge.run(session, ev.type, data, now)
+                verdict, finding_key, extra = judge.run(session, ev.type, data, now, at=_clamp(ev.at, now))
                 if finding_key and finding_key not in raised and verdict in ("DIVERGENT", "PENDING"):
                     raised.append(finding_key)
             elif ev.type in astra_conformity.NEW_TYPES:

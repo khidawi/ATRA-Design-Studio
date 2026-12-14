@@ -74,7 +74,7 @@ def shell(cmd): ...                        # raises astra_runtime.AstraBlocked i
 
 An enforcing client fetches a summary of what the contract allows (cached 60 s) and refuses a decorated tool call before it runs. With a signed
 contract it also refuses a value outside the tool's limits, a limited value that is missing or not a number, a tool that must not come right after
-the previous one, a tool that may only suggest, and every tool when the signed contract is revoked or expired.
+the previous one, a call over the tool's rate limit (counted within this process), a tool that may only suggest, and every tool when the signed contract is revoked or expired.
 
 ```python
 @astra.tool("refunds.create", write=True, values={"amount": "value_gbp"})   # values: only when the argument's name differs from the limit's

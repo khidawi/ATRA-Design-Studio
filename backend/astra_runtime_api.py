@@ -1,7 +1,7 @@
 """
 The divergence classes at runtime (ASTRA phase 6):
 
-  GET    /api/astra/classes                  the 22 classes of the specification: what the platform does about each, and whether any collector sends the events it needs
+  GET    /api/astra/classes                  the divergence classes: what the platform does about each, and whether any collector sends the events it needs
   GET    /api/astra/bindings?agent=          which contract element an observed name stands for (signoff to change: a binding decides what a name is allowed to be)
   POST   /api/astra/bindings                 {agent, element, selector, contract_name}
   DELETE /api/astra/bindings/{id}
