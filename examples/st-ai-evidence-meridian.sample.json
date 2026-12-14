@@ -1,0 +1,335 @@
+{
+  "_comment": "HYPOTHETICAL demonstration data for st_ai_company_check.py and the demo. Not evidence about any real organisation or model. Keys are model ids from company-meridian-group.json.",
+  "MD-FORECAST": {
+    "constraints": {
+      "SC-CHALL-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-FORECAST-SC-CHALL-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-CONSENT-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-FORECAST-SC-CONSENT-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-DOMAIN-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-FORECAST-SC-DOMAIN-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-DPIA-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-FORECAST-SC-DPIA-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-HALLU-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-FORECAST-SC-HALLU-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-HITL-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-FORECAST-SC-HITL-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-LIAB-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-FORECAST-SC-LIAB-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-MAP-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-FORECAST-SC-MAP-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-MC-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-FORECAST-SC-MC-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-RCF-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-FORECAST-SC-RCF-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-RCF-2": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-FORECAST-SC-RCF-2, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-TRAIN-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-FORECAST-SC-TRAIN-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      }
+    },
+    "risk": {
+      "criteria": [
+        {
+          "id": "c1",
+          "dimension": "Financial",
+          "metric": "R",
+          "evidenced": {
+            "lower": 45,
+            "upper": 110
+          },
+          "evidenced_valid_until": "2027-06-30",
+          "bounded": {
+            "lower": 45,
+            "upper": 250
+          },
+          "note": "hypothetical: expected annual cost of errors, in thousands"
+        }
+      ]
+    }
+  },
+  "MD-BED": {
+    "constraints": {
+      "SC-CHALL-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-BED-SC-CHALL-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-CONSENT-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-BED-SC-CONSENT-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-DOMAIN-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-BED-SC-DOMAIN-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-DPIA-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-BED-SC-DPIA-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-HALLU-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-BED-SC-HALLU-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-HITL-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-BED-SC-HITL-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-LIAB-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-BED-SC-LIAB-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-MAP-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-BED-SC-MAP-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-MC-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-BED-SC-MC-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-RCF-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-BED-SC-RCF-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-RCF-2": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-BED-SC-RCF-2, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-TRAIN-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-BED-SC-TRAIN-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      }
+    },
+    "risk": {
+      "criteria": [
+        {
+          "id": "c1",
+          "dimension": "Financial",
+          "metric": "R",
+          "evidenced": {
+            "lower": 30,
+            "upper": 90
+          },
+          "evidenced_valid_until": "2027-06-30",
+          "bounded": {
+            "lower": 30,
+            "upper": 220
+          },
+          "note": "hypothetical: expected annual cost of errors, in thousands"
+        }
+      ]
+    }
+  },
+  "MD-ANOM": {
+    "constraints": {
+      "SC-CHALL-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-ANOM-SC-CHALL-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-CONSENT-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-ANOM-SC-CONSENT-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-DOMAIN-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-ANOM-SC-DOMAIN-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-DPIA-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-ANOM-SC-DPIA-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-HALLU-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-ANOM-SC-HALLU-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-HITL-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-ANOM-SC-HITL-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-LIAB-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-ANOM-SC-LIAB-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-MAP-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-ANOM-SC-MAP-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-MC-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-ANOM-SC-MC-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-RCF-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-ANOM-SC-RCF-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-RCF-2": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-ANOM-SC-RCF-2, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-TRAIN-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-ANOM-SC-TRAIN-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      }
+    },
+    "risk": {
+      "criteria": [
+        {
+          "id": "c1",
+          "dimension": "Financial",
+          "metric": "R",
+          "evidenced": {
+            "lower": 40,
+            "upper": 100
+          },
+          "evidenced_valid_until": "2027-06-30",
+          "bounded": {
+            "lower": 40,
+            "upper": 240
+          },
+          "note": "hypothetical: expected annual cost of errors, in thousands"
+        }
+      ]
+    }
+  },
+  "MD-ROUTE": {
+    "constraints": {
+      "SC-CHALL-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-ROUTE-SC-CHALL-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-CONSENT-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-ROUTE-SC-CONSENT-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-DOMAIN-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-ROUTE-SC-DOMAIN-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-DPIA-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-ROUTE-SC-DPIA-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-HALLU-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-ROUTE-SC-HALLU-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-HITL-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-ROUTE-SC-HITL-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-LIAB-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-ROUTE-SC-LIAB-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-MAP-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-ROUTE-SC-MAP-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-MC-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-ROUTE-SC-MC-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-RCF-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-ROUTE-SC-RCF-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-RCF-2": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-ROUTE-SC-RCF-2, 2026-10-01",
+        "valid_until": "2027-10-01"
+      },
+      "SC-TRAIN-1": {
+        "status": "SATISFIED",
+        "evidence": "record: hypothetical control record MD-ROUTE-SC-TRAIN-1, 2026-10-01",
+        "valid_until": "2027-10-01"
+      }
+    },
+    "risk": {
+      "criteria": [
+        {
+          "id": "c1",
+          "dimension": "Financial",
+          "metric": "R",
+          "evidenced": {
+            "lower": 15,
+            "upper": 60
+          },
+          "evidenced_valid_until": "2027-06-30",
+          "bounded": {
+            "lower": 15,
+            "upper": 200
+          },
+          "note": "hypothetical: expected annual cost of errors, in thousands"
+        }
+      ]
+    }
+  }
+}

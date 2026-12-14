@@ -1,0 +1,90 @@
+{
+  "_comment": "HYPOTHETICAL policy for st_ai_company_check.py. A deployment tolerance is the allocation named after the model id.",
+  "independence": {
+    "review": {
+      "level": "REPORTING_LINE",
+      "mode": "AT_ACT"
+    },
+    "approval": {
+      "level": "REPORTING_LINE",
+      "mode": "AT_ACT"
+    }
+  },
+  "risk": {
+    "basis": "intervals",
+    "confidence_level": 0.95
+  },
+  "tolerances": [
+    {
+      "scope": "organisation",
+      "name": "organisation",
+      "dimension": "Financial",
+      "metric": "R",
+      "value": 5000
+    },
+    {
+      "scope": "unit",
+      "name": "Supply Chain",
+      "dimension": "Financial",
+      "metric": "R",
+      "value": 1200,
+      "parent": "organisation"
+    },
+    {
+      "scope": "deployment",
+      "name": "MD-FORECAST",
+      "dimension": "Financial",
+      "metric": "R",
+      "value": 300,
+      "parent": "Supply Chain"
+    },
+    {
+      "scope": "unit",
+      "name": "Clinical Services",
+      "dimension": "Financial",
+      "metric": "R",
+      "value": 1200,
+      "parent": "organisation"
+    },
+    {
+      "scope": "deployment",
+      "name": "MD-BED",
+      "dimension": "Financial",
+      "metric": "R",
+      "value": 300,
+      "parent": "Clinical Services"
+    },
+    {
+      "scope": "unit",
+      "name": "Group Finance",
+      "dimension": "Financial",
+      "metric": "R",
+      "value": 1200,
+      "parent": "organisation"
+    },
+    {
+      "scope": "deployment",
+      "name": "MD-ANOM",
+      "dimension": "Financial",
+      "metric": "R",
+      "value": 300,
+      "parent": "Group Finance"
+    },
+    {
+      "scope": "unit",
+      "name": "Customer Operations",
+      "dimension": "Financial",
+      "metric": "R",
+      "value": 1200,
+      "parent": "organisation"
+    },
+    {
+      "scope": "deployment",
+      "name": "MD-ROUTE",
+      "dimension": "Financial",
+      "metric": "R",
+      "value": 300,
+      "parent": "Customer Operations"
+    }
+  ]
+}

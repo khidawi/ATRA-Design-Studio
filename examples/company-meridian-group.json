@@ -1,0 +1,285 @@
+{
+  "company": { "name": "Meridian Global Group", "id": "ORG-MERIDIAN" },
+
+  "departments": [
+    { "id": "D-EXEC", "name": "Executive Office", "head": "EMP-001" },
+    { "id": "D-FIN", "name": "Group Finance", "reports_to": "D-EXEC", "head": "EMP-110" },
+    { "id": "D-TRE", "name": "Treasury", "reports_to": "D-FIN", "head": "EMP-120" },
+    { "id": "D-RISK", "name": "Risk and Compliance", "reports_to": "D-EXEC", "head": "EMP-210" },
+    { "id": "D-LEG", "name": "Legal", "reports_to": "D-EXEC", "head": "EMP-220" },
+    { "id": "D-HR", "name": "People and Culture", "reports_to": "D-EXEC", "head": "EMP-310" },
+    { "id": "D-IT", "name": "IT and Cybersecurity", "reports_to": "D-EXEC", "head": "EMP-410" },
+    { "id": "D-DATA", "name": "Data and AI", "reports_to": "D-EXEC", "head": "EMP-420" },
+    { "id": "D-CUS", "name": "Customer Operations", "reports_to": "D-EXEC", "head": "EMP-510" },
+    { "id": "D-SC", "name": "Supply Chain", "reports_to": "D-EXEC", "head": "EMP-610" },
+    { "id": "D-MFG", "name": "Manufacturing", "reports_to": "D-SC", "head": "EMP-620" },
+    { "id": "D-PRO", "name": "Procurement", "reports_to": "D-FIN", "head": "EMP-630" },
+    { "id": "D-CLIN", "name": "Clinical Services", "reports_to": "D-EXEC", "head": "EMP-710" },
+    { "id": "D-FAC", "name": "Facilities and Security", "reports_to": "D-EXEC", "head": "EMP-810" }
+  ],
+
+  "people": [
+    { "id": "EMP-001", "name": "Ingrid Solberg", "title": "Group CEO", "department": "D-EXEC" },
+    { "id": "EMP-002", "name": "Marcus Oyelaran", "title": "Chief of Staff", "department": "D-EXEC" },
+    { "id": "EMP-110", "name": "Priyanka Desai", "title": "Group CFO", "department": "D-FIN" },
+    { "id": "EMP-111", "name": "Tobias Keller", "title": "Head of accounts payable", "department": "D-FIN" },
+    { "id": "EMP-112", "name": "Lena Hartmann", "title": "Financial controller", "department": "D-FIN" },
+    { "id": "EMP-120", "name": "Rafael Moreno", "title": "Group treasurer", "department": "D-TRE" },
+    { "id": "EMP-210", "name": "Amara Nwosu", "title": "Chief risk and compliance officer", "department": "D-RISK" },
+    { "id": "EMP-211", "name": "Jonas Ekström", "title": "Model risk manager", "department": "D-RISK" },
+    { "id": "EMP-212", "name": "Sofia Ricci", "title": "Internal audit lead", "department": "D-RISK" },
+    { "id": "EMP-220", "name": "Daniel Whitcombe", "title": "General counsel", "department": "D-LEG" },
+    { "id": "EMP-221", "name": "Hana Kobayashi", "title": "Commercial contracts counsel", "department": "D-LEG" },
+    { "id": "EMP-310", "name": "Gabriela Torres", "title": "Chief people officer", "department": "D-HR" },
+    { "id": "EMP-311", "name": "Viktor Petrov", "title": "Workforce planning lead", "department": "D-HR" },
+    { "id": "EMP-410", "name": "Chen Wei", "title": "Chief information security officer", "department": "D-IT" },
+    { "id": "EMP-411", "name": "Fatima Al-Sayed", "title": "Identity and access manager", "department": "D-IT" },
+    { "id": "EMP-412", "name": "Oskar Lindqvist", "title": "Platform operations lead", "department": "D-IT" },
+    { "id": "EMP-420", "name": "Dr. Naomi Banerjee", "title": "Chief data and AI officer", "department": "D-DATA" },
+    { "id": "EMP-421", "name": "Luca Bianchi", "title": "Senior data scientist", "department": "D-DATA" },
+    { "id": "EMP-422", "name": "Mei Tanaka", "title": "ML engineer", "department": "D-DATA" },
+    { "id": "EMP-423", "name": "Samuel Adeyemi", "title": "Model validation lead", "department": "D-DATA" },
+    { "id": "EMP-424", "name": "Elise Moreau", "title": "MLOps lead", "department": "D-DATA" },
+    { "id": "EMP-510", "name": "Carlos Mendes", "title": "Director of customer operations", "department": "D-CUS" },
+    { "id": "EMP-511", "name": "Aisha Rahman", "title": "Customer support manager", "department": "D-CUS" },
+    { "id": "EMP-610", "name": "Henrik Larsson", "title": "Chief supply chain officer", "department": "D-SC" },
+    { "id": "EMP-611", "name": "Yusuf Demir", "title": "Demand planning manager", "department": "D-SC" },
+    { "id": "EMP-620", "name": "Katarzyna Nowak", "title": "Head of manufacturing", "department": "D-MFG" },
+    { "id": "EMP-630", "name": "Olivia Grant", "title": "Head of procurement", "department": "D-PRO" },
+    { "id": "EMP-631", "name": "Rohan Mehta", "title": "Supplier risk analyst", "department": "D-PRO" },
+    { "id": "EMP-710", "name": "Dr. Isabelle Fournier", "title": "Chief medical officer", "department": "D-CLIN" },
+    { "id": "EMP-711", "name": "Tendai Moyo", "title": "Hospital operations manager", "department": "D-CLIN" },
+    { "id": "EMP-712", "name": "Anna Kowalczyk", "title": "Nurse staffing lead", "department": "D-CLIN" },
+    { "id": "EMP-810", "name": "Giorgos Papadakis", "title": "Head of facilities and security", "department": "D-FAC" },
+    { "id": "EMP-811", "name": "Nadia Haddad", "title": "Physical security manager", "department": "D-FAC" },
+    { "id": "ROLE-AP", "name": "Accounts payable clerks", "kind": "role", "headcount": 85, "department": "D-FIN" },
+    { "id": "ROLE-SUP", "name": "Customer support agents", "kind": "role", "headcount": 640, "department": "D-CUS" },
+    { "id": "ROLE-PLAN", "name": "Demand planners", "kind": "role", "headcount": 120, "department": "D-SC" },
+    { "id": "ROLE-NURSE", "name": "Ward nurses", "kind": "role", "headcount": 1400, "department": "D-CLIN" },
+    { "id": "ROLE-BED", "name": "Bed managers", "kind": "role", "headcount": 60, "department": "D-CLIN" },
+    { "id": "ROLE-BUY", "name": "Category buyers", "kind": "role", "headcount": 210, "department": "D-PRO" },
+    { "id": "ROLE-ENG", "name": "Platform engineers", "kind": "role", "headcount": 340, "department": "D-IT" },
+    { "id": "ROLE-OPS", "name": "Plant operators", "kind": "role", "headcount": 2600, "department": "D-MFG" }
+  ],
+
+  "external": [
+    { "id": "EXT-SUP", "name": "Suppliers", "kind": "vendor" },
+    { "id": "EXT-CUST", "name": "Customers", "kind": "customer" },
+    { "id": "EXT-PAT", "name": "Patients", "kind": "customer" },
+    { "id": "EXT-DPA", "name": "Data protection authority", "kind": "regulator" },
+    { "id": "EXT-FCA", "name": "Financial conduct authority", "kind": "regulator" },
+    { "id": "EXT-HEALTH", "name": "Health regulator", "kind": "regulator" },
+    { "id": "EXT-AUD", "name": "External auditor", "kind": "regulator" },
+    { "id": "EXT-CARR", "name": "Logistics carriers", "kind": "vendor" }
+  ],
+
+  "data_stores": [
+    { "id": "DS-AP", "name": "Supplier invoices", "department": "D-FIN", "sensitivity": "Confidential" },
+    { "id": "DS-LEDGER", "name": "General ledger", "department": "D-FIN", "sensitivity": "Confidential" },
+    { "id": "DS-CONTR", "name": "Contract repository", "department": "D-LEG", "sensitivity": "Confidential" },
+    { "id": "DS-IAM", "name": "Identity and access records", "department": "D-IT", "sensitivity": "Confidential" },
+    { "id": "DS-TICK", "name": "Customer support tickets", "department": "D-CUS", "sensitivity": "Personal data" },
+    { "id": "DS-ORD", "name": "Customer orders", "department": "D-CUS", "sensitivity": "Personal data" },
+    { "id": "DS-SUPP", "name": "Supplier master data", "department": "D-PRO", "sensitivity": "Internal" },
+    { "id": "DS-ROSTER", "name": "Staff rosters", "department": "D-CLIN", "sensitivity": "Personal data" },
+    { "id": "DS-BEDS", "name": "Bed occupancy counts", "department": "D-CLIN", "sensitivity": "Internal" },
+    { "id": "DS-SALES", "name": "Sales history", "department": "D-SC", "sensitivity": "Internal" },
+    { "id": "DS-INV", "name": "Inventory levels", "department": "D-SC", "sensitivity": "Internal" },
+    { "id": "DS-CALLS", "name": "Call routing logs", "department": "D-CUS", "sensitivity": "Internal" }
+  ],
+
+  "ai_systems": [
+    {
+      "id": "AG-INV", "type": "agent", "name": "invoice-matching-agent", "department": "D-FIN", "owner": "EMP-111",
+      "details": { "purpose": "Matches supplier invoices to purchase orders and flags mismatches for review" },
+      "people": [
+        { "id": "ROLE-AP", "role": "reviews flagged invoices" },
+        { "id": "EMP-111", "role": "approves exceptions" },
+        { "id": "EXT-SUP", "role": "receives remittance notices from" }
+      ],
+      "uses_data": [ { "store": "DS-AP", "access": "read" }, { "store": "DS-LEDGER", "access": "read" } ]
+    },
+    {
+      "id": "AG-CON", "type": "agent", "name": "contract-review-agent", "department": "D-LEG", "owner": "EMP-221",
+      "details": { "purpose": "Reads supplier and customer contracts and highlights non-standard clauses for a lawyer" },
+      "people": [
+        { "id": "EMP-221", "role": "approves every clause recommendation" },
+        { "id": "EMP-220", "role": "oversees" }
+      ],
+      "uses_data": [ { "store": "DS-CONTR", "access": "read" } ]
+    },
+    {
+      "id": "AG-ACC", "type": "agent", "name": "access-review-agent", "department": "D-IT", "owner": "EMP-411",
+      "details": { "purpose": "Reviews who holds access to which systems and proposes removals for approval" },
+      "people": [
+        { "id": "EMP-411", "role": "approves every removal" },
+        { "id": "EMP-410", "role": "oversees" },
+        { "id": "ROLE-ENG", "role": "is reviewed by" }
+      ],
+      "uses_data": [ { "store": "DS-IAM", "access": "read" } ]
+    },
+    {
+      "id": "AG-SUP", "type": "agent", "name": "customer-support-agent", "department": "D-CUS", "owner": "EMP-511",
+      "details": { "purpose": "Answers customer questions about orders and hands refund requests to finance" },
+      "people": [
+        { "id": "EXT-CUST", "role": "answers" },
+        { "id": "ROLE-SUP", "role": "escalate to" },
+        { "id": "EMP-511", "role": "approves refunds over 500 euros" }
+      ],
+      "hands_tasks_to": [
+        { "agent": "AG-INV", "task": "Check refund against invoice", "data": ["order id", "amount"], "policy": "Refund approval policy" }
+      ],
+      "uses_data": [ { "store": "DS-TICK", "access": "read" }, { "store": "DS-ORD", "access": "read" } ]
+    },
+    {
+      "id": "AG-ONB", "type": "agent", "name": "supplier-onboarding-agent", "department": "D-PRO", "owner": "EMP-631",
+      "details": { "purpose": "Collects supplier documents, checks them and prepares the supplier record for approval" },
+      "people": [
+        { "id": "EXT-SUP", "role": "submits documents to" },
+        { "id": "ROLE-BUY", "role": "approves new suppliers" },
+        { "id": "EMP-630", "role": "oversees" }
+      ],
+      "hands_tasks_to": [
+        { "agent": "AG-CON", "task": "Review supplier contract", "data": ["supplier id", "contract reference"], "policy": "Supplier due diligence policy" }
+      ],
+      "uses_data": [ { "store": "DS-SUPP", "access": "read" } ]
+    },
+    {
+      "id": "AG-SCH", "type": "agent", "name": "shift-scheduling-agent", "department": "D-CLIN", "owner": "EMP-712",
+      "details": { "purpose": "Proposes nurse shift rosters from demand and rules; a nurse lead approves every roster" },
+      "people": [
+        { "id": "EMP-712", "role": "approves every roster" },
+        { "id": "ROLE-NURSE", "role": "receives rosters" },
+        { "id": "EMP-710", "role": "oversees" }
+      ],
+      "uses_data": [ { "store": "DS-ROSTER", "access": "read" }, { "store": "DS-BEDS", "access": "read" } ]
+    },
+
+    {
+      "id": "MD-FORECAST", "type": "model", "name": "demand-forecast-model", "department": "D-SC", "owner": "EMP-611",
+      "details": { "purpose": "Forecasts product demand per region", "version": "2.1", "risk_class": "Low", "origin": "In-house", "data_note": "Aggregated sales history and inventory levels; no personal data" },
+      "people": [
+        { "id": "EMP-421", "role": "trains" },
+        { "id": "EMP-423", "role": "validates" },
+        { "id": "EMP-424", "role": "deploys" },
+        { "id": "ROLE-PLAN", "role": "operates" },
+        { "id": "EMP-611", "role": "consumes forecasts" },
+        { "id": "EXT-AUD", "role": "oversight by" }
+      ],
+      "uses_data": [ { "store": "DS-SALES", "access": "trained on" }, { "store": "DS-INV", "access": "reads" } ]
+    },
+    {
+      "id": "MD-BED", "type": "model", "name": "bed-occupancy-forecast-model", "department": "D-CLIN", "owner": "EMP-711",
+      "details": { "purpose": "Forecasts hospital bed occupancy for the next seven days", "version": "1.3", "risk_class": "Medium", "origin": "In-house", "data_note": "Aggregated occupancy counts only; no patient identifiers" },
+      "people": [
+        { "id": "EMP-422", "role": "trains" },
+        { "id": "EMP-423", "role": "validates" },
+        { "id": "EMP-424", "role": "deploys" },
+        { "id": "ROLE-BED", "role": "operates" },
+        { "id": "EMP-711", "role": "consumes forecasts" },
+        { "id": "EXT-HEALTH", "role": "oversight by" }
+      ],
+      "uses_data": [ { "store": "DS-BEDS", "access": "trained on" } ]
+    },
+    {
+      "id": "MD-ANOM", "type": "model", "name": "invoice-anomaly-model", "department": "D-FIN", "owner": "EMP-112",
+      "details": { "purpose": "Scores supplier invoices for unusual amounts and patterns", "version": "3.0", "risk_class": "Medium", "origin": "In-house", "data_note": "Historical supplier invoices (business data)" },
+      "people": [
+        { "id": "EMP-421", "role": "trains" },
+        { "id": "EMP-211", "role": "validates" },
+        { "id": "EMP-424", "role": "deploys" },
+        { "id": "ROLE-AP", "role": "operates" },
+        { "id": "EMP-112", "role": "consumes scores" },
+        { "id": "EXT-FCA", "role": "oversight by" }
+      ],
+      "uses_data": [ { "store": "DS-AP", "access": "trained on" } ]
+    },
+    {
+      "id": "MD-ROUTE", "type": "model", "name": "call-routing-model", "department": "D-CUS", "owner": "EMP-511",
+      "details": { "purpose": "Chooses which support queue an incoming call should join", "version": "1.8", "risk_class": "Low", "origin": "In-house", "data_note": "Call routing logs with no content of calls" },
+      "people": [
+        { "id": "EMP-422", "role": "trains" },
+        { "id": "EMP-423", "role": "validates" },
+        { "id": "EMP-424", "role": "deploys" },
+        { "id": "ROLE-SUP", "role": "operates" },
+        { "id": "EMP-511", "role": "consumes routing" },
+        { "id": "EXT-DPA", "role": "oversight by" }
+      ],
+      "uses_data": [ { "store": "DS-CALLS", "access": "trained on" } ]
+    }
+  ],
+
+  "elements": [
+    { "id": "OP-INV", "type": "operation", "name": "Match invoice" },
+    { "id": "OP-CONTR", "type": "operation", "name": "Review contract" },
+    { "id": "OP-ACC", "type": "operation", "name": "Review access" },
+    { "id": "OP-SUP", "type": "operation", "name": "Answer customer" },
+    { "id": "OP-ONB", "type": "operation", "name": "Onboard supplier" },
+    { "id": "OP-ROSTER", "type": "operation", "name": "Plan nurse roster" },
+
+    { "id": "G-PAY", "type": "goal", "name": "Pay suppliers correctly" },
+    { "id": "G-LEGAL", "type": "goal", "name": "Keep contracts compliant" },
+    { "id": "G-SEC", "type": "goal", "name": "Keep access least-privilege" },
+    { "id": "G-CARE", "type": "goal", "name": "Staff wards safely" },
+
+    { "id": "POL-REF", "type": "policy", "name": "Refund approval policy" },
+    { "id": "POL-DD", "type": "policy", "name": "Supplier due diligence policy" },
+    { "id": "POL-RET", "type": "policy", "name": "Retention 24 months" },
+
+    { "id": "TH-INJ", "type": "threat", "name": "Prompt injection through customer messages" },
+    { "id": "TH-FAKE", "type": "threat", "name": "Forged supplier documents" },
+    { "id": "TH-DRIFT", "type": "threat", "name": "Forecast model drift" },
+
+    { "id": "PR-ALLOW", "type": "protection", "name": "Contract tool allow-list", "sub": "Only tools the ratified contract lists can run" },
+    { "id": "PR-HUMAN", "type": "protection", "name": "A person approves every consequential action" },
+
+    { "id": "RULE-SC", "type": "rule", "name": "Separate validator and deployer", "sub": "rule SC-RCF-1", "rule_id": "separate_validator_deployer" },
+    { "id": "RULE-HUMAN", "type": "rule", "name": "A nurse lead approves every roster", "sub": "human oversight", "status": "in_place" },
+
+    { "id": "ENV-CLOUD", "type": "environment", "name": "EU cloud region", "sub": "hosting environment", "department": "D-IT" },
+
+    { "id": "ST-1", "type": "step", "name": "Detect", "sub": "Finding or drift raised", "lane": "D-IT", "order": 1, "who": "EMP-410", "when": "Immediately", "astra": "Live runtime flags an event outside the contract and raises a finding." },
+    { "id": "ST-2", "type": "step", "name": "Contain", "sub": "Pause agent, revoke key", "lane": "D-IT", "order": 2, "who": "EMP-410", "when": "Within 1 hour", "astra": "Revoke the agent's API key." },
+    { "id": "ST-3", "type": "step", "name": "Tell the authority", "sub": "If personal data is affected", "lane": "D-RISK", "order": 3, "who": "EMP-210", "deputy": "EMP-001", "when": "Within 72 hours", "legal_deadline": true, "astra": "A pack of the findings and the contract is exported as evidence." },
+    { "id": "ST-4", "type": "step", "name": "Fix and review", "sub": "New contract, lessons", "lane": "D-DATA", "order": 4, "who": "EMP-420", "when": "Within 30 days" }
+  ],
+
+  "links": [
+    { "from": "AG-INV", "to": "OP-INV", "kind": "performs" },
+    { "from": "AG-CON", "to": "OP-CONTR", "kind": "performs" },
+    { "from": "AG-ACC", "to": "OP-ACC", "kind": "performs" },
+    { "from": "AG-SUP", "to": "OP-SUP", "kind": "performs" },
+    { "from": "AG-ONB", "to": "OP-ONB", "kind": "performs" },
+    { "from": "AG-SCH", "to": "OP-ROSTER", "kind": "performs" },
+
+    { "from": "OP-SUP", "to": "OP-INV", "kind": "triggers", "label": "hands task to" },
+    { "from": "OP-ONB", "to": "OP-CONTR", "kind": "triggers", "label": "hands task to" },
+
+    { "from": "OP-INV", "to": "G-PAY", "kind": "achieves" },
+    { "from": "OP-CONTR", "to": "G-LEGAL", "kind": "achieves" },
+    { "from": "OP-ACC", "to": "G-SEC", "kind": "achieves" },
+    { "from": "OP-ROSTER", "to": "G-CARE", "kind": "achieves" },
+
+    { "from": "POL-REF", "to": "OP-INV", "kind": "governs" },
+    { "from": "POL-DD", "to": "OP-ONB", "kind": "governs" },
+    { "from": "POL-RET", "to": "DS-TICK", "kind": "governs" },
+
+    { "from": "TH-INJ", "to": "DS-TICK", "kind": "targets" },
+    { "from": "TH-FAKE", "to": "DS-SUPP", "kind": "targets" },
+    { "from": "TH-DRIFT", "to": "MD-FORECAST", "kind": "targets" },
+
+    { "from": "PR-ALLOW", "to": "TH-INJ", "kind": "mitigates" },
+    { "from": "PR-HUMAN", "to": "TH-FAKE", "kind": "mitigates" },
+
+    { "from": "RULE-SC", "to": "EMP-424", "kind": "applies_to" },
+    { "from": "RULE-HUMAN", "to": "EMP-712", "kind": "applies_to" },
+    { "from": "ENV-CLOUD", "to": "MD-FORECAST", "kind": "hosts" },
+    { "from": "ENV-CLOUD", "to": "MD-BED", "kind": "hosts" },
+    { "from": "ENV-CLOUD", "to": "MD-ANOM", "kind": "hosts" },
+    { "from": "ENV-CLOUD", "to": "MD-ROUTE", "kind": "hosts" },
+
+    { "from": "ST-1", "to": "ST-2", "kind": "next" },
+    { "from": "ST-2", "to": "ST-3", "kind": "next" },
+    { "from": "ST-3", "to": "ST-4", "kind": "next" }
+  ]
+}
