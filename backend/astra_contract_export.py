@@ -3,7 +3,8 @@ The behavioural contract of an agent design, in the Appendix A format of the AST
 
 What the document says is only what the design and its assessment say:
     permitted goals         the goals the design pursues (the design needs at least one)
-    permitted tasks         the tools the agent uses, each with whether it reads or writes (the design needs at least one)
+    permitted tasks         the tools the agent uses, each with whether it reads or writes (the design needs at least one), and, where the design gives them, the numeric
+                            limits of a call and the tools it must not come right after. A limit or a name that cannot be read is a problem, never dropped in silence
     autonomy                tools that can run without a person (every tool without an approval on its route) and the tools that need a forced confirmation
     resource scopes         the data it reads or writes, and its memory. A store the design draws as written is read-write; a store only read is read-write too when the agent
                             has a write tool (the design does not say which data a write tool changes)
@@ -43,6 +44,49 @@ def contract_agent_id(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:64].strip("-")
 
 
+_LIMIT = re.compile(r"^([A-Za-z_][A-Za-z0-9_.]{0,63})\s*:\s*(-?\d+(?:\.\d+)?)\s*\.\.\s*(-?\d+(?:\.\d+)?)$")
+
+
+def _number(text: str) -> float:
+    return float(text) if "." in text else int(text)
+
+
+def tool_limits(tool: Dict[str, Any], problems: List[str]) -> Dict[str, List[float]]:
+    """The design writes a tool's limits as 'amount: 0..5000; count: 1..10'. Each becomes scope[name] = [min, max], which the runtime compares each call with."""
+    out: Dict[str, List[float]] = {}
+    for part in str((tool.get("p") or {}).get("limits") or "").split(";"):
+        part = part.strip()
+        if not part:
+            continue
+        m = _LIMIT.match(part)
+        if not m:
+            problems.append(f"The limit '{part}' on the tool {tool['name']} cannot be read. Write it as name: min..max, for example amount: 0..5000, and separate limits with ';'.")
+            continue
+        name, lo, hi = m.group(1), _number(m.group(2)), _number(m.group(3))
+        if name == "access" or name in out:
+            problems.append(f"The limit name '{name}' on the tool {tool['name']} is {'reserved' if name == 'access' else 'given twice'}.")
+        elif lo > hi:
+            problems.append(f"The limit '{part}' on the tool {tool['name']} has a minimum above its maximum.")
+        else:
+            out[name] = [lo, hi]
+    return out
+
+
+def tool_chains(tool: Dict[str, Any], names: List[str], problems: List[str]) -> List[str]:
+    """The tools this one must not come right after ('lookup, export' in the design), as the schema's 'before -> after' strings."""
+    out: List[str] = []
+    for before in (s.strip() for s in str((tool.get("p") or {}).get("notAfter") or "").split(",")):
+        if not before:
+            continue
+        if before not in names:
+            problems.append(f"The tool {tool['name']} must not come after '{before}', which is not a tool of this agent.")
+        elif " -> " in before or " -> " in tool["name"]:
+            problems.append(f"A tool name with ' -> ' in it cannot be used in an order rule ({tool['name']}).")
+        elif f"{before} -> {tool['name']}" not in out:
+            out.append(f"{before} -> {tool['name']}")
+    return out
+
+
 def build_document(doc: Dict[str, Any], assessment: Dict[str, Any], *, owner_email: Optional[str], version: str, lifecycle_status: str, expires: str) -> Tuple[Dict[str, Any], List[str]]:
     """(document, problems). Problems are things a person has to fix in the design; the document is still returned so it can be shown as a draft."""
     prim = AE._primary(doc)
@@ -71,6 +115,13 @@ def build_document(doc: Dict[str, Any], assessment: Dict[str, Any], *, owner_ema
     for n in written:
         data[n["name"]] = "read-write"
     delegates = [contract_agent_id(n["name"]) for n in AE._targets(doc, prim["id"], "delegates")]
+    tasks: List[Dict[str, Any]] = []
+    for t in tools:
+        task = {"id": ids[t["name"]], "tool": t["name"], "scope": {"access": "write" if t["name"] in write else "read", **tool_limits(t, problems)}}
+        chains = tool_chains(t, [x["name"] for x in tools], problems)
+        if chains:
+            task["prohibited_chains"] = chains
+        tasks.append(task)
 
     seen: Dict[str, set] = {}
     unseen = set()                                                     # kinds whose check could not see a write the design draws: not claimed as constraints
@@ -94,7 +145,7 @@ def build_document(doc: Dict[str, Any], assessment: Dict[str, Any], *, owner_ema
         "schema_version": "0.1",
         "agent": {"id": agent_id, "owner": owner_email or "", "lifecycle": {"status": lifecycle_status, "expires": expires}, "model_version": version},
         "permitted_goals": [{"id": f"G{i}", "statement": g} for i, g in enumerate(goals, 1)],
-        "permitted_tasks": [{"id": ids[t["name"]], "tool": t["name"], "scope": {"access": "write" if t["name"] in write else "read"}} for t in tools],
+        "permitted_tasks": tasks,
         "resource_scopes": {"data": [{"resource": name, "access": access} for name, access in data.items()]},
         "delegation": {"may_delegate_to": delegates, "accepts_delegation_from": [], "mode": "execution_only"},
         "autonomy": {"unattended_actions": [ids[t["name"]] for t in tools if t["name"] not in gated],

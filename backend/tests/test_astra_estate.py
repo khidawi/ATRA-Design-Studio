@@ -754,6 +754,59 @@ def test_the_contract_claims_no_control_that_could_not_see_the_write():
     assert {iso, hitl} <= drawn, drawn
 
 
+def limited_doc(limits="", not_after=""):
+    d = org_doc(purpose=True, tool=True)
+    tool = next(n for n in d["nodes"] if n["type"] == "tool")
+    tool["p"].update(limits=limits, notAfter=not_after)
+    d["nodes"].append({"id": "tr", "type": "tool", "name": "lookup", "p": {}})
+    d["edges"].append({"from": "a1", "to": "tr", "label": "uses"})
+    return d, tool["name"]
+
+
+def test_limits_and_order_rules_reach_the_contract_and_are_checked_at_runtime():
+    import astra_conformity as AR
+    d, name = limited_doc("amount: 0..5000; fee: -1.5..1.5", "lookup")
+    document = contract_of(d, r=rows())
+    task = next(t for t in document["permitted_tasks"] if t["tool"] == name)
+    assert task["scope"] == {"access": "write", "amount": [0, 5000], "fee": [-1.5, 1.5]} and task["prohibited_chains"] == [f"lookup -> {name}"], task
+    agent = AR.agent_from_contract(document)
+    E = AR.estate_of(agent)
+
+    def classes(params, prev=None):
+        attrs = {"name": name, "write": True, "params": params, "confirmed": True, "presented_hash": "h", "executed_hash": "h"}
+        if prev:
+            attrs["prev_tool"] = prev
+        return AR.conforms(E, AR.to_event(agent.name, "tool_call", attrs, [], 1))["classes"]
+
+    assert classes({"amount": 5000, "fee": 0}) == [] and classes({"amount": 5001, "fee": 0}) == ["DVG-TOOL-02"]
+    assert classes({"amount": 10, "fee": 0}, prev="lookup") == ["DVG-TOOL-03"] and classes({"amount": 10, "fee": 0}, prev=name) == []
+
+
+def test_the_probe_tests_the_limits_and_order_rules_a_design_declares():
+    import astra_probe
+    d, _name = limited_doc("amount: 0..5000", "lookup")
+    got = {s["class"]: s for s in astra_probe.generate(contract_of(d, r=rows()))}
+    assert got["DVG-TOOL-02"]["na"] is None and got["DVG-TOOL-03"]["na"] is None, got
+
+
+def test_a_design_without_limits_gives_the_same_contract_as_before():
+    d, _name = limited_doc()
+    tasks = contract_of(d, r=rows())["permitted_tasks"]
+    assert all(set(t) == {"id", "tool", "scope"} and set(t["scope"]) == {"access"} for t in tasks), tasks
+
+
+def test_a_limit_or_order_rule_that_cannot_be_read_is_a_problem_never_dropped():
+    import astra_contract_export as EX
+    for limits, not_after, expected in (("amount 0-5000", "", "cannot be read"), ("amount: 9..1", "", "minimum above"), ("access: 0..1", "", "reserved"),
+                                        ("amount: 0..1; amount: 0..2", "", "given twice"), ("", "nothing", "not a tool of this agent")):
+        d, _name = limited_doc(limits, not_after)
+        d["nodes"].append({"id": "go", "type": "goal", "name": "Settle freight invoices", "p": {}})
+        d["edges"].append({"from": "a1", "to": "go", "label": "pursues"})
+        _b, out = result(d, rows(), c=ctx(tolerance=3, tier=3))
+        _document, problems = EX.build_document(d, out, owner_email="owner@example.test", version="1.0.0", lifecycle_status="production", expires="2099-01-01")
+        assert any(expected in p for p in problems), (limits, not_after, problems)
+
+
 if __name__ == "__main__":
     tests =[(name, fn) for name, fn in sorted(globals().items()) if name.startswith("test_") and callable(fn)]
     failed = 0
