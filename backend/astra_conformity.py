@@ -225,6 +225,17 @@ def finding_fields(cid: str, ev: Dict[str, Any], agent: Agent, pending: bool, co
                 adjudication="PENDING" if pending else None)
 
 
+def sdk_rules(agent: Optional[Agent], bindings: List[Tuple[str, str, str]]) -> Dict[str, Any]:
+    """What a signed contract requires of each tool call, for an SDK that refuses before the call runs. agent is None when the contract is not valid now
+    (revoked, superseded, expired or unverifiable): the SDK then has to treat every call as not allowed."""
+    if agent is None:
+        return {"valid": False, "tools": {}, "aliases": []}
+    tools = {name: {"limits": {k: [lo, hi] for k, (lo, hi) in bounds.items()},
+                    "not_after": sorted(before for before, after in agent.prohibited_chains if after == name),
+                    "suggest_only": name in agent.suggest_only_tools} for name, bounds in agent.tools.items()}
+    return {"valid": True, "tools": tools, "aliases": [[selector, target] for element, selector, target in bindings if element == "tool"]}
+
+
 # ── Database ────────────────────────────────────────────────────────────────────────────────────────────────
 
 class Judge:

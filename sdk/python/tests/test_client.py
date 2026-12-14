@@ -205,6 +205,135 @@ class ClientTests(unittest.TestCase):
         down = Client("http://127.0.0.1:9", "astra_x_y", "a-agent", enforce=True, timeout=0.2)
         self.assertTrue(down.is_allowed("tool", "anything"))                      # unreachable platform: the agent keeps working
 
+    # ── blocking by the signed contract ──
+
+    def signed(self, *, valid=True, aliases=(), **tools):
+        rules = {name: {"limits": {}, "not_after": [], "suggest_only": False, **rule} for name, rule in tools.items()}
+        self.p.contract = {"state": "contract", "version": "1.0.0", "allowed": {"tools": [{"name": n, "write": True} for n in tools], "mcp_servers": [], "delegates_to": [], "data": [],
+                                                                               "long_term_memory": False},
+                           "rules": {"valid": valid, "tools": rules if valid else {}, "aliases": list(aliases)}}
+
+    def events(self, client, count):
+        client.flush()
+        self.assertTrue(wait_for(lambda: len([e for e in self.p.events() if e["type"] == "tool_call"]) >= count))
+        return [e for e in self.p.events() if e["type"] == "tool_call"]
+
+    def test_a_value_outside_a_limit_is_refused_before_the_call_runs_and_is_still_reported(self):
+        self.signed(refund={"limits": {"amount": [0, 500]}})
+        c, ran = self.client(enforce=True), []
+
+        @c.tool("refund", write=True)
+        def refund(order, amount=900):
+            ran.append(amount)
+
+        refund("a", 500)
+        refund("b", amount=0)
+        for bad in (501, -1, "200", True, None, float("nan"), float("inf")):
+            with self.assertRaises(AstraBlocked, msg=repr(bad)):
+                refund("c", amount=bad)
+        with self.assertRaises(AstraBlocked):
+            refund("d")                                                            # the default is read too, and it is over the limit
+        self.assertEqual(ran, [500, 0])
+        got = self.events(c, 10)
+        self.assertEqual([e.get("params") for e in got[:3]], [{"amount": 500.0}, {"amount": 0.0}, {"amount": 501.0}])
+        self.assertNotIn("order", str(got))                                        # only the limited numbers leave the process
+        c.close()
+
+    def test_the_argument_that_carries_a_limit_can_be_named(self):
+        self.signed(refund={"limits": {"amount": [0, 500]}})
+        c, ran = self.client(enforce=True), []
+
+        @c.tool("refund", write=True, values={"amount": "value_gbp"})
+        def refund(value_gbp):
+            ran.append(value_gbp)
+
+        @c.tool("refund", write=True)
+        def unnamed(value_gbp):
+            ran.append("unnamed")
+
+        refund(20)
+        with self.assertRaises(AstraBlocked):
+            unnamed(20)                                                            # no 'amount' anywhere: a limited value that is missing is refused
+        self.assertEqual(ran, [20])
+        c.close()
+
+    def test_an_order_rule_is_checked_with_the_tool_the_client_saw_run_last(self):
+        self.signed(export={}, lookup={}, refund={"not_after": ["export"]}, aliases=[["billing.*", "export"]])
+        c, ran = self.client(enforce=True), []
+        export, lookup, refund = (c.tool(n)(lambda n=n: ran.append(n)) for n in ("export", "lookup", "refund"))
+        aliased = c.tool("billing.dump")(lambda: ran.append("dump"))
+        lookup(); refund(); export()
+        with self.assertRaises(AstraBlocked):
+            refund()
+        with self.assertRaises(AstraBlocked):
+            refund()                                                               # the refused call did not run, so export is still the last one
+        lookup(); refund(); aliased()
+        with self.assertRaises(AstraBlocked):
+            refund()                                                               # the binding says this name is the contract's export
+        self.assertEqual(ran, ["lookup", "refund", "export", "lookup", "refund", "dump"])
+        got = self.events(c, 9)
+        self.assertEqual([e.get("prev_tool") for e in got[:4]], [None, "lookup", "refund", "export"])
+        c.close()
+
+    def test_each_run_has_its_own_order(self):
+        self.signed(export={}, refund={"not_after": ["export"]})
+        c = self.client(enforce=True)
+        export, refund = c.tool("export")(lambda: 1), c.tool("refund")(lambda: 2)
+        with c.run():
+            export()
+        with c.run():
+            self.assertEqual(refund(), 2)
+        export()
+        with self.assertRaises(AstraBlocked):
+            refund()
+        c.close()
+
+    def test_suggest_only_unlisted_and_a_contract_that_is_not_valid_are_refused(self):
+        self.signed(draft={"suggest_only": True})
+        c = self.client(enforce=True)
+        with self.assertRaises(AstraBlocked):
+            c.tool("draft")(lambda: 1)()
+        with self.assertRaises(AstraBlocked):
+            c.tool("shell")(lambda: 1)()
+        c.close()
+        self.signed(valid=False, lookup={})
+        c = self.client(enforce=True)
+        with self.assertRaises(AstraBlocked):
+            c.tool("lookup")(lambda: 1)()
+        c.close()
+
+    def test_without_a_contract_a_write_is_refused_and_a_read_is_allowed(self):
+        for url_down in (False, True):
+            self.p.contract = {"state": "no_contract"}
+            c = Client("http://127.0.0.1:9", "astra_x_y", "a-agent", enforce=True, timeout=0.2) if url_down else self.client(enforce=True)
+            ran = []
+
+            @c.tool("save", write=True)
+            def save():
+                ran.append("save")
+
+            @c.tool("read")
+            def read():
+                ran.append("read")
+
+            read()
+            with self.assertRaises(AstraBlocked):
+                save()
+            self.assertEqual(ran, ["read"], url_down)
+
+    def test_a_client_that_does_not_enforce_refuses_nothing_and_never_asks_for_the_contract(self):
+        self.signed(refund={"limits": {"amount": [0, 5]}})
+        c = self.client()
+        c.contract = lambda *a, **k: self.fail("the contract was fetched")
+
+        @c.tool("refund", write=True, values={"amount": "amount"})
+        async def refund(amount):
+            return amount
+
+        self.assertEqual(asyncio.run(refund(999)), 999)
+        self.assertEqual(self.events(c, 1)[0]["params"], {"amount": 999.0})
+        c.close()
+
     def test_the_decorator_handles_async_functions_and_keeps_the_signature(self):
         c = self.client()
 

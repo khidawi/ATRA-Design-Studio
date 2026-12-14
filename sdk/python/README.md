@@ -72,8 +72,20 @@ astra.init(url=..., api_key=..., agent="refund-agent", enforce=True)
 def shell(cmd): ...                        # raises astra_runtime.AstraBlocked if the active contract does not allow it
 ```
 
-An enforcing client fetches a summary of what the contract allows (cached 60 s) and refuses a decorated tool call before it runs. If the agent has
-no contract, or the platform cannot be reached, it **allows** (fail open), so an outage never stops your agent; pass `strict=True` to refuse instead.
+An enforcing client fetches a summary of what the contract allows (cached 60 s) and refuses a decorated tool call before it runs. With a signed
+contract it also refuses a value outside the tool's limits, a limited value that is missing or not a number, a tool that must not come right after
+the previous one, a tool that may only suggest, and every tool when the signed contract is revoked or expired.
+
+```python
+@astra.tool("refunds.create", write=True, values={"amount": "value_gbp"})   # values: only when the argument's name differs from the limit's
+def refund(order_id, value_gbp): ...
+
+with astra.client().run():          # one task: order rules look only at the calls inside it
+    ...
+```
+
+If the agent has no contract, or the platform cannot be reached and nothing is cached, tools declared `write=True` are **refused** and the others
+allowed; pass `strict=True` to refuse all of them. A contract already fetched keeps being used while the platform is away.
 Enforcement only covers calls you wrap; the OpenAI Agents SDK adapter observes and cannot stop a call already in progress, so wrap the tool function too.
 
 ## What you see in ASTRA

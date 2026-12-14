@@ -273,6 +273,7 @@ class ContractSummary(BaseModel):
     state: str                          # contract | no_contract | unknown
     version: Optional[str]
     allowed: Optional[AllowedOut]
+    rules: Optional[Dict[str, Any]] = None      # from the signed contract (astra_conformity.sdk_rules); None until the agent has one
 
 
 @router.get("/contract/{key}", response_model=ContractSummary)
@@ -282,11 +283,13 @@ def contract_summary(key: str, session: Session = Depends(get_session)) -> Contr
     agent = session.scalar(select(Agent).where(Agent.agent_key == k))
     if agent is None:
         return ContractSummary(agent_key=k, state="unknown", version=None, allowed=None)
+    judge = astra_conformity.Judge.load(session, current_organisation(session).id, k)     # the contract the events are judged against, so the SDK refuses by the same rules
+    rules = astra_conformity.sdk_rules(judge.agent, judge.bindings) if judge is not None else None
     c = _active(session, k)
     if c is None:
-        return ContractSummary(agent_key=k, state="no_contract", version=None, allowed=None)
+        return ContractSummary(agent_key=k, state="no_contract", version=None, allowed=None, rules=rules)
     v = agent_contract.view(c.document["design_snapshot"])
-    return ContractSummary(agent_key=k, state="contract", version=c.document["version"], allowed=AllowedOut(
+    return ContractSummary(agent_key=k, state="contract", version=c.document["version"], rules=rules, allowed=AllowedOut(
         tools=v["tools"], mcp_servers=v["mcp_servers"], delegates_to=v["delegates_to"], data=v["data"], long_term_memory=any(m["long_term"] for m in v["memory"])))
 
 

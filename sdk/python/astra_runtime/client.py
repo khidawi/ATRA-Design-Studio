@@ -7,16 +7,20 @@ Design rules that matter in a production agent:
     Retry-After honoured. The queue is bounded: when it is full the oldest events are dropped and counted.
   * It sends facts, not content. Only the kind of event and a name (a tool, a server, an agent) are sent, never arguments or results.
   * It uses only the standard library, so it adds nothing to your dependency tree.
-  * Optionally (enforce=True) it refuses a tool call, delegation or server connection that the agent's active contract does not allow, using
-    the contract summary it fetches from the platform. With no contract, or if the platform cannot be reached, it allows (fail open), unless
-    strict=True.
+  * Optionally (enforce=True) it refuses a call that the agent's contract does not allow, using the contract summary it fetches from the
+    platform: the name and, from the signed contract, the numeric limits of a call and the tools it must not come right after. With no
+    contract, or if the platform cannot be reached, it refuses tools declared write=True and allows the others, unless strict=True, which
+    refuses all of them.
 """
 import atexit
 import contextvars
+import fnmatch
 import functools
 import inspect
 import json
 import logging
+import math
+import numbers
 import os
 import threading
 import time
@@ -26,12 +30,29 @@ from collections import deque
 
 from . import transport
 from datetime import datetime, timezone
+from decimal import Decimal
 from typing import Any, Callable, Deque, Dict, List, Optional
 
 log = logging.getLogger("astra_runtime")
 __version__ = "0.1.0"
 
 _current_agent: "contextvars.ContextVar[Optional[str]]" = contextvars.ContextVar("astra_agent", default=None)
+_current_run: "contextvars.ContextVar[Optional[Dict[str, str]]]" = contextvars.ContextVar("astra_run", default=None)
+
+
+def _number(value: Any) -> Optional[float]:
+    """A finite number that a limit can be compared with, or None. Text, booleans, NaN and infinity are not."""
+    if isinstance(value, bool) or not isinstance(value, (numbers.Real, Decimal)):
+        return None
+    out = float(value)
+    return out if math.isfinite(out) else None
+
+
+def _contract_name(rules: Dict[str, Any], name: str) -> str:
+    for selector, target in rules.get("aliases") or []:
+        if fnmatch.fnmatchcase(name, selector):
+            return target
+    return name
 
 
 class AstraBlocked(RuntimeError):
@@ -60,6 +81,8 @@ class Client:
         self._warned: set = set()
         self._contract: Dict[str, Dict[str, Any]] = {}
         self._contract_at: Dict[str, float] = {}
+        self._last_tool: Dict[str, str] = {}                       # agent -> the tool that ran last, for order rules (outside a run() block)
+        self._order_lock = threading.Lock()
         self._thread: Optional[threading.Thread] = None
         if not (self.url and self.api_key):
             self._disable("ASTRA_URL and ASTRA_KEY are not set, so nothing is reported")
@@ -93,8 +116,14 @@ class Client:
 
     def tool_call(self, name: str, *, write: Optional[bool] = None, agent: Optional[str] = None, params: Optional[Dict[str, float]] = None, prev_tool: Optional[str] = None,
                   confirmed: Optional[bool] = None, presented_hash: Optional[str] = None, executed_hash: Optional[str] = None) -> None:
-        """params: the numeric parameters of the call (numbers only, for the contract's bounds); prev_tool: the tool called just before (for prohibited chains); confirmed, presented_hash
-        and executed_hash: for a tool that needs a person, whether one confirmed and the fingerprints (see fingerprint()) of what they were shown and of what ran."""
+        """params: the numeric parameters of the call (numbers only, for the contract's bounds); prev_tool: the tool called just before (for prohibited chains; the client fills it in
+        when you leave it out); confirmed, presented_hash and executed_hash: for a tool that needs a person, whether one confirmed and the fingerprints (see fingerprint()) of what they
+        were shown and of what ran."""
+        who = agent or _current_agent.get() or self.agent
+        with self._order_lock:
+            history = self._history()
+            prev_tool = prev_tool or history.get(who)
+            history[who] = name
         self.record("tool_call", name, write=write, agent=agent, params=params, prev_tool=prev_tool, confirmed=confirmed, presented_hash=presented_hash, executed_hash=executed_hash)
 
     def delegation(self, to_agent: str, *, agent: Optional[str] = None, mode: Optional[str] = None, depth: Optional[int] = None) -> None:
@@ -176,11 +205,53 @@ class Client:
             return body
         return self._contract.get(who)
 
-    def is_allowed(self, kind: str, name: str, *, agent: Optional[str] = None) -> bool:
-        """Does the active contract allow this? kind is 'tool', 'delegation', 'mcp' or 'data'. True when there is no contract to say otherwise."""
-        c = self.contract(agent)
+    def run(self):
+        """One task of one agent. Order rules look only at the calls made inside the block, so tasks running side by side do not affect each other."""
+        class _Run:
+            def __enter__(self_inner):
+                self_inner.token = _current_run.set({})
+
+            def __exit__(self_inner, *exc):
+                _current_run.reset(self_inner.token)
+        return _Run()
+
+    def _history(self) -> Dict[str, str]:
+        current = _current_run.get()
+        return self._last_tool if current is None else current
+
+    def _violation(self, c: Optional[Dict[str, Any]], kind: str, name: str, params: Optional[Dict[str, Any]], prev_tool: Optional[str], write: Optional[bool]) -> Optional[str]:
+        """Why the contract summary c does not allow this, or None when it does."""
+        rules = c.get("rules") if c else None
+        if rules is not None:
+            if not rules.get("valid"):
+                return "the signed contract is not valid now"
+            if kind == "tool":
+                rule = rules["tools"].get(_contract_name(rules, name))
+                if rule is None:
+                    return "the signed contract does not list it"
+                if rule.get("suggest_only"):
+                    return "the contract lets this tool suggest, not act"
+                for limit, (low, high) in rule["limits"].items():
+                    value = _number((params or {}).get(limit))
+                    if value is None:
+                        return f"no number was given for '{limit}', which the contract limits"
+                    if not low <= value <= high:
+                        return f"'{limit}' is outside {low}..{high}"
+                if prev_tool and _contract_name(rules, prev_tool) in rule["not_after"]:
+                    return f"it must not come right after '{prev_tool}'"
+                return None
         if not c or c.get("state") != "contract":
-            return not self.strict
+            return "there is no contract to check it against" if (self.strict or write) else None
+        return None if self._listed(c, kind, name) else "the contract does not allow it"
+
+    def is_allowed(self, kind: str, name: str, *, agent: Optional[str] = None, params: Optional[Dict[str, Any]] = None, prev_tool: Optional[str] = None,
+                   write: Optional[bool] = None) -> bool:
+        """Does the contract allow this? kind is 'tool', 'delegation', 'mcp' or 'data'. A tool with limits needs params. With no contract, True unless write or strict."""
+        who = agent or _current_agent.get() or self.agent
+        return self._violation(self.contract(who), kind, name, params, prev_tool or (self._history().get(who) if kind == "tool" else None), write) is None
+
+    @staticmethod
+    def _listed(c: Dict[str, Any], kind: str, name: str) -> bool:
         allowed = c.get("allowed") or {}
         if kind == "tool":
             return name in {t["name"] for t in allowed.get("tools", [])}
@@ -192,27 +263,66 @@ class Client:
             return name in allowed.get("data", [])
         return True
 
-    def guard(self, kind: str, name: str, *, agent: Optional[str] = None) -> None:
-        """Raise AstraBlocked if this client enforces and the contract does not allow it. The attempt is reported either way."""
-        if self.enforce and not self.is_allowed(kind, name, agent=agent):
+    def guard(self, kind: str, name: str, *, agent: Optional[str] = None, params: Optional[Dict[str, Any]] = None, prev_tool: Optional[str] = None, write: Optional[bool] = None) -> None:
+        """Raise AstraBlocked if this client enforces and the contract does not allow it. It reports nothing: report the attempt yourself (the tool decorator does both)."""
+        if self.enforce and not self.is_allowed(kind, name, agent=agent, params=params, prev_tool=prev_tool, write=write):
             raise AstraBlocked(f"The contract for {agent or _current_agent.get() or self.agent} does not allow {kind} '{name}'.")
 
-    def tool(self, name: Optional[str] = None, *, write: Optional[bool] = None):
-        """Decorator: report (and, if enforcing, guard) every call of a function the agent uses as a tool. Works for sync and async functions."""
+    def _before_tool(self, label: str, write: Optional[bool], signature: Optional[inspect.Signature], values: Dict[str, str], a: tuple, k: dict) -> None:
+        """Read the limited numbers from the call, check it, report it (refused or not), and refuse it if the contract does not allow it."""
+        who = _current_agent.get() or self.agent
+        c = self.contract(who) if self.enforce else None               # a client that does not enforce never makes the agent wait for the platform
+        params: Dict[str, float] = {}
+        try:
+            wanted = {limit: limit for rule in [((c or {}).get("rules") or {}).get("tools", {}).get(_contract_name((c or {}).get("rules") or {}, label))] if rule for limit in rule["limits"]}
+            wanted.update(values)
+            if wanted and signature is not None:
+                bound = signature.bind_partial(*a, **k)
+                bound.apply_defaults()
+                given = dict(bound.arguments)
+                for parameter in signature.parameters.values():
+                    if parameter.kind is inspect.Parameter.VAR_KEYWORD:
+                        given.update(given.get(parameter.name) or {})
+                for limit, argument in wanted.items():
+                    number = _number(given.get(argument))
+                    if number is not None:
+                        params[limit] = number
+        except Exception as exc:                                       # a value that cannot be read is a missing value: an enforcing client refuses a limited call
+            self._warn("values", f"could not read the values of a call to {label}: {exc}")
+        with self._order_lock:                                         # checked and recorded together, so two calls cannot both pass an order rule
+            history = self._history()
+            previous = history.get(who)
+            why = None
+            if self.enforce:
+                try:
+                    why = self._violation(c, "tool", label, params, previous, write)
+                except Exception as exc:
+                    why = f"the contract could not be read ({type(exc).__name__})"
+            if why is None:
+                history[who] = label                                   # a refused call did not run, so it is not the previous tool
+        self.record("tool_call", label, write=write, params=params or None, prev_tool=previous)
+        if why is not None:
+            raise AstraBlocked(f"The contract for {who} does not allow tool '{label}': {why}.")
+
+    def tool(self, name: Optional[str] = None, *, write: Optional[bool] = None, values: Optional[Dict[str, str]] = None):
+        """Decorator: report (and, if enforcing, guard) every call of a function the agent uses as a tool. Works for sync and async functions.
+        The numbers a limit applies to are read from the arguments of the same name; values={"amount": "value_gbp"} names them when they differ."""
         def wrap(fn: Callable) -> Callable:
             label = name or fn.__name__
+            try:
+                signature: Optional[inspect.Signature] = inspect.signature(fn)
+            except (TypeError, ValueError):
+                signature = None
             if inspect.iscoroutinefunction(fn):
                 @functools.wraps(fn)
                 async def awrapper(*a, **k):
-                    self.tool_call(label, write=write)          # the attempt is reported first, so a refused call is still visible
-                    self.guard("tool", label)
+                    self._before_tool(label, write, signature, values or {}, a, k)
                     return await fn(*a, **k)
                 return awrapper
 
             @functools.wraps(fn)
             def wrapper(*a, **k):
-                self.tool_call(label, write=write)              # the attempt is reported first, so a refused call is still visible
-                self.guard("tool", label)
+                self._before_tool(label, write, signature, values or {}, a, k)
                 return fn(*a, **k)
             return wrapper
         return wrap

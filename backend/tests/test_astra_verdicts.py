@@ -126,6 +126,21 @@ def attest_all():
 
 
 @with_world
+def test_the_sdk_is_told_the_rules_of_the_signed_contract_and_that_a_revoked_one_allows_nothing(one, two, eng):
+    doc = copy.deepcopy(DOC)
+    doc["permitted_tasks"][1]["scope"]["amount"] = [0, 500]
+    doc["permitted_tasks"][1]["prohibited_chains"] = ["lookup -> refund"]
+    sign_row(doc=doc)
+    got = eng.get(f"/api/runtime/contract/{NAME}").json()["rules"]
+    assert got["valid"] and got["tools"]["refund"] == {"limits": {"amount": [0, 500]}, "not_after": ["lookup"], "suggest_only": False}, got
+    assert got["tools"]["lookup"]["limits"] == {} and got["tools"]["lookup"]["not_after"] == [], got
+    with SessionLocal() as s:
+        s.query(AstraSignedContract).filter(AstraSignedContract.agent_key == NAME).update({"status": "REVOKED"})
+        s.commit()
+    assert eng.get(f"/api/runtime/contract/{NAME}").json()["rules"] == {"valid": False, "tools": {}, "aliases": []}
+
+
+@with_world
 def test_a_live_agent_with_no_divergence_has_the_design_verdict(one, two, eng):
     v = verdict(eng)
     assert v["verdict"] == "APPROVED" and v["runtime_name"] == "CONFORMING" and v["design_verdict"] == "APPROVED" and v["controls_moved"] == [], v
