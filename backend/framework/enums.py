@@ -152,6 +152,8 @@ class PCSBlockReasonEnum(str, enum.Enum):
     UNCOMPENSATED_ROLE_CONCENTRATION = "UNCOMPENSATED_ROLE_CONCENTRATION"
     PINN_NO_DOMAIN_RULE = "PINN_NO_DOMAIN_RULE"
     AUTOMATED_RL_FEEDBACK = "AUTOMATED_RL_FEEDBACK"
+    CONSENT_MISSING = "CONSENT_MISSING"
+    TYPE3_NO_SLA = "TYPE3_NO_SLA"
     # ── v8.1 ──
     # SC-MAP-1: pre-deployment fairness / bias-proxy assessment missing.
     # Used when a deployment touches protected groups (special-category

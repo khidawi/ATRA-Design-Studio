@@ -104,6 +104,10 @@ BLOCK_REASON_CROSSWALK: Dict[str, List[CrosswalkEntry]] = {
         ("NIST AI RMF 1.0",  "GOVERN-5.1",   "Stakeholder rights and interests are addressed",                                                                        "evidence"),
         ("ISO/IEC 27701",    "§7.2.2",       "Identifying lawful basis for processing PII",                                                                           "evidence"),
     ],
+    "TYPE3_NO_SLA": [
+        ("GDPR",             "Art 28",       "Processing by a processor must be governed by a contract",                                                              "primary"),
+        ("EU AI Act",        "Art 25(4)",    "Written agreement with third-party suppliers to a high-risk AI system",                                                  "related"),
+    ],
     "DOMAIN_VIOLATION": [
         ("NIST AI RMF 1.0",  "MEASURE-2.6",  "AI risks related to transparency and accountability are evaluated",                                                    "primary"),
         ("NIST AI RMF 1.0",  "MANAGE-2.4",   "Mechanisms are in place to override, disengage, or deactivate AI systems",                                              "primary"),
