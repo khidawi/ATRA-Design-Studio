@@ -1,7 +1,10 @@
 FROM python:3.14-slim
 
 # git reads the repositories that are connected (repo_connect.py); nothing from them is ever executed
-RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates && rm -rf /var/lib/apt/lists/*
+# login.defs and passwd come with the base image; take Debian's security fix (CVE-2026-150246) until the base image includes it
+RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates \
+    && apt-get install -y --no-install-recommends --only-upgrade login.defs passwd \
+    && rm -rf /var/lib/apt/lists/*
 
 # The API does not run as root. The code stays owned by root and read-only to the application, so a flaw in the application cannot rewrite it; the only place it
 # writes is /tmp (the throwaway checkouts of connected repositories), which the production compose file mounts as a memory-only temporary filesystem.
