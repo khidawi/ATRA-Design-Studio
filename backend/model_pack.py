@@ -31,7 +31,7 @@ from db.models import Contract, Design, ModelMonitor
 from model_monitor import decisions_evaluation, design_signals, safety_evaluation
 from organisation import current_organisation
 from schema import RegistryBlock
-from scoring_bridge import score_registry
+from scoring_bridge import score_registry, not_assessable
 
 PERIODS = {"30d": ("Last 30 days", 30), "90d": ("Last 90 days", 90), "all": ("All time", None)}
 STALE_DAYS = 3
@@ -63,7 +63,11 @@ def _registry(base: Dict[str, Any], life: Optional[Dict[str, Any]], incidents: L
 
 def _score(reg: Dict[str, Any]) -> Dict[str, Any]:
     try:
-        res, _ = score_registry(RegistryBlock(**reg))
+        block = RegistryBlock(**reg)
+        missing = not_assessable(block)
+        if missing:                                                      # the same answer the score screen gives
+            return {"error": "Not assessed. " + missing, "not_assessed": True}
+        res, _ = score_registry(block)
     except Exception as exc:                                             # a registry the engine refuses is a gap, not a crash
         return {"error": str(exc)[:200]}
     return {"pcs": round(res.pcs_final, 1) if res.pcs_final is not None else None, "tier": res.tier, "gate": res.gate,
@@ -82,7 +86,7 @@ def _observed_life(life: Dict[str, Any], sig: Dict[str, Any]) -> Tuple[Dict[str,
     if sig.get("drift_detected") and sig.get("drift_type"):
         out["drift_type"] = sig["drift_type"]
     if sig.get("hitl_verified_substantive") is False:
-        if life.get("hitl_verified_substantive", True):
+        if life.get("hitl_verified_substantive"):
             why.append("Human review is declared substantive, but staff decisions do not support it.")
         out["hitl_verified_substantive"] = False
     rank = ["LOW", "MEDIUM", "HIGH", "CRITICAL"]

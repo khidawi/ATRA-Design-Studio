@@ -98,7 +98,7 @@ try:
         due = api.get("/api/attestations?within=14").json()
         mine = [x for x in due if x["design_key"] == key]
         check("the digest lists the model with its lapsed and never-confirmed claims", mine and {c["fact"]: c["state"] for c in mine[0]["claims"]}.get("dpia_approved") == "lapsed" and mine[0]["summary"]["lapsed"] == 1 and mine[0]["summary"]["never"] >= 1, due)
-        r = eng.post(f"/api/attestations/{key}/confirm", json={"facts": ["dpia_approved", "operator_training_complete", "hitl_verified_substantive"]})
+        r = eng.post(f"/api/attestations/{key}/confirm", json={"facts": ["dpia_approved", "operator_training_complete"]})
         check("confirming again renews it", r.status_code == 200 and r.json()["summary"]["lapsed"] == 0 and r.json()["summary"]["never"] == 0, r.text)
         check("and it leaves the digest", not [x for x in api.get("/api/attestations?within=14").json() if x["design_key"] == key])
 finally:

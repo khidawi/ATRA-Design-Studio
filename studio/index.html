@@ -2029,7 +2029,7 @@ kill_switch:
     const x = p.content, trust = x.template === 'TRUST', pill = { ok: 'ok', Partial: 'warn', Gap: 'bad' };
     const sec = (title, body) => `<section class="card" style="padding:20px 24px;display:flex;flex-direction:column;gap:10px"><h2>${title}</h2>${body}</section>`;
     const row = (a, b, c) => `<div class="lrow"><span class="stack"><span style="font-weight:500">${a}</span><span class="cap">${b || ''}</span></span>${c || ''}</div>`;
-    const sc = (v) => (v && v.pcs !== undefined ? `<b class="mono">${STAI.pyFixed(v.pcs, 1)}</b> <span class="pill ${TIER_CLS[v.tier]}">${esc(v.tier)}</span> <span class="pill ${GATE_CLS[v.gate]}">${esc(v.gate.replace('_', ' '))}</span>` : '<span class="cap">could not be scored</span>');
+    const sc = (v) => (v && v.pcs !== undefined ? `<b class="mono">${STAI.pyFixed(v.pcs, 1)}</b> <span class="pill ${TIER_CLS[v.tier]}">${esc(v.tier)}</span> <span class="pill ${GATE_CLS[v.gate]}">${esc(v.gate.replace('_', ' '))}</span>` : `<span class="cap">${v && v.not_assessed ? 'not assessed' : 'could not be scored'}</span>`);
     const models = x.models.map((m) => {
       const g = m.assurance_gap.headline;
       const mons = m.monitors.map((b, j) => {

@@ -75,5 +75,14 @@ check("a stated None still blocks", asked(deployment_context=personal, data_cons
 check("an empty design is not assessed", bool(not_assessable(RegistryBlock())))
 check("a design with a model is assessed", not_assessable(RegistryBlock(deployment_context=DeploymentContext())) is None)
 
+# ── the same answers everywhere a design is scored or judged, not only on the score screen ──
+import attestation
+import model_pack
+from design_findings import formal_findings
+
+check("the assurance pack does not score a design with no model", model_pack._score({}).get("not_assessed") is True and "pcs" not in model_pack._score({}), model_pack._score({}))
+check("the issues list quotes no score for a design with no model", not [f for f in formal_findings(RegistryBlock(), {}, None) if f.finding_id == "pcs-gate"])
+check("human review is not counted as confirmed until someone states it", not attestation.relied_on("hitl_verified_substantive", {}) and attestation.relied_on("hitl_verified_substantive", {"hitl_verified_substantive": True}))
+
 print(f"{len(fails)} failure(s)")
 sys.exit(1 if fails else 0)

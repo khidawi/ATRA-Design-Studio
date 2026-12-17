@@ -71,7 +71,7 @@ try:
         before = api.post("/api/packs", json={"template": "ASSURANCE", "subject": "MODEL"})
         check("with no compiled model there is nothing to attest, and it says so", before.status_code == 409 and "compiled contract" in before.text, before.text)
 
-        d = api.post("/api/designs", json={"name": NAME, "domain": "GENERAL", "subject": "MODEL", "document": {"nodes": [], "edges": [], "n": 1, "life": {"audit_frequency": "CONTINUOUS"}}}).json()
+        d = api.post("/api/designs", json={"name": NAME, "domain": "GENERAL", "subject": "MODEL", "document": {"nodes": [], "edges": [], "n": 1, "life": {"audit_frequency": "CONTINUOUS", "hitl_verified_substantive": True}}}).json()
         dk = d["design_key"]
         with SessionLocal() as s:
             row = s.query(Design).filter(Design.design_key == dk).one()
@@ -87,6 +87,7 @@ try:
             row = s.query(Design).filter(Design.design_key == dk).one()
             doc = json.loads(json.dumps(row.document))
             doc["attest"]["audit_frequency"]["at"] = (datetime.now(timezone.utc) - timedelta(days=200)).isoformat()
+            del doc["attest"]["hitl_verified_substantive"]      # stated, but nobody has confirmed it
             row.document = doc
             s.commit()
 

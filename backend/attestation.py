@@ -33,7 +33,7 @@ GOVERNED: Dict[str, Dict[str, Any]] = {
     "fallback_tested": {"label": "The fallback has been tested", "days": 180},
     "output_validation_gate_configured": {"label": "An output validation gate is configured", "days": 180},
     "operator_training_complete": {"label": "Operators are trained", "days": 365},
-    "hitl_verified_substantive": {"label": "Human review is substantive", "days": 90, "default_true": True},
+    "hitl_verified_substantive": {"label": "Human review is substantive", "days": 90},
     "audit_frequency": {"label": "Audit frequency", "days": 90, "favourable": ["CONTINUOUS", "DAILY"]},
     "rollback_mode": {"label": "Rollback", "days": 180, "favourable": ["AUTOMATED"]},
     "deployment_mode": {"label": "Release approach", "days": 180, "favourable": ["CANARY", "SHADOW", "BLUE_GREEN"]},
@@ -46,8 +46,6 @@ def relied_on(fact: str, life: Dict[str, Any]) -> bool:
     v = life.get(fact)
     if "favourable" in g:
         return v in g["favourable"]
-    if v is None:
-        return bool(g.get("default_true"))                    # the framework counts human review as substantive unless it is said not to be
     return v is True
 
 
@@ -92,9 +90,9 @@ def confirm(life: Dict[str, Any], attest: Dict[str, Any], facts: List[str], by: 
     for f in facts:
         if f not in GOVERNED:
             raise ValueError(f"'{f}' is not a claim that can lapse.")
-        if f not in life and not (GOVERNED[f].get("default_true") and True):
+        if f not in life:
             raise ValueError(f"'{f}' has not been stated for this model, so there is nothing to confirm.")
-        out[f] = {"by": by, "at": now_iso, "value": life.get(f, True if GOVERNED[f].get("default_true") else None)}
+        out[f] = {"by": by, "at": now_iso, "value": life[f]}
     return out
 
 

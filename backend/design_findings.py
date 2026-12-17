@@ -420,7 +420,9 @@ def formal_findings(registry, constraint_node_ids: Optional[Dict[str, str]], gra
 
     # 7. What the PCS says about the design as a whole.
     try:
-        from scoring_bridge import score_registry
+        from scoring_bridge import not_assessable, score_registry
+        if not_assessable(registry):      # no model described: there is no score to quote
+            return out
         pcs, _ = score_registry(registry)
     except Exception:       # a registry too incomplete to score is reported by the checks above
         return out
