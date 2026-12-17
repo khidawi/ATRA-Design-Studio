@@ -1,4 +1,4 @@
-FROM python:3.14-slim
+FROM python:3.15-slim
 
 # git reads the repositories that are connected (repo_connect.py); nothing from them is ever executed
 # login.defs and passwd come with the base image; take Debian's security fix (CVE-2026-150246) until the base image includes it
