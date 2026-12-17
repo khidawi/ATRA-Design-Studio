@@ -19,6 +19,8 @@ Endpoints:
   POST /api/agents/draft   → plain-English agent description → Agent design studio graph (Ollama)
   GET/POST/PATCH/DELETE /api/company → the organisation model (departments, people, AI systems, tasks, data, views)
 """
+import logging
+import uuid
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 
@@ -29,7 +31,8 @@ from typing import Any, Dict, List
 from dotenv import load_dotenv
 load_dotenv()
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -104,6 +107,17 @@ async def lifespan(_app: FastAPI):
     with SessionLocal() as session:
         fail_interrupted_runs(session)
     yield
+
+
+log = logging.getLogger("astra")
+
+
+def software_fault(exc: Exception) -> str:
+    """What to tell a person when ASTRA itself failed. The details go to the log under a reference; the reply carries no internals."""
+    ref = uuid.uuid4().hex[:8]
+    log.error("software fault %s", ref, exc_info=exc)
+    return ("ASTRA could not do this because of a fault in the software, not in your design. "
+            f"Nothing in your design needs changing for this. Please report it with the reference {ref}.")
 
 
 app = FastAPI(
@@ -192,6 +206,11 @@ def health() -> Dict[str, Any]:
     }
 
 
+@app.exception_handler(Exception)
+def unhandled(_request: Request, exc: Exception) -> JSONResponse:
+    return JSONResponse({"detail": software_fault(exc)}, status_code=500)
+
+
 # ── Scoring ───────────────────────────────────────────────────────────────────
 
 @app.post("/score", response_model=ScoreResponse)
@@ -203,8 +222,8 @@ def score(req: ScoreRequest, session: Session = Depends(get_session)) -> ScoreRe
     evidence.enrich_registry(session, req.design_key, req.registry)
     try:
         pcs_result, warnings = score_registry(req.registry)
-    except Exception as exc:
-        raise HTTPException(status_code=422, detail=str(exc))
+    except Exception as exc:          # the request was already validated, so a failure here is ours, never the design's
+        raise HTTPException(status_code=500, detail=software_fault(exc))
     try:
         levels = score_levels(req.registry)
     except Exception:          # the score above stands on its own; the comparison is an addition
@@ -246,7 +265,7 @@ def validate_document(doc: DesignStudioDocument) -> Dict[str, Any]:
     try:
         pcs_result, warnings = score_registry(doc.registry)
     except Exception as exc:
-        raise HTTPException(status_code=422, detail=str(exc))
+        raise HTTPException(status_code=500, detail=software_fault(exc))
 
     fixture_match: Dict[str, Any] = {}
     if doc.validation and doc.validation.ground_truth_gate:
