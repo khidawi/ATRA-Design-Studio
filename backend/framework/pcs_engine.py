@@ -1,10 +1,11 @@
 """
 ST-AI PCS Engine v2
-Full formula: PCS = (L×I×Δ/τ) × D_m × (Wr×Ws×Wf×Wh) × RCF_adj × (1 + ε_b + ε_ia)
+Full formula: PCS = (L×I×Δτ/49) × D_m × (Wr×Ws×Wf×Wh) × RCF_adj × (1 + ε_b + ε_ia)
 Includes model type floor conditioning and organisational proportionality terms.
 """
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional
+from framework.enums import delay_term
 from framework.enums import (
     ActionTierEnum, ModelTypeEnum, AISystemTypeEnum, OrgSizeEnum,
     GovernanceMaturityEnum, GapSeverityEnum, CompliancePathEnum,
@@ -166,7 +167,7 @@ def compute_pcs(
 ) -> PCSResult:
     """
     Full ST-AI PCS formula:
-    PCS = (L × I × Δ / τ) × D_m × (Wr × Ws × Wf × Wh) × RCF_adj × (1 + ε_b + ε_ia)
+    PCS = (L × I × Δ × τ / 49) × D_m × (Wr × Ws × Wf × Wh) × RCF_adj × (1 + ε_b + ε_ia)
     """
     # 1. Apply model type floor conditioning
     eps_b, t, floor_notes = apply_model_type_floor(threat, model)
@@ -179,7 +180,7 @@ def compute_pcs(
     tau = max(0.1, t.tau)
 
     # 4. Base formula
-    silent_core    = (t.L * t.I * t.delta) / tau
+    silent_core    = t.L * t.I * delay_term(t.delta, tau)
     contextual     = t.Wr * t.Ws * t.Wf * t.Wh
     epistemic_term = 1.0 + eps_b + eps_ia
 

@@ -5,6 +5,7 @@ No numeric input from user. PCS is emergent from declared enum state.
 """
 from dataclasses import dataclass, field
 from typing import List, Optional
+from framework.enums import delay_term
 from framework.enums import (
     ModelTypeEnum, AISystemTypeEnum, FeedbackLoopEnum,
     DataConsentEnum, VectorTypeEnum, InsiderRoleEnum, SilentFailureEnum,
@@ -834,13 +835,13 @@ def derive_terms(reg: RegistryState) -> DerivedTerms:
 
     # ══════════════════════════════════════════════════════════════════
     # PCS FORMULA
-    # PCS = (L × I × Δ / τ) × D_m × (Wr × Ws × Wf × Wh) × RCF_adj × (1 + ε_b + ε_ia)
+    # PCS = (L × I × Δ × τ / 49) × D_m × (Wr × Ws × Wf × Wh) × RCF_adj × (1 + ε_b + ε_ia)
     # ══════════════════════════════════════════════════════════════════
     if t.Dm is None:
         t.pcs_score = 999.0  # undefined — gate blocks
         t.tier = ActionTierEnum.CRITICAL
     else:
-        silent_core   = (t.L * t.I * t.delta) / t.tau
+        silent_core   = t.L * t.I * delay_term(t.delta, t.tau)
         contextual    = t.Wr * t.Ws * t.Wf * t.Wh
         epistemic     = 1.0 + t.eps_b + t.eps_ia
         raw           = silent_core * t.Dm * contextual * t.rcf_adj * epistemic
@@ -927,7 +928,7 @@ def derive_terms(reg: RegistryState) -> DerivedTerms:
         else:                    t.tier = ActionTierEnum.LOW
 
         log.append(
-            f"PCS_raw = ({t.L} × {t.I} × {t.delta} / {t.tau}) "
+            f"PCS_raw = ({t.L} × {t.I} × {t.delta} × {t.tau} / 49) "
             f"× {t.Dm} × ({t.Wr}×{t.Ws}×{t.Wf}×{t.Wh}) "
             f"× RCF x{t.rcf_adj:.2f} × (1+{t.eps_b}+{t.eps_ia}) = {round(raw, 3)}"
         )
@@ -1069,7 +1070,7 @@ def _compute_risk_vector(reg: RegistryState, t: DerivedTerms) -> RiskVector:
     """
     Six pillars, each pure ratio of PCS sub-terms to their named maxima:
 
-      1. Likelihood    = 100 × L × Δ/τ     / (L_max × Δ_max/τ_min)
+      1. Likelihood    = 100 × L × Δτ/49   / (L_max × Δ_max/τ_min)
       2. Severity      = 100 × I × Ws × Dm / (I_max × Ws_max × Dm_max)
       3. Vulnerability = 100 × RCF × Wh × Wf × Wr / (max product)
       4. Uncertainty   = 100 × (ε_b + ε_ia) / (2 × ε_max)
@@ -1087,11 +1088,11 @@ def _compute_risk_vector(reg: RegistryState, t: DerivedTerms) -> RiskVector:
     C = 1 + chained
 
     # 1. Likelihood
-    like_raw = t.L * (t.delta / max(t.tau, 0.1))
+    like_raw = t.L * delay_term(t.delta, t.tau)
     like_max = 1.0 * (_DELTA_MAX / _TAU_MIN)
     rv.likelihood = _clip(100 * like_raw / like_max)
     rv.trace.append(
-        f"Likelihood    = 100 × L({t.L}) × Δ({t.delta})/τ({t.tau}) "
+        f"Likelihood    = 100 × L({t.L}) × Δ({t.delta})×τ({t.tau})/49 "
         f"/ (1×{_DELTA_MAX}/{_TAU_MIN}) = {rv.likelihood}"
     )
 

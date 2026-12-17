@@ -301,7 +301,7 @@ def generate_architecture_map(
     parts.append(_arrow(200, 220, 215, 260, C["edge_block"] if (auto_loop and is_rl) else C["edge_norm"], label="Wf"))
     parts.append(_arrow(200, 290, 215, 265, C["edge_risk"] if infra_risk == "high" else C["edge_norm"], label="Ws"))
     parts.append(_arrow(200, 360, 215, 270, C["edge_risk"] if chained else C["edge_norm"], label="Wr"))
-    parts.append(_arrow(200, 430, 215, 275, C["edge_drift"] if reg.silent_failures else C["edge_norm"], label="Δ/τ"))
+    parts.append(_arrow(200, 430, 215, 275, C["edge_drift"] if reg.silent_failures else C["edge_norm"], label="Δ×τ"))
     parts.append(_arrow(200, 500, 215, 278, C["edge_block"] if (is_pinn and not reg.domain_law) else C["edge_norm"], label="Dm"))
 
     # ── Deployment gate ───────────────────────────────────────────────────

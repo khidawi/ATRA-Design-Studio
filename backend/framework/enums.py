@@ -324,6 +324,14 @@ EF_WH_MAX  = 0.25
 EF_TAU_MIN = 0.90
 EF_TAU_MAX = 1.40
 
+REFERENCE_AUDIT_DAYS = 7.0          # the weekly cycle: the delay term is what it was before for a weekly audit
+
+
+def delay_term(delta: float, tau: float) -> float:
+    """The part of the score for how long harm goes unseen: delta days of exposure and tau days of detection delay, both raising risk. It was delta / tau, which made a
+    slower audit (or a less experienced team) LOWER the score. delta * tau / 49 equals delta / 7 at the weekly default, so weekly designs score as before."""
+    return delta * max(tau, 0.1) / (REFERENCE_AUDIT_DAYS ** 2)
+
 # noqa: E305
 # fmt: off
 MODEL_TYPE_PCS_FLOOR = {

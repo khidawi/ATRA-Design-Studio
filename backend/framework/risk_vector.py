@@ -26,7 +26,7 @@ NAMED BOUNDS (defined elsewhere in the framework)
 THE SEVEN FORMULAS
 ------------------
 1. Threat     = 100 × L × I × Ws / (I_max × Ws_max)              [CISO]
-2. Exposure   = 100 × (Δ / τ) / (Δ_max / τ_min)                  [SOC]
+2. Exposure   = 100 × (Δ × τ / 49) / (Δ_max / τ_min)                  [SOC]
 3. Domain     = 100 × (Dm - 1) / (Dm_max - 1)                    [Safety]
 4. Governance = 50 × [(RCF - 1)/(RCF_max - 1) + ε_ia/ε_max]      [DPO]
 5. Epistemic  = 100 × (ε_b + ε_ia) / (2 × ε_max)                 [AI Safety]
@@ -49,6 +49,7 @@ six-pillar vector with the four-tier scheme documented in enums.py.
 from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import List
+from framework.enums import delay_term
 from framework.enums import ActionTierEnum
 
 # Named bounds
@@ -127,9 +128,9 @@ def derive_risk_vector(t) -> RiskVector:
     )
 
     # 2. Exposure — how long damage stays hidden
-    exposure = _c(100 * (t.delta / t.tau) / (DELTA_MAX / TAU_MIN))
+    exposure = _c(100 * delay_term(t.delta, t.tau) / (DELTA_MAX / TAU_MIN))
     trace.append(
-        f"Exposure   = 100 × ({t.delta}/{t.tau}) / (Δ_max/τ_min) = {exposure}"
+        f"Exposure   = 100 × ({t.delta}×{t.tau}/49) / (Δ_max/τ_min) = {exposure}"
     )
 
     # 3. Domain — severity of domain consequence above baseline

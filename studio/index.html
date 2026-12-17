@@ -3850,7 +3850,7 @@ kill_switch:
     return `<div class="lf-heat">${cells}</div><div class="lf-legend"><span><i class="lf-c-l"></i> Low</span><span><i class="lf-c-m"></i> Moderate</span><span><i class="lf-c-h"></i> High</span><span><i class="lf-c-u"></i> Urgent</span><span><i class="lf-c-c"></i> Critical</span></div><span class="cap" style="text-align:center">ISO 31000 5×5 matrix · the ringed cell is this model's inherent position (likelihood × severity pillar bands)</span>`;
   }
   const LF_PILLARS = [
-    ['Likelihood', 'likelihood', 'ISO 31000 §6.4.3', 'L × Δ/τ', false],
+    ['Likelihood', 'likelihood', 'ISO 31000 §6.4.3', 'L × Δ × τ / 49', false],
     ['Severity', 'severity', 'ISO 31000 · COSO', 'I × Ws × Dm', false],
     ['Vulnerability', 'vulnerability', 'NIST SP 800-30 §2.3.3', 'RCF × Wh × Wf × Wr', false],
     ['Uncertainty', 'uncertainty', 'ISO/IEC 23894', 'εb + εia', false],
