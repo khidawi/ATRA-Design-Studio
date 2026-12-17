@@ -50,5 +50,30 @@ for path in root.rglob("*.py"):
             missing.append(f"{path.name}:{node.lineno} {node.value.id}.{node.attr}")
 check("no code uses an undefined enumeration name", not missing, missing)
 
+# ── 3. nothing a person has to confirm is assumed ──
+from schema import ConsentRecord, DataCategory, DeploymentContext
+from scoring_bridge import not_assessable, registry_block_to_state
+
+personal = DeploymentContext(data_sensitivity="SENSITIVE_PERSONAL")
+blank = registry_block_to_state(RegistryBlock(deployment_context=DeploymentContext()))
+check("an unstated agreement and an unstated check are not in place", not blank.provider_sla_gdpr_dpa and not blank.hitl_verified_substantive)
+
+
+def asked(**kw):
+    res, error = scored(**kw)
+    assert error is None, error
+    return res.gate, any("lawful basis" in w for w in res.raw_breakdown["warnings"]), any("Data consent basis" in x for x in res.raw_breakdown["blockers"])
+
+
+check("personal data with no lawful basis recorded is asked about, not blocked for it", asked(deployment_context=personal)[1:] == (True, False), asked(deployment_context=personal))
+category = dict(deployment_context=DeploymentContext(), data_categories=[DataCategory(id="d", name="n", sensitivity="PERSONAL")])
+check("a personal data category raises the question too", asked(**category)[1])
+for basis in ("CONSENT", "CONTRACT", "LEGITIMATE_INTEREST"):
+    check(f"a recorded lawful basis answers it, not only consent ({basis})", not asked(deployment_context=personal, consent_records=[ConsentRecord(id="c", legal_basis=basis)])[1])
+check("data that is not personal raises no question", not asked(deployment_context=DeploymentContext())[1])
+check("a stated None still blocks", asked(deployment_context=personal, data_consent="NONE")[2])
+check("an empty design is not assessed", bool(not_assessable(RegistryBlock())))
+check("a design with a model is assessed", not_assessable(RegistryBlock(deployment_context=DeploymentContext())) is None)
+
 print(f"{len(fails)} failure(s)")
 sys.exit(1 if fails else 0)

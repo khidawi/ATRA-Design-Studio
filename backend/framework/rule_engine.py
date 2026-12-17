@@ -526,7 +526,7 @@ def derive_terms(reg: RegistryState) -> DerivedTerms:
         blocks.append(
             f"❌ Data consent basis = {reg.data_consent.value}. "
             "UNKNOWN or NONE blocks deployment for any AI processing personal data. "
-            "Establish legal basis before TRAIN stage."
+            "Record the lawful basis (a consent record with its legal basis) before TRAIN stage."
         )
         t.block_reasons.append(PCSBlockReasonEnum.CONSENT_MISSING)
 

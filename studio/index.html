@@ -3163,10 +3163,11 @@ kill_switch:
   function buildDesignGraph() {
     return { nodes: M.nodes.map((n) => ({ id: n.id, type: n.kind, props: n.data, primary: false })), edges: M.edges.map((e) => ({ from: e.source, to: e.target, label: e.type })) };
   }
-  const REMOTE = { key: null, want: null, timer: null, base: null, declared: null, declaredSame: true, score: null, scoreError: null, scoreFault: false, assessment: null, assessError: null, assessFault: false, error: null, byNode: {} };
+  const REMOTE = { key: null, want: null, timer: null, base: null, declared: null, declaredSame: true, score: null, notAssessed: null, scoreError: null, scoreFault: false, assessment: null, assessError: null, assessFault: false, error: null, byNode: {} };
   const BOOT = { ready: false, loading: false, error: null };
   function adaptScore(res) {
     const p = res.pcs_result, raw = p.raw_breakdown || {};
+    if (raw.not_assessed) return null;                 // there is nothing to score yet
     p.terms = Object.assign({}, raw, { blockers: raw.blockers || [], warnings: raw.warnings || [], recommendations: raw.recommendations || [], derivation_log: raw.derivation_log || [], risk_vector: raw.risk_vector || {} });
     return res;
   }
@@ -3193,7 +3194,7 @@ kill_switch:
       REMOTE.base = b.status === 'fulfilled' && b.value ? adaptScore(b.value) : null;
       const net = [s, a].find((r) => r.status === 'rejected' && r.reason && r.reason.network);
       REMOTE.error = net ? net.reason.message : null;
-      if (s.status === 'fulfilled') { REMOTE.score = adaptScore(s.value); REMOTE.scoreError = null; }
+      if (s.status === 'fulfilled') { REMOTE.notAssessed = (s.value.pcs_result.raw_breakdown || {}).not_assessed || null; REMOTE.score = adaptScore(s.value); REMOTE.scoreError = null; }
       else if (!net) { REMOTE.score = null; REMOTE.scoreError = s.reason.message; REMOTE.scoreFault = s.reason.status >= 500; }
       if (a.status === 'fulfilled') {
         REMOTE.assessment = a.value; REMOTE.assessError = null;
@@ -3210,7 +3211,7 @@ kill_switch:
     const designGraph = buildDesignGraph();
     const key = JSON.stringify([registry, domain, constraintNodeIds, designGraph, M.designKey || null, EV.rev]);   // the saved design's key: its reviews come back with the assessment
     if (key !== REMOTE.key && key !== REMOTE.want) scheduleRemote(key, JSON.parse(JSON.stringify(registry)), constraintNodeIds, domain, designGraph, JSON.parse(JSON.stringify(declared)));
-    return { registry, constraintNodeIds, declaredScore: REMOTE.declaredSame ? REMOTE.score : REMOTE.declared, score: REMOTE.score, scoreError: REMOTE.scoreError, scoreFault: REMOTE.scoreFault, assessment: REMOTE.assessment, assessError: REMOTE.assessError, assessFault: REMOTE.assessFault, byNode: REMOTE.byNode, issues: validateGraph(), pending: key !== REMOTE.key, backendError: REMOTE.error };
+    return { registry, constraintNodeIds, declaredScore: REMOTE.declaredSame ? REMOTE.score : REMOTE.declared, score: REMOTE.score, notAssessed: REMOTE.notAssessed, scoreError: REMOTE.scoreError, scoreFault: REMOTE.scoreFault, assessment: REMOTE.assessment, assessError: REMOTE.assessError, assessFault: REMOTE.assessFault, byNode: REMOTE.byNode, issues: validateGraph(), pending: key !== REMOTE.key, backendError: REMOTE.error };
   }
   function backendBanner(ev) {
     return ev.backendError ? `<div class="note alert" role="alert" style="flex-direction:row;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span class="stack"><strong>Backend unavailable</strong><span style="font-size:13px">${esc(ev.backendError)} The score and risk shown may be out of date.</span></span><button class="btn2 btn-s" data-act="mRetry">Retry</button></div>` : '';
@@ -3616,7 +3617,7 @@ kill_switch:
   const fmt = (v) => v === null || v === undefined ? '\u2014' : STAI.pyFloat(v);
   function pcsPanel(ev) {
     if (ev.scoreError) return `<h2>Pre-deployment compliance score</h2><div class="note alert"><strong>${failTitle(ev.scoreFault, 'Score')}</strong><span>${esc(ev.scoreError)}</span></div>${ev.scoreFault ? '' : '<span class="cap">Fix the issue above (see the Issues tab) and the score recomputes.</span>'}`;
-    if (!ev.score) return `<h2>Pre-deployment compliance score</h2><span class="cap">${ev.pending ? 'Scoring the design\u2026' : 'Waiting for the backend.'}</span>`;
+    if (!ev.score) return `<h2>Pre-deployment compliance score</h2><span class="cap">${ev.pending ? 'Scoring the design\u2026' : (ev.notAssessed ? 'Not assessed. ' + esc(ev.notAssessed) : 'Waiting for the backend.')}</span>`;
     const p = ev.score.pcs_result, t = p.terms, pv = p.pillar_vector;
     const pillars = [['Likelihood', pv.likelihood], ['Severity', pv.severity], ['Vulnerability', pv.vulnerability], ['Uncertainty', pv.uncertainty], ['Autonomy', pv.autonomy], ['Evolution', pv.evolution]];
     const list = (title, arr, cls) => arr.length ? `<div class="stack" style="gap:6px"><strong style="font-size:13px">${title}</strong>${arr.map((x) => `<div class="note ${cls}" style="font-size:13px;padding:10px 12px">${esc(x.replace(/^(\u274c|\u26a0\ufe0f|\ud83d\udccb)\s*/u, ''))}</div>`).join('')}</div>` : '';
@@ -3634,7 +3635,7 @@ kill_switch:
     const p = ev.score && ev.score.pcs_result, st = p && p.raw_breakdown && p.raw_breakdown.st_ai;
     let body;
     if (ev.scoreError) body = `<div class="note alert"><strong>${failTitle(ev.scoreFault, 'Score')}</strong><span>${esc(ev.scoreError)}</span></div>`;
-    else if (!p) body = '<span class="cap">Scoring the design\u2026</span>';
+    else if (!p) body = ev.notAssessed && !ev.pending ? `<span class="cap">Not assessed. ${esc(ev.notAssessed)}</span>` : '<span class="cap">Scoring the design\u2026</span>';
     else if (!st) body = `<div class="note plain"><strong>The legacy gate is in use</strong><span class="cap">The server runs with ST_AI_GATE=legacy, so the ST-AI v2.5 details are not produced.</span></div>`;
     else {
       const blockers = st.wf_problems.concat(st.blockers).map((b) => `<div class="note alert" style="font-size:13px;padding:10px 12px"><span>${esc(b)}</span></div>`).join('');
@@ -3712,7 +3713,7 @@ kill_switch:
   function inModel() { const r = route(); return r === 'model' || r === 'modelcontracts' || r.startsWith('m_'); }
   /* ----- ST-AI lifecycle pages: overview (six-pillar radar), runtime, governance, incidents, decommissioning, regulations and standards ----- */
   const LF_PAGES = [['overview', 'Overview'], ['runtime', 'Runtime'], ['governance', 'Governance'], ['incidents', 'Incidents'], ['decommission', 'Decommissioning'], ['standards', 'Regulations & standards']];
-  const LF_DEFAULT = { hitl_verified_substantive: true, provider_sla_gdpr_dpa: true };
+  const LF_DEFAULT = {};                    // nothing a person has to confirm is ticked for them
   const LF = { cw: null, cwErr: null, cwBusy: false, std: '', form: { type: 'MODEL_FAILURE', severity: '3', title: '', description: '', owner: '', detected: '' } };
   const lfHuman = (v) => { const s = String(v).replace(/_/g, ' ').toLowerCase(); return (s.charAt(0).toUpperCase() + s.slice(1)).replace(/(dpia|hitl|rcf|pinn|gdpr|sla|dpa)/gi, (w) => w.toUpperCase()); };
   const lfGet = (k) => (M.life[k] === undefined || M.life[k] === null) ? (LF_DEFAULT[k] === undefined ? false : LF_DEFAULT[k]) : M.life[k];
@@ -3862,7 +3863,7 @@ kill_switch:
     monEnsure(); attEnsure();
     if (!BOOT.ready) return hdr('AI Models · model lifecycle', BOOT.error ? 'Backend unavailable' : 'Connecting to the backend…') + (BOOT.error ? `<div class="note alert" role="alert"><strong>Could not load the catalogue</strong><span>${esc(BOOT.error)}</span><button class="btn2 btn-s" style="align-self:flex-start" data-act="mRetryBoot">Retry</button></div>` : '');
     const p = ev && ev.score && ev.score.pcs_result;
-    const badge = ev && ev.scoreError ? `<span class="pill bad">${ev.scoreFault ? 'Score unavailable' : 'Score rejected'}</span>` : (p ? `<span class="lf-badge"><span class="mono">PCS ${STAI.pyFixed(p.pcs_final, 1)}</span><span class="pill ${TIER_CLS[p.tier]}">${p.tier}</span><span class="pill ${GATE_CLS[p.gate]}">${p.gate.replace('_', ' ')}</span></span>` : `<span class="pill muted">${ev && ev.pending ? 'Scoring…' : 'No score'}</span>`);
+    const badge = ev && ev.scoreError ? `<span class="pill bad">${ev.scoreFault ? 'Score unavailable' : 'Score rejected'}</span>` : (p ? `<span class="lf-badge"><span class="mono">PCS ${STAI.pyFixed(p.pcs_final, 1)}</span><span class="pill ${TIER_CLS[p.tier]}">${p.tier}</span><span class="pill ${GATE_CLS[p.gate]}">${p.gate.replace('_', ' ')}</span></span>` : `<span class="pill muted">${ev && ev.pending ? 'Scoring…' : (ev && ev.notAssessed ? 'Not assessed' : 'No score')}</span>`);
     const picker = `<div class="fld" style="gap:2px"><label for="m-design" style="font-size:12px">Model design</label><select id="m-design" class="inp" style="min-height:38px;max-width:280px" data-chg="mOpen">${M.designKey ? '' : '<option value="" selected>(none yet)</option>'}${M.designs.map((d) => opt(d.design_key, `${d.name} · ${d.node_count} elements`, M.designKey)).join('')}</select></div>`;
     const head = hdr(eyebrow, title, picker + badge);
     if (lfEmpty()) return head + `<section class="card" style="padding:24px;display:flex;flex-direction:column;gap:10px"><h2>No model design yet</h2><p style="margin:0">These pages describe a model that has been designed. Draw one in the model designer, or start from a model in the organisation.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#/model">Open the model designer</a><a class="btn2" href="#/">Choose from the organisation</a></div></section>`;
@@ -3926,7 +3927,7 @@ kill_switch:
     const ev = evaluate();
     let body;
     if (ev.scoreError) body = `<div class="note alert" role="alert"><strong>${failTitle(ev.scoreFault, 'Score')}</strong><span>${esc(ev.scoreError)}</span>${ev.scoreFault ? '' : '<a href="#/model">Open the model designer to fix it</a>'}</div>`;
-    else if (!ev.score) body = `<section class="card" style="padding:24px"><p style="margin:0" class="cap">${ev.pending ? 'Scoring the design…' : 'Waiting for the backend.'}</p></section>`;
+    else if (!ev.score) body = `<section class="card" style="padding:24px"><p style="margin:0" class="cap">${ev.pending ? 'Scoring the design…' : (ev.notAssessed ? 'Not assessed. ' + esc(ev.notAssessed) : 'Waiting for the backend.')}</p></section>`;
     else {
       const p = ev.score.pcs_result, t = p.terms, pv = p.pillar_vector, rv = t.risk_vector || {}, tiers = rv.tiers || {};
       const tone = { APPROVED: ['good', 'Gate open', 'Nothing in the declared design or lifecycle blocks this model.'], REQUIRES_REVIEW: ['plain', 'Review required', 'A person has to review this model before it is used.'], BLOCKED: ['alert', 'Gate blocked', 'This model must not go live until the items below are cleared.'], INVALID_MODEL: ['alert', 'Design not well-formed', 'The design refers to elements that are not there. Correct its structure; nothing else is assessed until then.'] }[p.gate] || ['plain', p.gate, ''];
@@ -4437,7 +4438,7 @@ kill_switch:
     if (!BOOT.ready) return `<header class="hdr"><div><span class="cap">AI Models \u00b7 Model designer</span><h1>${BOOT.error ? 'Backend unavailable' : 'Connecting to the backend\u2026'}</h1></div></header>${BOOT.error ? `<div class="note alert" role="alert" style="flex-direction:row;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span class="stack"><strong>Could not load the constraint catalogue and assessment domains</strong><span style="font-size:13px">${esc(BOOT.error)}</span></span><button class="btn2 btn-s" data-act="mRetryBoot">Retry</button></div>` : `<p class="cap">Loading the constraint catalogue and assessment domains from the ASTRA backend.</p>`}`;
     const ev = evaluate();
     const p = ev.score && ev.score.pcs_result;
-    const badge = ev.scoreError ? `<span class="pill bad">${ev.scoreFault ? 'Score unavailable' : 'Score rejected'}</span>` : (p ? `<button class="m-badge" data-act="mPanel" data-arg="pcs" title="Open the PCS breakdown"><span class="mono">PCS ${STAI.pyFixed(p.pcs_final, 1)}</span><span class="pill ${TIER_CLS[p.tier]}">${p.tier}</span><span class="pill ${GATE_CLS[p.gate]}">${p.gate.replace('_', ' ')}</span></button>` : `<span class="pill muted">${ev.pending ? 'Scoring\u2026' : 'No score'}</span>`);
+    const badge = ev.scoreError ? `<span class="pill bad">${ev.scoreFault ? 'Score unavailable' : 'Score rejected'}</span>` : (p ? `<button class="m-badge" data-act="mPanel" data-arg="pcs" title="Open the PCS breakdown"><span class="mono">PCS ${STAI.pyFixed(p.pcs_final, 1)}</span><span class="pill ${TIER_CLS[p.tier]}">${p.tier}</span><span class="pill ${GATE_CLS[p.gate]}">${p.gate.replace('_', ' ')}</span></button>` : `<span class="pill muted">${ev.pending ? 'Scoring\u2026' : (ev.notAssessed ? 'Not assessed' : 'No score')}</span>`);
     const todo = todoItems(ev), nIssues = todo.filter((x) => x.source === 'formal').length, nRisk = todo.length;
     const tabs = [['inspector', 'Inspector'], ['risk', 'Risk' + (nRisk ? ` (${nRisk})` : '')], ['stai', 'ST-AI gate'], ['pcs', 'PCS'], ['issues', 'Issues' + (nIssues ? ` (${nIssues})` : '')], ['assistant', 'Assistant']];
     let panel = M.panel === 'risk' ? riskPanel(ev) : M.panel === 'stai' ? stAiPanel(ev) : M.panel === 'pcs' ? pcsPanel(ev) : M.panel === 'issues' ? issuesPanel(ev) : M.panel === 'assistant' ? assistantPanel() : inspector();
@@ -4669,7 +4670,7 @@ kill_switch:
     const btn = (f) => `<button class="btn2 btn-s" data-act="${f.act}" data-arg="${esc(f.arg)}">${esc(f.label)}</button>`;
     const tone = { APPROVED: ['good', 'The gate is open', 'Nothing blocks this design.'], REQUIRES_REVIEW: ['plain', 'The gate needs a review', 'A person has to review this model before it is used.'], BLOCKED: ['alert', 'The gate is blocked', ''], INVALID_MODEL: ['alert', 'The design is not well-formed', 'It refers to elements that are not there; nothing else is assessed until that is corrected.'] };
     let head;
-    if (!ev.score) head = `<div class="note plain"><strong>${ev.scoreError ? (ev.scoreFault ? 'The score could not be calculated' : 'The score was rejected') : 'Scoring\u2026'}</strong><span style="font-size:13px">${ev.scoreError ? esc(ev.scoreError) : 'The review of what blocks the gate appears when the scoring service answers.'}</span></div>`;
+    if (!ev.score) head = `<div class="note plain"><strong>${ev.scoreError ? (ev.scoreFault ? 'The score could not be calculated' : 'The score was rejected') : (ev.notAssessed && !ev.pending ? 'Not assessed' : 'Scoring\u2026')}</strong><span style="font-size:13px">${ev.scoreError ? esc(ev.scoreError) : ev.notAssessed && !ev.pending ? esc(ev.notAssessed) : 'The review of what blocks the gate appears when the scoring service answers.'}</span></div>`;
     else { const t = tone[r.gate] || ['plain', r.gate, '']; head = `<div class="note ${t[0]}" role="status" style="gap:4px"><strong>${t[1]} \u00b7 score ${STAI.pyFixed(r.score.pcs_final, 1)}</strong><span style="font-size:13px">${r.blocking.length ? `${r.blocking.length} thing${r.blocking.length === 1 ? '' : 's'} to clear before the gate can open.` : t[2] || 'No blocker is left; see the checks below.'}</span></div>`; }
     const blocking = r.blocking.length ? `<div class="stack" style="gap:8px"><strong style="font-size:13px">To clear the blocked status</strong>${r.blocking.map((b, i) => `<div class="box" style="gap:6px"><span style="font-weight:600;font-size:13px">${i + 1}. ${esc(b.title)}</span>${b.why ? `<span class="cap">${esc(b.why)}</span>` : ''}${b.steps.map((s2) => `<div style="display:flex;gap:8px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap"><span style="font-size:13px;flex:1 1 220px">\u2192 ${esc(s2.text)}</span><span style="display:flex;gap:6px;flex-wrap:wrap">${s2.fixes.map(btn).join('')}</span></div>`).join('')}</div>`).join('')}</div>` : '';
     const bad = r.structure.filter((c) => c.ok === false).length, warn = r.structure.filter((c) => c.ok === null).length;

@@ -6,7 +6,7 @@ Translates a DesignStudio RegistryBlock → RegistryState,
 calls the existing rule engine unchanged, returns PCSResultBlock.
 """
 from datetime import datetime, timezone
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from schema import ConstraintStatus, RegistryBlock, PCSResultBlock, PillarVector, evidence_expired, is_placeholder_evidence, names_a_record
 
@@ -149,6 +149,27 @@ def _apply_declared_constraints(rs: RegistryState, rb: RegistryBlock) -> None:
                 setattr(rs, name, True)
 
 
+_PERSONAL = {"PERSONAL", "SENSITIVE_PERSONAL", "SPECIAL_CATEGORY"}
+
+
+def lawful_basis_open(rb: RegistryBlock) -> Optional[str]:
+    """The open question when personal data is used and no lawful basis is recorded, else None. It is a question for a person, not a block: a design is blocked only
+    when someone states that there is no basis or that it is not known. Consent is one lawful basis among several (GDPR Art. 6), so any recorded basis answers it."""
+    if rb.data_consent is not None:
+        return None
+    personal = str(rb.data_sensitivity_enum or rb.deployment_context.data_sensitivity or "").upper() in _PERSONAL or any(str(c.sensitivity).upper() in _PERSONAL for c in rb.data_categories)
+    if not personal or any(str(r.legal_basis or "").strip() for r in rb.consent_records):
+        return None
+    return "Open question: the lawful basis for using personal data is not recorded. Add a consent record with its legal basis (GDPR Art. 6)."
+
+
+def not_assessable(rb: RegistryBlock) -> Optional[str]:
+    """Why no score can be given yet, or None. With no model described there is nothing to score."""
+    if "deployment_context" not in rb.model_fields_set and not rb.model_type:
+        return "No AI model has been described yet. Add an AI model to the design."
+    return None
+
+
 def registry_block_to_state(rb: RegistryBlock) -> RegistryState:
     """
     Map a DesignStudio RegistryBlock → the existing RegistryState dataclass.
@@ -188,7 +209,7 @@ def registry_block_to_state(rb: RegistryBlock) -> RegistryState:
         ai_criticality=_e(_AI_CRITICALITY, rb.ai_criticality_enum or dc.ai_criticality, AICriticalityEnum.OPERATIONAL),
         experience_level=_e(_EXPERIENCE, rb.experience_level, ExperienceLevelEnum.SENIOR),
         feedback_loop=_e(_FEEDBACK, rb.feedback_loop, FeedbackLoopEnum.NONE),
-        data_consent=_e(_CONSENT, rb.data_consent, DataConsentEnum.EXPLICIT),
+        data_consent=_e(_CONSENT, rb.data_consent, DataConsentEnum.EXPLICIT),        # only a stated None or Unknown blocks; see lawful_basis_open
         data_sensitivity=_e(_SENSITIVITY, rb.data_sensitivity_enum or dc.data_sensitivity, SensitivityEnum.INTERNAL),
         trainer_id=rb.actors.trainer.identity or "",
         validator_id=rb.actors.validator.identity or "",
@@ -208,6 +229,10 @@ def registry_block_to_state(rb: RegistryBlock) -> RegistryState:
         confidence_signal=_e(_CONFIDENCE, rb.confidence_signal, ConfidenceSignalEnum.QUALITATIVE),
         deployment_name=rb.deployment_context.domain or "",
     )
+
+    # Nothing a person has to confirm is assumed: an unstated agreement or check is not in place.
+    rs.provider_sla_gdpr_dpa = False
+    rs.hitl_verified_substantive = False
 
     _apply_lifecycle(rs, rb)
     _apply_declared_constraints(rs, rb)
@@ -324,6 +349,9 @@ def _score_as_stated(rb: RegistryBlock, wf_problems=()) -> tuple[PCSResultBlock,
     rs = registry_block_to_state(rb)
     dt = derive_terms(rs)
 
+    asked = lawful_basis_open(rb)
+    if asked:
+        dt.warnings.insert(0, asked)
     warnings: List[str] = list(dt.warnings)
 
     # Unmet veto constraints from governance_state

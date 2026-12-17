@@ -28,16 +28,18 @@ with TestClient(main.app):
 with authed_client("compliance", "Fault Tester") as c:
     real, main.score_registry = main.score_registry, boom
     try:
-        r = c.post("/score", json={"registry": {}})
+        r = c.post("/score", json={"registry": {"deployment_context": {}}})
         said = r.json().get("detail", "")
         check("a failure while scoring is a 500", r.status_code == 500, r.status_code)
         check("it says the fault is in the software, with a reference", "fault in the software, not in your design" in said and "reference" in said, said)
         check("it does not show internal names", "secret internal name" not in r.text, r.text)
     finally:
         main.score_registry = real
-    ok = c.post("/score", json={"registry": {}})
-    check("scoring works again", ok.status_code == 200, ok.status_code)
-    bad = c.post("/score", json={"registry": {"governance_state": {"constraints_declared": {"SC-HITL-1": {"status": "SATISFIED"}}}}})
+    ok = c.post("/score", json={"registry": {"deployment_context": {}}})
+    check("scoring works again", ok.status_code == 200 and ok.json()["pcs_result"]["pcs_final"] is not None, ok.status_code)
+    empty = c.post("/score", json={"registry": {}}).json()["pcs_result"]
+    check("an empty design has no score, tier or gate, and says why", empty["pcs_final"] is None and empty["tier"] is None and empty["gate"] is None and empty["raw_breakdown"]["not_assessed"], empty)
+    bad = c.post("/score", json={"registry": {"deployment_context": {}, "governance_state": {"constraints_declared": {"SC-HITL-1": {"status": "SATISFIED"}}}}})
     check("a real problem in the request is still a 422", bad.status_code == 422, (bad.status_code, bad.text[:200]))
 
 # the handler for anything else that fails unexpectedly gives the same message

@@ -41,7 +41,7 @@ from pydantic import ValidationError
 from chat import ChatRequest, DraftEvidence, DraftEvidenceRequest, GeneratedGraph, draft_evidence, generate_graph
 from agent_chat import AgentDesign, AgentDraftRequest, generate_agent_design
 from schema import (
-    ScoreRequest, ScoreResponse,
+    PCSResultBlock, ScoreRequest, ScoreResponse,
     DesignStudioDocument,
     VETO_CLASS_CONSTRAINTS, MODULATING_CLASS_CONSTRAINTS,
 )
@@ -59,7 +59,7 @@ from astra_tgn_api import router as astra_tgn_router
 from astra_assurance import router as astra_assurance_router
 from astra_regwatch import router as astra_regwatch_router
 from method_api import router as method_router
-from scoring_bridge import score_levels, score_registry, score_sensitivity
+from scoring_bridge import score_levels, score_registry, score_sensitivity, not_assessable
 from compliance_schema import CompiledContract, DeploymentDescription, DesignRiskAssessment
 from design_import import json_to_canvas_graph
 from db.bootstrap import init_database
@@ -219,6 +219,9 @@ def score(req: ScoreRequest, session: Session = Depends(get_session)) -> ScoreRe
     Score a registry block using the existing ST-AI rule engine.
     The engine is called completely unchanged through scoring_bridge.py.
     """
+    missing = not_assessable(req.registry)
+    if missing:                      # no score is better than a score of nothing
+        return ScoreResponse(pcs_result=PCSResultBlock(raw_breakdown={"not_assessed": missing}))
     evidence.enrich_registry(session, req.design_key, req.registry)
     try:
         pcs_result, warnings = score_registry(req.registry)
