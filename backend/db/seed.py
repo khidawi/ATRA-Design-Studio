@@ -54,7 +54,7 @@ BASE_RULES = [
     _rule("GDPR-ART35-DPIA", "GDPR", "Art. 35", "Data protection impact assessment", "SC-DPIA-1"),
     _rule("EUAI-ART27-FRIA", "EU AI Act", "Art. 27", "Fundamental rights impact assessment for high-risk AI", "SC-DPIA-1"),
     _rule("EUAI-ART14-HITL", "EU AI Act", "Art. 14", "Human oversight for high-risk AI", "SC-HITL-1"),
-    _rule("EUAI-ART50-HALLU", "EU AI Act", "Art. 50", "Transparency obligations / disclosure of generated content", "SC-HALLU-1"),
+    _rule("EUAI-ART50-HALLU", "EU AI Act", "Art. 15", "Accuracy and robustness of outputs (high-risk systems)", "SC-HALLU-1"),     # the key is kept: designs and verdicts refer to it
     _rule("EUAI-ART15-MAP", "EU AI Act", "Art. 15(4)", "Accuracy levels relevant to intended purpose", "SC-MAP-1"),
     _rule("EUAI-ART86-CHALL", "EU AI Act", "Art. 86", "Right to explanation of individual decision-making", "SC-CHALL-1"),
     _rule("GDPR-ART22-CHALL", "GDPR", "Art. 22", "Automated individual decision-making, including profiling", "SC-CHALL-1"),

@@ -575,9 +575,9 @@ def derive_terms(reg: RegistryState) -> DerivedTerms:
     #                  + EU AI Act Art 86 (right to explanation)
     #   SC-LIAB-1   — EU AI Act Art 25 (value-chain provider
     #                  re-classification thresholds documented)
-    #   SC-HALLU-1  — EU AI Act Art 50 (transparency for generative AI)
-    #                  + NIST AI 600-1 Confabulation (GAI risk category)
-    #   SC-MAP-1    — NIST AI RMF MAP 3.x (sociotechnical context +
+    #   SC-HALLU-1  — NIST AI 600-1 Confabulation (GAI risk category)
+    #                  + EU AI Act Art 15 (accuracy, high-risk systems)
+    #   SC-MAP-1    — NIST AI RMF MEASURE 2.11 (fairness and bias +
     #                  bias-proxy assessment for deployments affecting
     #                  protected groups or making safety/criticality-tier
     #                  decisions; v8.1)
@@ -722,26 +722,25 @@ def derive_terms(reg: RegistryState) -> DerivedTerms:
                 "(proposed) EU AI Liability Directive."
             )
 
-        # SC-HALLU-1 — EU AI Act Art 50 (transparency for generative AI)
+        # SC-HALLU-1 — NIST AI 600-1 confabulation; EU AI Act Art 15
         #              + NIST AI 600-1 Confabulation
         if reg.model_type in (ModelTypeEnum.LLM,) \
                 and not reg.hallucination_constraint_declared:
             blocks.append(
                 "❌ SC-HALLU-1 — Confabulation-handling policy not declared "
                 f"for generative model type = {reg.model_type.value}. "
-                "EU AI Act Art 50 mandates transparency obligations for "
-                "generative AI (including user disclosure that they are "
-                "interacting with an AI). NIST AI 600-1 identifies "
-                "\"confabulation\" (hallucination) as a primary GAI risk "
-                "category. "
+                "NIST AI 600-1 names \"confabulation\" (hallucination) as "
+                "a generative AI risk. For high-risk systems EU AI Act "
+                "Art 15 requires accuracy and robustness; Art 50 separately "
+                "requires telling users they are interacting with AI. "
                 "Declare a policy covering hallucination monitoring, "
                 "end-user disclosure, and downstream safety guardrails."
             )
 
-        # SC-MAP-1 — NIST AI RMF MAP function (sociotechnical context +
+        # SC-MAP-1 — NIST AI RMF MEASURE 2.11 (fairness and bias +
         #             bias-proxy assessment for deployments affecting
         #             protected groups or making safety-critical decisions).
-        # Operationalises the failure mode catalogued by NIST as MAP 3.x:
+        # Operationalises the failure mode of an unexamined bias proxy:
         # a deployment that processes special-category data OR makes
         # safety-/criticality-tier decisions affecting people must have
         # (a) a declared fairness/bias metric AND
@@ -771,12 +770,11 @@ def derive_terms(reg: RegistryState) -> DerivedTerms:
                 f"Triggers: data_sensitivity={reg.data_sensitivity.value}, "
                 f"ai_criticality={reg.ai_criticality.value}; "
                 f"gaps: {', '.join(_gaps)}. "
-                "NIST AI RMF MAP 3.x requires that AI systems making "
-                "consequential decisions about people, or processing "
-                "special-category data, be evaluated for sociotechnical "
-                "context and proxy-variable bias before deployment, with "
-                "the assessment artefact (metric + validation gate) "
-                "captured in the registry. This constraint complements "
+                "NIST AI RMF MEASURE 2.11 expects fairness and bias to be "
+                "evaluated and the results documented. This framework asks "
+                "for that before deployment where decisions about people are "
+                "consequential or special-category data is used, as a metric "
+                "and a validation gate in the registry. This constraint complements "
                 "SC-DPIA-1 (which covers data-protection impact under "
                 "GDPR Art 35) by adding the fairness/proxy-bias dimension "
                 "that NIST MAP catches but GDPR DPIA does not necessarily."
@@ -869,8 +867,8 @@ def derive_terms(reg: RegistryState) -> DerivedTerms:
         # Per-constraint weights reflect the underlying legal severity:
         #   SC-DPIA-1  (+25) — GDPR Art 35 (special-category processing)
         #   SC-HITL-1  (+20) — EU AI Act Art 14 (human oversight)
-        #   SC-HALLU-1 (+20) — EU AI Act Art 50 + NIST GAI confabulation
-        #   SC-MAP-1   (+18) — NIST AI RMF MAP 3.x (fairness/bias)
+        #   SC-HALLU-1 (+20) — NIST GAI confabulation + EU AI Act Art 15
+        #   SC-MAP-1   (+18) — NIST AI RMF MEASURE 2.11 (fairness/bias)
         #   SC-CHALL-1 (+15) — GDPR Art 22 (right to contest)
         #   SC-LIAB-1  (+12) — Governance/value-chain liability gap
         #

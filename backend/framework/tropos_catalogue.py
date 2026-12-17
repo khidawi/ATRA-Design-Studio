@@ -471,9 +471,10 @@ CANONICAL_CONSTRAINTS = [
         description="Generative AI models (LLMs and similar) can produce "
                     "confidently stated but erroneous outputs — what NIST "
                     "AI 600-1 terms \"confabulation\" and what is colloquially "
-                    "called hallucination. EU AI Act Article 50 mandates "
-                    "transparency obligations for generative AI, including "
-                    "user disclosure when interacting with an AI system. "
+                    "called hallucination. For high-risk systems, EU AI Act Article 15 "
+                    "requires an appropriate level of accuracy and robustness. "
+                    "Article 50 separately requires telling people they are "
+                    "interacting with AI. "
                     "This framework requires a declared policy covering "
                     "(a) automated hallucination monitoring, "
                     "(b) end-user disclosure when AI output is presented, "
@@ -485,7 +486,8 @@ CANONICAL_CONSTRAINTS = [
         because="THR-U-1",
         pcs_term="eps_b",
         standard_refs=[
-            "EU AI Act Art 50 (Transparency obligations for generative AI)",
+            "EU AI Act Art 15 (Accuracy and robustness, high-risk systems)",
+            "EU AI Act Art 50 (Disclosure to users only)",
             "NIST AI 600-1 — Confabulation (GAI risk category)",
             "ISO/IEC 23894 §6.5.3 (Risk treatment — control of model error)",
         ],
@@ -575,7 +577,7 @@ CANONICAL_CONSTRAINTS = [
         because="AG-U-1",
         pcs_term="eps_b",
         standard_refs=[
-            "NIST AI RMF MAP 3.x",
+            "NIST AI RMF MEASURE 2.11 (Fairness and bias)",
             "NIST AI RMF MAP-2.3",
             "EU AI Act Art 10 (Data and data governance)",
             "GDPR Art 35 (DPIA — complementary)",

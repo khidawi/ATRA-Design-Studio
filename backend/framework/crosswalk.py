@@ -135,9 +135,10 @@ BLOCK_REASON_CROSSWALK: Dict[str, List[CrosswalkEntry]] = {
         ("ISO/IEC 27001",    "§7.2",         "Personnel competence requirements (information security)",                                                              "related"),
     ],
     "HALLUCINATION_POLICY_MISSING": [
-        ("EU AI Act",        "Art 50",       "Transparency obligations for AI systems interacting with natural persons; disclosure of synthetic / generated content",   "primary"),
-        ("NIST AI 600-1",    "Confabulation","Generative-AI risk category: confidently stated but erroneous outputs — mandates monitoring, disclosure, and guardrails", "primary"),
-        ("NIST AI RMF 1.0",  "MEASURE-2.10", "Privacy risks of the AI system are examined and documented",                                                                "related"),
+        ("NIST AI 600-1",    "Confabulation","Generative-AI risk category: confidently stated but erroneous or false output",                                          "primary"),
+        ("EU AI Act",        "Art 15",       "Accuracy, robustness and cybersecurity (applies to high-risk AI systems)",                                               "primary"),
+        ("NIST AI RMF 1.0",  "MEASURE-2.5",  "The AI system is demonstrated to be valid and reliable; limits of generalisation are documented",                         "related"),
+        ("EU AI Act",        "Art 50",       "Telling people they are dealing with AI and marking generated content: disclosure only, not accuracy",                    "related"),
         ("ISO/IEC 23894",    "§6.5.3",       "Risk treatment plan — control of model error",                                                                              "related"),
     ],
     "LIABILITY_BOUNDARY_MISSING": [

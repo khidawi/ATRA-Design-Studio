@@ -159,8 +159,7 @@ class PCSBlockReasonEnum(str, enum.Enum):
     # Used when a deployment touches protected groups (special-category
     # data or safety-critical decisions affecting people) but has no
     # declared bias metric and no output-validation gate — the failure
-    # mode that NIST AI RMF MAP catches via its sociotechnical context
-    # requirement (MAP 3.x).
+    # mode that NIST AI RMF MEASURE 2.11 (fairness and bias) is about.
     MAP_VALIDATION_MISSING = "MAP_VALIDATION_MISSING"
 
 class GateDecisionEnum(str, enum.Enum):
